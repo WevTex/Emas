@@ -6,7 +6,7 @@ export const fallbackData = {
   hero: {
     title: 'Service de Nettoyage Professionnel',
     subtitle:
-      'EMAS Nettoyage intervient avec expertise pour vos vitres, canapés & tapis, grand ménage, fin de chantier, traitement des sols et nettoyage de bureaux. Équipes fiables, matériel professionnel et résultat impeccable jusque dans les détails.',
+      'EMAS Nettoyage intervient avec expertise pour vos vitres, panneaux solaires, canapés & tapis, grand ménage, fin de chantier, traitement des sols et nettoyage de bureaux. Équipes fiables, matériel professionnel et résultat impeccable jusque dans les détails.',
     ctaPrimary: 'Demander un Devis',
     ctaSecondary: 'Voir Tous Les Services',
     backgroundImage: 'hero.jpeg'
@@ -82,6 +82,18 @@ export const fallbackData = {
         '/services/bureaux-1.png',
         '/services/bureaux-2.png',
         '/services/bureaux-3.png'
+      ]
+    },
+    {
+      slug: 'nettoyage-panneaux-solaires',
+      title: 'Nettoyage de Panneaux Solaires',
+      description: 'Lavage professionnel à l’eau déminéralisée pure et brosses douces anti-rayures pour restaurer le rendement optimal de vos installations photovoltaïques.',
+      icon: 'bi-sun-fill',
+      image: '/services/solaire-1.jpg',
+      images: [
+        '/services/solaire-1.jpg',
+        '/services/solaire-2.jpg',
+        '/services/solaire-3.jpg'
       ]
     }
   ],

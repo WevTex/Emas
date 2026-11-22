@@ -333,6 +333,61 @@ export const detailedServices = [
       { q: 'Fournissez-vous également les consommables (savon, papier) ?', a: 'Oui, nous pouvons intégrer la fourniture et la gestion de stock du papier hygiénique, essuie-mains, sacs poubelles et savons.' },
       { q: 'Pouvons-nous tester le service sans engagement à long terme ?', a: 'Tout à fait, nous proposons une période d’essai sans engagement pour vous permettre de juger de la qualité de notre travail.' }
     ]
+  },
+  {
+    slug: 'nettoyage-panneaux-solaires',
+    title: 'Nettoyage de Panneaux Solaires',
+    heroTitle: 'Nettoyage Professionnel de Panneaux Solaires & Photovoltaïques au Maroc',
+    badge: 'Énergie & Rendement Maximal',
+    icon: 'bi-sun-fill',
+    seoTitle: 'Nettoyage de Panneaux Solaires au Maroc | Entretien Photovoltaïque | EMAS Nettoyage',
+    seoDescription: 'Service expert de nettoyage de panneaux solaires et photovoltaïques au Maroc (Casablanca, Rabat, Marrakech...). Eau pure déminéralisée, brosses rotatives douces, gain de rendement jusqu’à 30%. Devis gratuit.',
+    seoKeywords: 'nettoyage panneaux solaires maroc, lavage photovoltaique casablanca, entretien panneaux solaires, gain rendement solaire, societe nettoyage panneaux solaires, nettoyage ferme solaire, lavage eau pure solaire',
+    shortDescription: 'Lavage spécialisé à l’eau déminéralisée pure et brosses douces anti-rayures pour éliminer poussières, sable et fientes et maximiser votre production électrique.',
+    images: [
+      '/services/solaire-1.jpg',
+      '/services/solaire-2.jpg',
+      '/services/solaire-3.jpg'
+    ],
+    highlights: [
+      'Gain de Rendement Énergétique de +15% à +30%',
+      'Nettoyage à l’Eau Pure Déminéralisée (Zéro Calcaire)',
+      'Brosses Douces Spécifiques Anti-Rayures & Anti-Choc',
+      'Intervention pour Villas, Pompage Agricole & Grandes Toitures'
+    ],
+    detailedOverview: `
+      Au Maroc, l'accumulation de poussière, de sable (sirocco/chergui), de suie et de déjections d'oiseaux sur vos panneaux photovoltaïques peut réduire leur rendement électrique de 15% à plus de 30%. Un simple arrosage à l'eau du robinet crée des dépôts de calcaire destructeurs pour les cellules photovoltaïques.
+
+      Chez EMAS Nettoyage, nous intervenons avec un matériel de pointe spécialement certifié pour les installations solaires : système de filtration et purification d'eau osmosée déminéralisée (zéro trace de calcaire, zéro résidu chimique), perches télescopiques en fibre de carbone jusqu'à 15 mètres et brosses rotatives à poils extra-doux qui respectent le verre trempé et les revêtements anti-reflets.
+
+      Que vous soyez un particulier équipé de panneaux solaires en toiture de villa, un exploitant agricole (pompage solaire) ou un industriel disposant d'une centrale solaire sur toiture ou au sol, nos techniciens certifiés garantissent un nettoyage minutieux, sécurisé et un retour immédiat à votre rendement énergétique optimal.
+    `,
+    checklist: [
+      { title: 'Contrôle visuel pré-intervention', desc: 'Inspection préalable des modules, détection des micro-fissures éventuelles, points chauds ou câbles dégradés.' },
+      { title: 'Lavage à l’eau déminéralisée pure (osmosée)', desc: 'Utilisation exclusive d’une eau purifiée sans chlore ni calcaire, garantissant un séchage instantané sans aucun résidu.' },
+      { title: 'Brossage rotatif anti-abrasion', desc: 'Nettoyage mécanique doux avec brosses solaires spécifiques préservant intégralement le film anti-reflet des panneaux.' },
+      { title: 'Élimination des fientes et encrassements tenaces', desc: 'Décollement en douceur des résidus organiques d’oiseaux, pollens et boues collées par la rosée matinale.' },
+      { title: 'Dégagement des cadres et rigoles d’évacuation', desc: 'Nettoyage des contours en aluminium pour éviter la rétention d’eau stagnante et le verdissement.' },
+      { title: 'Rapport d’intervention & vérification de production', desc: 'Constat visuel avant/après et recommandations pour le planning optimal de vos futurs nettoyages.' }
+    ],
+    equipment: [
+      { name: 'Station Mobile d’Eau Pure Osmosée', desc: 'Système professionnel à résine déionisante produisant une eau à 0 ppm de minéraux.' },
+      { name: 'Perches Télescopiques Carbone Ultra-Légères', desc: 'Accès sécurisé aux toitures inclinées et hangars jusqu’à 15 mètres sans marcher sur les panneaux.' },
+      { name: 'Brosses Solaires Rotatives Spécifiques', desc: 'Brosses motorisées et manuelles conçues par des fabricants agréés pour modules photovoltaïques.' },
+      { name: 'Équipement de Sécurité Hauteur & EPI', desc: 'Harnais antichute professionnels, lignes de vie temporaires et mousquetons certifiés EN 361.' }
+    ],
+    process: [
+      { step: '01', title: 'Diagnostic & Devis Gratuit', desc: 'Estimation du nombre de panneaux, de la puissance installée (kWc), de la hauteur et de l’accessibilité.' },
+      { step: '02', title: 'Sécurisation & Choix des Horaires', desc: 'Intervention aux heures fraîches (tôt le matin) pour éviter tout choc thermique sur les verres chauds.' },
+      { step: '03', title: 'Brossage & Rinçage à l’Eau Pure', desc: 'Nettoyage méthodique rangée par rangée à l’eau pure déminéralisée pour un résultat immaculé.' },
+      { step: '04', title: 'Contrôle Final & Validation Client', desc: 'Vérification de la propreté sous tous les angles et contrôle immédiat de la hausse de puissance sur l’onduleur.' }
+    ],
+    faqs: [
+      { q: 'Pourquoi ne faut-il pas laver les panneaux avec l’eau du robinet ou un nettoyeur haute pression (Kärcher) ?', a: 'L’eau du robinet est chargée en calcaire qui cuit sous le soleil et forme un voile blanc opaque irréversible. Quant aux nettoyeurs haute pression, ils risquent de briser les joints d’étanchéité et provoquer des micro-fissures dans les cellules photovoltaïques. C’est pourquoi nous utilisons exclusivement de l’eau déminéralisée pure à basse pression avec brosses douces adaptées.' },
+      { q: 'À quelle fréquence doit-on nettoyer des panneaux solaires au Maroc ?', a: 'En raison des vents de poussière et du sable fréquent au Maroc, nous recommandons un nettoyage au minimum 2 à 4 fois par an (au printemps, après les épisodes de cherqui/sirocco en été, et à l’entrée de l’hiver). Pour les sites agricoles ou en bord de route, un passage bimestriel est conseillé.' },
+      { q: 'Quel est le gain réel de production après un nettoyage professionnel ?', a: 'Nos clients constatent régulièrement un gain immédiat de 15% à 30% de puissance produite sur leur onduleur, particulièrement après de longues périodes sans pluie ou après un épisode de poussière fine.' },
+      { q: 'Intervenez-vous pour les particuliers et les grandes centrales au sol ?', a: 'Oui, nous équipons aussi bien les toitures résidentielles de villas (10 à 40 panneaux) que les hangars d’usines, les systèmes de pompage solaire agricole et les parcs photovoltaïques professionnels de plusieurs centaines de modules.' }
+    ]
   }
 ];
 
@@ -352,6 +407,9 @@ export const getServiceSlug = (serviceOrTitle) => {
     return getServiceSlug(serviceOrTitle.title);
   }
   const text = String(serviceOrTitle || '').toLowerCase().trim();
+  if (text.includes('solaire') || text.includes('panneau') || text.includes('photovoltaique')) {
+    return 'nettoyage-panneaux-solaires';
+  }
   if (text.includes('vitre') || text.includes('facade') || text.includes('fenetre')) {
     return 'nettoyage-de-vitres';
   }

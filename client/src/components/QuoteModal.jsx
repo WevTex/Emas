@@ -4,6 +4,7 @@ import { useSiteData } from '../context/SiteDataContext';
 
 const serviceOptions = [
   'Nettoyage de Vitres',
+  'Nettoyage de Panneaux Solaires',
   'Canapés, Tapis et Moquettes',
   'Grand Ménage',
   'Nettoyage Fin de Chantier',

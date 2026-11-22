@@ -34,11 +34,13 @@ function SiteShell() {
   ];
 
   const serviceLinks = [
-    'Nettoyage a domicile',
-    'Nettoyage bureaux',
+    'Nettoyage de vitres',
+    'Panneaux solaires & photovoltaïque',
+    'Nettoyage bureaux & locaux',
     'Grand nettoyage',
     'Nettoyage fin de chantier',
-    'Vitrerie et facades'
+    'Canapés & tapis',
+    'Traitement des sols'
   ];
 
   useEffect(() => {

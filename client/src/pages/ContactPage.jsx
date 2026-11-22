@@ -6,6 +6,7 @@ import { buildBreadcrumbSchema, buildFaqSchema, buildWebPageSchema } from '../se
 
 const serviceOptions = [
   'Nettoyage de Vitres',
+  'Nettoyage de Panneaux Solaires',
   'Canapés, Tapis et Moquettes',
   'Grand Ménage',
   'Nettoyage Fin de Chantier',
