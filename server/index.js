@@ -142,6 +142,18 @@ const defaultSiteContent = {
         '/services/bureaux-2.png',
         '/services/bureaux-3.png'
       ]
+    },
+    {
+      slug: 'nettoyage-panneaux-solaires',
+      title: 'Nettoyage de Panneaux Solaires',
+      description: 'Lavage professionnel à l’eau déminéralisée pure et brosses douces anti-rayures pour restaurer le rendement optimal de vos installations photovoltaïques.',
+      icon: 'bi-sun-fill',
+      image: '/services/solaire-1.jpg',
+      images: [
+        '/services/solaire-1.jpg',
+        '/services/solaire-2.jpg',
+        '/services/solaire-3.jpg'
+      ]
     }
   ],
   story: {
