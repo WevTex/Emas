@@ -2,13 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataContext';
-import heroImage from '../assets/hero.jpeg';
 import Seo from '../components/Seo';
-import { resolveMediaPath } from '../utils/resolveMediaPath';
+import { optimizedPhoto, resolveMediaPath } from '../utils/resolveMediaPath';
 import ServiceCardImage from '../components/ServiceCardImage';
 import { getServiceSlug } from '../data/servicesData';
 import {
-  buildBreadcrumbSchema,
   buildFaqSchema,
   buildOrganizationSchema,
   buildWebPageSchema,
@@ -101,16 +99,16 @@ function HomePage() {
   const [openFaq, setOpenFaq] = useState(0);
   const phoneDigits = (content.phone || '').replace(/[^\d+]/g, '');
   const whatsappDigits = (content.phone || '').replace(/\D/g, '');
-  const resolvedHeroImage = content?.hero?.backgroundImage
-    ? resolveMediaPath(content.hero.backgroundImage, apiBaseUrl)
-    : heroImage;
+  const heroImage = content?.hero?.backgroundImage || 'hero.jpeg';
+  const resolvedHeroImage = resolveMediaPath(optimizedPhoto(heroImage), apiBaseUrl);
+  const mobileHeroImage = resolvedHeroImage === 'hero.webp' ? 'hero-mobile.webp' : resolvedHeroImage;
 
   const heroBackgrounds = useMemo(
     () => [
-      resolvedHeroImage || '/hero.jpeg',
-      '/hero-2.jpg',
-      '/hero-3.jpg',
-      '/hero-4.jpg'
+      resolvedHeroImage,
+      'hero-2.webp',
+      'hero-3.webp',
+      'hero-4.webp'
     ],
     [resolvedHeroImage]
   );
@@ -148,24 +146,17 @@ function HomePage() {
   const rightFaqs = homeFaqs.slice(Math.ceil(homeFaqs.length / 2));
 
 
-  const googleStyleReviews = useMemo(
-    () =>
-      content.testimonials.map((item, index) => ({
-        ...item,
-        date: ['il y a 2 jours', 'il y a 1 semaine', 'il y a 2 semaines'][index % 3],
-        badge: ['Guide Local', 'Utilisateur Verifie', 'Guide Local'][index % 3],
-        avatar: `https://i.pravatar.cc/100?img=${index + 12}`
-      })),
-    [content.testimonials]
-  );
-  const featuredReview = googleStyleReviews[0];
-  const compactReviews = googleStyleReviews.slice(1);
+  const [featuredReview, ...compactReviews] = content.testimonials || [];
 
   return (
     <>
+      <link rel="preload" as="image" href={resolvedHeroImage} media={mobileHeroImage === resolvedHeroImage ? undefined : '(min-width: 768px)'} fetchPriority="high" />
+      {mobileHeroImage !== resolvedHeroImage && (
+        <link rel="preload" as="image" href={mobileHeroImage} media="(max-width: 767.98px)" fetchPriority="high" />
+      )}
       <Seo
-        title="Nettoyage Professionnel pour Domiciles et Entreprises"
-        description="EMAS Nettoyage intervient pour entretien, grand nettoyage, nettoyage bureaux, fin de chantier, vitres, tapis, canapes et desinfection au Maroc."
+        title="Société de nettoyage au Maroc"
+        description="EMAS Nettoyage intervient à Casablanca, Rabat et partout au Maroc : femme de ménage, entretien de bureaux, nettoyage après travaux, vitres, tapis et canapés."
         path="/"
         image="hero.jpeg"
         keywords="nettoyage maroc, nettoyage casablanca, nettoyage bureaux, grand nettoyage, nettoyage fin de chantier, societe de nettoyage"
@@ -177,11 +168,14 @@ function HomePage() {
             path: '/',
             description: 'Services de nettoyage professionnel pour particuliers et entreprises au Maroc.'
           }),
-          buildBreadcrumbSchema([{ name: 'Accueil', path: '/' }]),
           buildFaqSchema(homeFaqs)
         ]}
       />
-      <section className="hero-section" style={{ backgroundImage: `url(${heroBackgrounds[heroBgIndex]})` }}>
+      <section className="hero-section">
+        <picture>
+          <source media="(max-width: 767.98px)" srcSet={heroBgIndex === 0 ? mobileHeroImage : heroBackgrounds[heroBgIndex]} />
+          <img src={heroBackgrounds[heroBgIndex]} alt="" className="hero-background" fetchPriority="high" />
+        </picture>
         <div className="hero-overlay" />
         
         {/* Navigation Buttons to switch background images */}
@@ -310,15 +304,17 @@ function HomePage() {
         <div className="container">
           <h2 className="section-title">Qui Sommes-Nous ?</h2>
           <p className="home-about-lead text-center">
-            EMAS Nettoyage intervient à domicile et en entreprise avec des équipes professionnelles, des femmes de ménage qualifiées et un matériel professionnel de pointe pour un résultat irréprochable.
+            EMAS Nettoyage intervient à domicile et en entreprise à Casablanca, Mohammedia, Rabat, Marrakech et Tanger.
+            Consultez nos <Link to="/fleet">zones d’intervention au Maroc</Link> et indiquez votre ville dans votre demande de devis.
           </p>
           <div className="row g-4 mt-2 align-items-stretch">
             <div className="col-lg-5">
               <div className="about-photo-wrap h-100">
                 <img
                   src={resolvedHeroImage}
-                  alt="EMAS Nettoyage service"
+                  alt="Équipe EMAS Nettoyage en intervention"
                   className="about-photo"
+                  loading="lazy"
                 />
               </div>
             </div>
@@ -423,18 +419,21 @@ function HomePage() {
                   <img
                     src="7.jpeg"
                     alt="Equipe EMAS Nettoyage avec aspirateur professionnel"
+                    loading="lazy"
                   />
                 </div>
                 <div className="ops-photo-small ops-photo-small-top">
                   <img
                     src="1.jpeg"
                     alt="Nettoyage soigne d une cuisine"
+                    loading="lazy"
                   />
                 </div>
                 <div className="ops-photo-small ops-photo-small-bottom">
                   <img
                     src="6.jpeg"
                     alt="Desinfection professionnelle des surfaces"
+                    loading="lazy"
                   />
                 </div>
                 <div className="ops-photo-badge">
@@ -484,7 +483,7 @@ function HomePage() {
 
       <section className="section reviews-creative-section">
         <div className="container">
-          <h2 className="section-title">Avis Clients</h2>
+          <h2 className="section-title">Témoignages clients</h2>
           <p className="reviews-subtitle">Avec EMAS Nettoyage, chaque espace retrouve une sensation propre, saine et accueillante.</p>
           {featuredReview && (
             <div className="reviews-studio mt-4">
@@ -497,31 +496,15 @@ function HomePage() {
               >
                 <div className="review-feature-top">
                   <div className="review-person-pill">
-                    <img src={featuredReview.avatar} alt={featuredReview.name} className="review-avatar" />
                     <div>
                       <h6>{featuredReview.name}</h6>
                       <span>{featuredReview.role}</span>
                     </div>
                   </div>
-                  <div className="review-score">
-                    <strong>5.0</strong>
-                    <span>Note client</span>
-                  </div>
                 </div>
 
-                <div className="review-feature-stars">
-                  <i className="bi bi-star-fill" />
-                  <i className="bi bi-star-fill" />
-                  <i className="bi bi-star-fill" />
-                  <i className="bi bi-star-fill" />
-                  <i className="bi bi-star-fill" />
-                </div>
                 <p className="review-feature-text">"{featuredReview.text}"</p>
 
-                <div className="review-feature-footer">
-                  <span><i className="bi bi-patch-check-fill" /> Avis verifie</span>
-                  <span>{featuredReview.date}</span>
-                </div>
               </motion.article>
 
               <div className="reviews-side-stack">
@@ -535,7 +518,6 @@ function HomePage() {
                     transition={{ duration: 0.5, delay: 0.08 * index }}
                   >
                     <div className="review-note-top">
-                      <img src={person.avatar} alt={person.name} className="review-note-avatar" />
                       <div>
                         <h6>{person.name}</h6>
                         <span>{person.role}</span>
@@ -543,10 +525,6 @@ function HomePage() {
                       <i className="bi bi-quote review-note-quote" />
                     </div>
                     <p>"{person.text}"</p>
-                    <div className="review-note-footer">
-                      <span><i className="bi bi-star-fill" /> 5/5</span>
-                      <small>{person.date}</small>
-                    </div>
                   </motion.article>
                 ))}
               </div>

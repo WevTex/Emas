@@ -19,11 +19,11 @@ function ServicesPage() {
   return (
     <>
       <Seo
-        title="Services de Nettoyage Professionnel"
-        description="Tous les services EMAS Nettoyage: domicile, bureaux, fin de chantier, vitres, tapis, canapes, espaces communs, desinfection et evenementiel."
+        title="Nos services de nettoyage au Maroc"
+        description="Comparez les prestations EMAS : ménage à domicile, nettoyage de bureaux, fin de chantier, vitres, panneaux solaires, textiles et rénovation des sols."
         path="/services"
         image={content.hero.backgroundImage}
-        keywords="service nettoyage, nettoyage domicile, nettoyage bureaux, nettoyage fin de chantier, vitres, tapis, canapes, desinfection"
+        keywords="femme de ménage, service nettoyage, nettoyage domicile, nettoyage bureaux, nettoyage fin de chantier, vitres, tapis, canapes, desinfection"
         structuredData={[
           buildWebPageSchema({
             name: 'Services EMAS Nettoyage',
@@ -53,7 +53,8 @@ function ServicesPage() {
             </span>
             <h2 className="section-title">Nos Services de Nettoyage</h2>
             <p className="section-copy mx-auto" style={{ maxWidth: '680px' }}>
-              Une gamme complète de prestations de nettoyage professionnel adaptées aux particuliers, entreprises, commerces et chantiers avec un standard de qualité rigoureux.
+              Trouvez une femme de ménage à domicile, une équipe pour la remise en état après travaux ou un service d’entretien régulier.
+              Pour les commerces, immeubles et entrepôts, consultez nos <Link to="/services-entreprises">services de nettoyage pour entreprises</Link>.
             </p>
           </div>
 
@@ -94,7 +95,8 @@ function ServicesPage() {
             <div className="col-lg-6">
               <div className="showcase-img-mosaic">
                 <img
-                  src="/equipe-menage.jpg"
+                  src="/equipe-menage.webp"
+                  loading="lazy"
                   alt="Équipe professionnelle et femmes de ménage EMAS Nettoyage"
                   className="showcase-main-photo"
                 />
@@ -110,11 +112,11 @@ function ServicesPage() {
               </div>
               <div className="showcase-sub-gallery">
                 <div className="showcase-sub-img-wrap">
-                  <img src="/services/bureaux-3.png" alt="Agents de nettoyage en intervention entreprise" />
+                  <img src="/services/bureaux-3.webp" alt="Agents de nettoyage en intervention entreprise" loading="lazy" />
                   <div className="showcase-sub-caption">Entretien Soigné & Discret</div>
                 </div>
                 <div className="showcase-sub-img-wrap">
-                  <img src="/services/chantier-1.jpg" alt="Femmes de ménage et équipe fin de chantier" />
+                  <img src="/services/chantier-1.webp" alt="Femmes de ménage et équipe fin de chantier" loading="lazy" />
                   <div className="showcase-sub-caption">Intervention en Équipe</div>
                 </div>
               </div>
@@ -202,7 +204,7 @@ function ServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="equipment-showcase-card">
                 <div className="equipment-card-img-wrap">
-                  <img src="/services/sols-1.jpg" alt="Monobrosse industrielle lustrage et décapage marbre" />
+                  <img src="/services/sols-1.webp" alt="Monobrosse industrielle lustrage et décapage marbre" loading="lazy" />
                   <span className="equipment-badge-overlay">Sols & Marbre</span>
                 </div>
                 <div className="equipment-card-content">
@@ -217,7 +219,7 @@ function ServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="equipment-showcase-card">
                 <div className="equipment-card-img-wrap">
-                  <img src="/services/canapes-1.jpg" alt="Injecteur-extracteur nettoyage canapé et tapis" />
+                  <img src="/services/canapes-1.webp" alt="Injecteur-extracteur nettoyage canapé et tapis" loading="lazy" />
                   <span className="equipment-badge-overlay">Textiles & Meubles</span>
                 </div>
                 <div className="equipment-card-content">
@@ -232,7 +234,7 @@ function ServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="equipment-showcase-card">
                 <div className="equipment-card-img-wrap">
-                  <img src="/services/vitres-1.jpg" alt="Perche télescopique nettoyage vitres en hauteur" />
+                  <img src="/services/vitres-1.webp" alt="Perche télescopique nettoyage vitres en hauteur" loading="lazy" />
                   <span className="equipment-badge-overlay">Vitrerie Haute Précision</span>
                 </div>
                 <div className="equipment-card-content">
@@ -247,7 +249,7 @@ function ServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="equipment-showcase-card">
                 <div className="equipment-card-img-wrap">
-                  <img src="/materiel-pro.jpg" alt="Produits écologiques et aspirateurs HEPA" />
+                  <img src="/materiel-pro.jpg" alt="Produits écologiques et aspirateurs HEPA" loading="lazy" />
                   <span className="equipment-badge-overlay">Hygiène & Santé</span>
                 </div>
                 <div className="equipment-card-content">

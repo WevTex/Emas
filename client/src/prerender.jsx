@@ -1,0 +1,56 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import process from 'node:process';
+import { renderToString } from 'react-dom/server';
+import { StaticRouter } from 'react-router-dom';
+import App from './App';
+import Seo from './components/Seo';
+import { detailedServices } from './data/servicesData';
+import { publicPages } from './routes';
+import { SITE_URL, toAbsoluteUrl } from './seo/site';
+
+const outputDirectory = resolve('dist');
+const publicPaths = [
+  ...publicPages.map(({ path }) => path),
+  ...detailedServices.map(({ slug }) => `/services/${slug}`)
+];
+
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...publicPaths.map((path) => `  <url><loc>${toAbsoluteUrl(path)}</loc></url>`),
+  '</urlset>'
+].join('\n');
+
+await writeFile(resolve(outputDirectory, 'sitemap.xml'), `${sitemap}\n`);
+await writeFile(resolve(outputDirectory, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+
+// The GitHub Pages mirror navigates with hash URLs and shares the production canonicals.
+if (!process.env.GITHUB_ACTIONS || process.env.VERCEL) {
+  const template = await readFile(resolve(outputDirectory, 'index.html'), 'utf8');
+
+  for (const path of [...publicPaths, '/admin', '/404']) {
+    const language = publicPages.find((page) => page.path === path)?.language || 'fr';
+    const markup = renderToString(
+      <>
+        {path === '/admin' && <Seo title="Connexion Admin" description="Connexion admin EMAS." noindex />}
+        <div id="root" data-prerendered={path}>
+          {path !== '/admin' && <App router={StaticRouter} location={path} />}
+        </div>
+      </>
+    );
+    const contentStart = markup.indexOf('<div id="root"');
+    const head = markup.slice(0, contentStart).replace(/<(title|link|meta)(?=[\s>])/g, '<$1 data-prerendered-head=""');
+    const content = markup.slice(contentStart);
+    const html = template
+      .replace('<html lang="fr">', `<html lang="${language}">`)
+      .replace('</head>', () => `${head}\n  </head>`)
+      .replace('<div id="root"></div>', () => content);
+    const pageFile = resolve(outputDirectory, path === '/' ? 'index.html' : `${path.slice(1)}.html`);
+
+    await mkdir(dirname(pageFile), { recursive: true });
+    await writeFile(pageFile, html);
+  }
+
+  console.log(`Prerendered ${publicPaths.length} public pages for ${SITE_URL}.`);
+}

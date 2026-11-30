@@ -57,6 +57,15 @@ const defaultBlogPosts = [
   }
 ];
 
+const homeHousekeepingService = {
+  slug: 'femme-de-menage',
+  title: 'Femme de ménage à domicile',
+  description: 'EMAS met à votre disposition une femme de ménage pour l’entretien de votre appartement ou de votre maison, pour un passage ponctuel ou régulier.',
+  icon: 'bi-house-heart-fill',
+  image: '/equipe-menage.jpg',
+  images: ['/equipe-menage.jpg', '/services/domicile.jpg', '/services/grand-menage-2.jpg']
+};
+
 const defaultSiteContent = {
   company: 'EMAS Nettoyage',
   phone: '+212 725 57 25 50',
@@ -71,6 +80,7 @@ const defaultSiteContent = {
     backgroundImage: '/hero.jpeg'
   },
   services: [
+    homeHousekeepingService,
     {
       slug: 'nettoyage-de-vitres',
       title: 'Nettoyage de Vitres',
@@ -269,7 +279,15 @@ const readSiteContent = () => {
   if (!payload || typeof payload !== 'object') {
     return defaultSiteContent;
   }
-  return { ...defaultSiteContent, ...payload };
+  const content = { ...defaultSiteContent, ...payload };
+  const services = Array.isArray(content.services) ? content.services : defaultSiteContent.services;
+  const hasHomeHousekeeping = services.some((service) =>
+    service?.slug === homeHousekeepingService.slug || service?.title === homeHousekeepingService.title
+  );
+  return {
+    ...content,
+    services: hasHomeHousekeeping ? services : [homeHousekeepingService, ...services]
+  };
 };
 
 const saveSiteContent = (content) => {

@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useSiteData } from '../context/SiteDataContext';
+import { detailedServices } from '../data/servicesData';
 import logo from '../assets/logo.png';
 import ChatAssistant from './ChatAssistant';
 import QuoteModal from './QuoteModal';
@@ -29,18 +30,9 @@ function SiteShell() {
     { to: '/', label: 'Accueil' },
     { to: '/services', label: 'Services' },
     { to: '/services-entreprises', label: 'Services aux Entreprises' },
+    { to: '/fleet', label: 'Équipes et zones d’intervention' },
     { to: '/gallery', label: 'Galerie' },
     { to: '/contact', label: 'Contact' }
-  ];
-
-  const serviceLinks = [
-    'Nettoyage de vitres',
-    'Panneaux solaires & photovoltaïque',
-    'Nettoyage bureaux & locaux',
-    'Grand nettoyage',
-    'Nettoyage fin de chantier',
-    'Canapés & tapis',
-    'Traitement des sols'
   ];
 
   useEffect(() => {
@@ -83,7 +75,7 @@ function SiteShell() {
   }, []);
 
   return (
-    <div className="cmpf-site">
+    <div className="cmpf-site" lang="fr">
       <header className="top-bar py-2">
         <div className="container d-flex justify-content-between align-items-center flex-wrap gap-2">
           <span><i className="bi bi-telephone me-2" />{phones.join(' | ')}</span>
@@ -132,10 +124,7 @@ function SiteShell() {
                 </div>
                 <p className="mt-3 mb-3">Nettoyage complet pour maisons, bureaux, commerces, chantiers, vitres, textiles et espaces communs.</p>
                 <div className="footer-socials">
-                  <a href="#!" aria-label="facebook"><i className="bi bi-facebook" /></a>
-                  <a href="#!" aria-label="instagram"><i className="bi bi-instagram" /></a>
-                  <a href="#!" aria-label="youtube"><i className="bi bi-youtube" /></a>
-                  <a href="#!" aria-label="whatsapp"><i className="bi bi-whatsapp" /></a>
+                  <a href={`https://wa.me/${whatsappDigits}`} target="_blank" rel="noreferrer" aria-label="WhatsApp EMAS Nettoyage"><i className="bi bi-whatsapp" /></a>
                 </div>
               </div>
             </div>
@@ -152,8 +141,8 @@ function SiteShell() {
             <div className="col-md-6 col-lg-4">
               <h6 className="footer-title">Services Nettoyage</h6>
               <ul className="footer-links">
-                {serviceLinks.map((item) => (
-                  <li key={item}><span>{item}</span></li>
+                {detailedServices.map(({ slug, title }) => (
+                  <li key={slug}><NavLink to={`/services/${slug}`}>{title}</NavLink></li>
                 ))}
               </ul>
             </div>

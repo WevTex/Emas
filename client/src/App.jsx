@@ -2,38 +2,27 @@ import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router
 import { SiteDataContext } from './context/SiteDataContext';
 import { useSiteContent } from './hooks/useSiteContent';
 import SiteShell from './components/SiteShell';
-import HomePage from './pages/HomePage';
-import ServicesPage from './pages/ServicesPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
-import EnterpriseServicesPage from './pages/EnterpriseServicesPage';
-import FleetPage from './pages/FleetPage';
-import GalleryPage from './pages/GalleryPage';
 import AdminBlogPage from './pages/AdminBlogPage';
-import ContactPage from './pages/ContactPage';
-import IndustrialMedicalizationPage from './pages/IndustrialMedicalizationPage';
-import MedicalCounterVisitPage from './pages/MedicalCounterVisitPage';
+import NotFoundPage from './pages/NotFoundPage';
+import { isGitHubPages, publicPages } from './routes';
 import './App.css';
 
-function App() {
+function App({ router, location }) {
   const siteData = useSiteContent();
-  const Router = window.location.hostname.endsWith('github.io') ? HashRouter : BrowserRouter;
+  const Router = router || (isGitHubPages(window.location.hostname) ? HashRouter : BrowserRouter);
 
   return (
     <SiteDataContext.Provider value={siteData}>
-      <Router>
+      <Router location={location}>
         <Routes>
           <Route element={<SiteShell />}>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/services" element={<ServicesPage />} />
+            {publicPages.map(({ path, Component }) => <Route key={path} path={path} element={<Component />} />)}
             <Route path="/services/:slug" element={<ServiceDetailPage />} />
-            <Route path="/services-entreprises" element={<EnterpriseServicesPage />} />
             <Route path="/services-entreprises/*" element={<Navigate to="/services-entreprises" replace />} />
-            <Route path="/fleet" element={<FleetPage />} />
-            <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/admin" element={<AdminBlogPage />} />
             <Route path="/admin/blog" element={<Navigate to="/admin" replace />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
       </Router>

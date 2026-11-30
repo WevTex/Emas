@@ -19,8 +19,8 @@ function GalleryPage() {
   return (
     <>
       <Seo
-        title="Galerie Nettoyage et Interventions"
-        description="Galerie des interventions EMAS Nettoyage: domicile, bureaux, chantiers, vitres, textiles, espaces communs et evenements au Maroc."
+        title="Galerie des interventions de nettoyage"
+        description="Découvrez en images les prestations EMAS au Maroc : entretien de logements et de bureaux, nettoyage des vitres et remise en état après travaux."
         path="/gallery"
         image={content.gallery[0]}
         keywords="galerie nettoyage, photos nettoyage, nettoyage bureaux, nettoyage chantier, emas nettoyage"
@@ -49,7 +49,7 @@ function GalleryPage() {
           <div className="gallery-grid mt-4">
             {content.gallery.concat(content.gallery).map((image, idx) => (
               <motion.div className="gallery-item" key={`${image}-${idx}`} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (idx % 6) * 0.05 }}>
-                <img src={resolveImage(image)} alt={`Intervention EMAS Nettoyage ${idx + 1}`} />
+                <img src={resolveImage(image)} alt={`Intervention EMAS Nettoyage ${idx + 1}`} loading="lazy" />
               </motion.div>
             ))}
           </div>

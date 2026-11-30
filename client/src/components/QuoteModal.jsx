@@ -1,19 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useSiteData } from '../context/SiteDataContext';
-
-const serviceOptions = [
-  'Nettoyage de Vitres',
-  'Nettoyage de Panneaux Solaires',
-  'Canapés, Tapis et Moquettes',
-  'Grand Ménage',
-  'Nettoyage Fin de Chantier',
-  'Traitement et Cristallisation des Sols',
-  'Nettoyage de Bureaux et Locaux',
-  'Services aux Entreprises (B2B)',
-  'Nettoyage à Domicile (Maison / Villa)',
-  'Autre prestation sur-mesure'
-];
+import { serviceOptions } from '../data/serviceOptions';
 
 function QuoteModal({ isOpen, onClose, initialData }) {
   const { apiBaseUrl } = useSiteData();
@@ -45,7 +33,7 @@ function QuoteModal({ isOpen, onClose, initialData }) {
         email: '',
         service: selectedService,
         title: defaultTitle,
-        message: ''
+        message: initialData?.area ? `Quartier ou commune : ${initialData.area}\n` : ''
       });
       setIsSuccess(false);
       setStatusMessage('');

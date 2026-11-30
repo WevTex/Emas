@@ -1,21 +1,10 @@
 import { useState } from 'react';
 import axios from 'axios';
+import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
+import { serviceOptions } from '../data/serviceOptions';
 import { buildBreadcrumbSchema, buildFaqSchema, buildWebPageSchema } from '../seo/schemas';
-
-const serviceOptions = [
-  'Nettoyage de Vitres',
-  'Nettoyage de Panneaux Solaires',
-  'Canapés, Tapis et Moquettes',
-  'Grand Ménage',
-  'Nettoyage Fin de Chantier',
-  'Traitement et Cristallisation des Sols',
-  'Nettoyage de Bureaux et Locaux',
-  'Services aux Entreprises (B2B)',
-  'Nettoyage à Domicile (Maison / Villa)',
-  'Autre prestation sur-mesure'
-];
 
 const contactFaqs = [
   {
@@ -123,8 +112,8 @@ function ContactPage() {
   return (
     <div className="contact-page-wrapper">
       <Seo
-        title="Contact & Demande de Devis Gratuit - EMAS Nettoyage Maroc"
-        description="Contactez EMAS Nettoyage pour un devis gratuit et rapide : domicile, bureaux, fin de chantier, vitres, canapés, tapis et sols partout au Maroc. Réponse sous 1h."
+        title="Contact et devis de nettoyage"
+        description="Demandez un devis de nettoyage à EMAS au Maroc. Indiquez votre ville, la prestation et vos disponibilités. Contact par formulaire, téléphone ou WhatsApp."
         path="/contact"
         keywords="contact emas nettoyage, devis nettoyage gratuit, telephone nettoyage casablanca, societe nettoyage maroc whatsapp"
         structuredData={[
@@ -230,15 +219,11 @@ function ContactPage() {
                   </div>
                   <div className="contact-info-text">
                     <h6>Zones d'Intervention</h6>
-                    <p>Casablanca, Rabat, Mohammedia, Marrakech, Tanger et tout le Maroc</p>
+                    <p>Casablanca, Rabat, Mohammedia, Marrakech et Tanger. <Link to="/fleet" className="link-light">Voir nos zones d’intervention au Maroc</Link>.</p>
                   </div>
                 </div>
 
-                {/* Social Media Section */}
                 <div className="pt-3 border-top border-white border-opacity-10 mt-auto">
-                  <h6 className="text-uppercase small fw-bold mb-3" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
-                    <i className="bi bi-share-fill me-1" /> Suivez-Nous Sur les Réseaux Sociaux
-                  </h6>
                   <div className="contact-social-grid">
                     <a
                       href={`https://wa.me/${whatsappDigits}`}
@@ -248,42 +233,6 @@ function ContactPage() {
                       aria-label="WhatsApp EMAS Nettoyage"
                     >
                       <i className="bi bi-whatsapp" /> WhatsApp
-                    </a>
-                    <a
-                      href="https://instagram.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="social-btn-brand instagram"
-                      aria-label="Instagram EMAS Nettoyage"
-                    >
-                      <i className="bi bi-instagram" /> Instagram
-                    </a>
-                    <a
-                      href="https://facebook.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="social-btn-brand facebook"
-                      aria-label="Facebook EMAS Nettoyage"
-                    >
-                      <i className="bi bi-facebook" /> Facebook
-                    </a>
-                    <a
-                      href="https://tiktok.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="social-btn-brand tiktok"
-                      aria-label="TikTok EMAS Nettoyage"
-                    >
-                      <i className="bi bi-tiktok" /> TikTok
-                    </a>
-                    <a
-                      href="https://linkedin.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="social-btn-brand linkedin"
-                      aria-label="LinkedIn EMAS Nettoyage"
-                    >
-                      <i className="bi bi-linkedin" /> LinkedIn
                     </a>
                   </div>
                 </div>

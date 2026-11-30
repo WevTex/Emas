@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
+import { optimizedPhoto } from '../utils/resolveMediaPath';
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -12,7 +13,8 @@ import {
 
 const b2bSectors = [
   {
-    title: 'Bureaux, Open Spaces & Sièges Sociaux',
+    slug: 'nettoyage-de-bureaux',
+    title: 'Nettoyage de bureaux et open spaces',
     badge: 'Tertiaire & Corporate',
     icon: 'bi-building',
     image: '/services/bureaux-1.png',
@@ -25,7 +27,8 @@ const b2bSectors = [
     ]
   },
   {
-    title: 'Commerces, Boutiques & Showrooms',
+    slug: 'nettoyage-de-commerces',
+    title: 'Nettoyage de boutiques et showrooms',
     badge: 'Retail & Commerce',
     icon: 'bi-shop',
     image: '/services/bureaux.jpg',
@@ -38,7 +41,8 @@ const b2bSectors = [
     ]
   },
   {
-    title: 'Sites Industriels, Dépôts & Entrepôts',
+    slug: 'nettoyage-industriel',
+    title: 'Nettoyage industriel et d’entrepôts',
     badge: 'Industrie & Logistique',
     icon: 'bi-gear-wide-connected',
     image: '/services/chantier-2.jpg',
@@ -51,7 +55,8 @@ const b2bSectors = [
     ]
   },
   {
-    title: 'Syndics, Copropriétés & Immeubles',
+    slug: 'nettoyage-parties-communes',
+    title: 'Entretien des parties communes',
     badge: 'Immobilier & Résidentiel',
     icon: 'bi-door-open-fill',
     image: '/services/sols-2.jpg',
@@ -64,7 +69,8 @@ const b2bSectors = [
     ]
   },
   {
-    title: 'Nettoyage de Fin de Chantier B2B',
+    slug: 'nettoyage-fin-de-chantier',
+    title: 'Nettoyage de fin de chantier',
     badge: 'BTP & Rénovation',
     icon: 'bi-cone-striped',
     image: '/services/chantier-1.jpg',
@@ -77,7 +83,8 @@ const b2bSectors = [
     ]
   },
   {
-    title: 'Événements Professionnels & Salons',
+    slug: 'nettoyage-evenementiel',
+    title: 'Nettoyage de salons et événements',
     badge: 'Événementiel & Congrès',
     icon: 'bi-calendar2-check',
     image: '/services/bureaux-3.png',
@@ -130,7 +137,7 @@ function EnterpriseServicesPage() {
       new CustomEvent('cmpf-open-book-panel', {
         detail: {
           title: 'Devis Nettoyage Entreprise B2B',
-          service: 'Nettoyage pour Entreprises',
+          service: 'Services aux Entreprises (B2B)',
           copy: 'Indiquez-nous votre type de local (bureaux, magasin, usine, chantier), superficie approximative et fréquence souhaitée.'
         }
       })
@@ -140,8 +147,8 @@ function EnterpriseServicesPage() {
   return (
     <div className="b2b-services-wrapper">
       <Seo
-        title="Services aux Entreprises - Nettoyage Bureaux & Locaux Professionnels au Maroc"
-        description="Société de nettoyage professionnel pour entreprises au Maroc : bureaux, open-spaces, commerces, chantiers, syndics et usines. Contrats flexibles, devis gratuit sous 24h."
+        title="Contrats de nettoyage pour entreprises au Maroc"
+        description="Confiez l’entretien de vos bureaux, commerces, entrepôts ou parties communes à EMAS. Découvrez nos prestations pour entreprises et demandez un devis."
         path="/services-entreprises"
         image="/services/bureaux-1.png"
         keywords="nettoyage entreprise maroc, nettoyage bureaux casablanca, entretien locaux professionnels, societe nettoyage entreprise, contrat nettoyage b2b"
@@ -257,7 +264,8 @@ function EnterpriseServicesPage() {
               <div className="service-detail-gallery-card">
                 <div className="service-detail-img-container" style={{ height: '360px' }}>
                   <img
-                    src="/services/bureaux-1.png"
+                    src="/services/bureaux-1.webp"
+                    fetchPriority="high"
                     alt="Nettoyage bureaux et sièges d'entreprises"
                     className="service-detail-main-img"
                   />
@@ -291,13 +299,14 @@ function EnterpriseServicesPage() {
           </div>
 
           <div className="row g-4">
-            {b2bSectors.map((sector, idx) => (
-              <div className="col-md-6 col-lg-4" key={idx}>
+            {b2bSectors.map((sector) => (
+              <div className="col-md-6 col-lg-4" key={sector.slug}>
                 <div className="b2b-sector-card h-100 bg-white rounded-4 overflow-hidden border shadow-sm d-flex flex-column">
                   <div className="b2b-sector-img-wrap" style={{ height: '200px', overflow: 'hidden', position: 'relative' }}>
                     <img
-                      src={sector.image}
+                      src={optimizedPhoto(sector.image)}
                       alt={sector.title}
+                      loading="lazy"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
                     <span className="badge position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill text-white" style={{ background: 'rgba(4, 80, 141, 0.88)', backdropFilter: 'blur(4px)' }}>
@@ -305,7 +314,9 @@ function EnterpriseServicesPage() {
                     </span>
                   </div>
                   <div className="p-4 flex-grow-1 d-flex flex-column">
-                    <h5 className="fw-bold mb-2" style={{ color: '#04508d' }}>{sector.title}</h5>
+                    <h3 className="h5 fw-bold mb-2">
+                      <Link to={`/services/${sector.slug}`} style={{ color: '#04508d' }}>{sector.title}</Link>
+                    </h3>
                     <p className="small text-muted mb-3">{sector.description}</p>
                     <ul className="list-unstyled small mb-4 flex-grow-1">
                       {sector.features.map((f, i) => (

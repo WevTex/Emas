@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { resolveMediaPath } from '../utils/resolveMediaPath';
+import { optimizedPhoto, resolveMediaPath } from '../utils/resolveMediaPath';
 
 function ServiceCardImage({ service, defaultIdx = 0 }) {
   const serviceTitle = (service.title || '').toLowerCase();
@@ -33,7 +33,7 @@ function ServiceCardImage({ service, defaultIdx = 0 }) {
     setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
   };
 
-  const currentSrc = resolveMediaPath(images[currentIndex]);
+  const currentSrc = resolveMediaPath(optimizedPhoto(images[currentIndex]));
 
   return (
     <div className="home-service-image-wrap">

@@ -13,6 +13,14 @@ export const fallbackData = {
   },
   services: [
     {
+      slug: 'femme-de-menage',
+      title: 'Femme de ménage à domicile',
+      description: 'EMAS met à votre disposition une femme de ménage pour l’entretien de votre appartement ou de votre maison, pour un passage ponctuel ou régulier.',
+      icon: 'bi-house-heart-fill',
+      image: '/equipe-menage.jpg',
+      images: ['/equipe-menage.jpg', '/services/domicile.jpg', '/services/grand-menage-2.jpg']
+    },
+    {
       slug: 'nettoyage-de-vitres',
       title: 'Nettoyage de Vitres',
       description: 'Lavage professionnel de vitres, vitrines de magasins, baies vitrees et facades avec equipement adapte et finition sans traces.',

@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { getServiceBySlug, detailedServices } from '../data/servicesData';
+import { windowCleaningPaths } from '../data/windowCleaningLocales';
 import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
+import NotFoundPage from './NotFoundPage';
+import { optimizedPhoto } from '../utils/resolveMediaPath';
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -16,17 +19,19 @@ function ServiceDetailPage() {
   const { content } = useSiteData();
   const [activeImgIndex, setActiveImgIndex] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
+  const [selectedArea, setSelectedArea] = useState('');
 
   useEffect(() => {
     window.scrollTo(0, 0);
     setActiveImgIndex(0);
     setOpenFaq(0);
+    setSelectedArea('');
   }, [slug]);
 
   const service = getServiceBySlug(slug);
 
   if (!service) {
-    return <Navigate to="/services" replace />;
+    return <NotFoundPage />;
   }
 
   const phoneDigits = (content?.phone || '+212 725 57 25 50').replace(/[^\d+]/g, '');
@@ -39,12 +44,14 @@ function ServiceDetailPage() {
     }
     window.dispatchEvent(
       new CustomEvent('cmpf-open-book-panel', {
-        detail: { service: service.title }
+        detail: { service: service.title, area: service.quoteGuidance.areas ? selectedArea : undefined }
       })
     );
   };
 
   const otherServices = detailedServices.filter((s) => s.slug !== service.slug);
+  const servicePath = `/services/${service.slug}`;
+  const hasArabicVersion = servicePath === windowCleaningPaths['fr-MA'];
 
   const prevImage = () => {
     setActiveImgIndex((prev) => (prev - 1 + service.images.length) % service.images.length);
@@ -59,9 +66,9 @@ function ServiceDetailPage() {
       <Seo
         title={service.seoTitle}
         description={service.seoDescription}
-        path={`/services/${service.slug}`}
+        path={servicePath}
+        alternates={hasArabicVersion ? windowCleaningPaths : undefined}
         image={service.images[0]}
-        keywords={service.seoKeywords}
         structuredData={[
           buildWebPageSchema({
             name: service.title,
@@ -101,6 +108,11 @@ function ServiceDetailPage() {
               </li>
             </ol>
           </nav>
+          {hasArabicVersion && (
+            <Link className="btn btn-sm btn-outline-primary mb-3" to={windowCleaningPaths['ar-MA']} lang="ar-MA" hrefLang="ar-MA">
+              العربية
+            </Link>
+          )}
 
           <div className="row align-items-center g-4">
             <motion.div
@@ -164,9 +176,10 @@ function ServiceDetailPage() {
               <div className="service-detail-gallery-card">
                 <div className="service-detail-img-container">
                   <img
-                    src={service.images[activeImgIndex]}
+                    src={optimizedPhoto(service.images[activeImgIndex] || service.images[0])}
                     alt={`${service.title} - Photo ${activeImgIndex + 1}`}
                     className="service-detail-main-img"
+                    fetchPriority="high"
                   />
                   <div className="service-detail-badge-count">
                     {activeImgIndex + 1} / {service.images.length} Photos
@@ -201,7 +214,7 @@ function ServiceDetailPage() {
                       onClick={() => setActiveImgIndex(i)}
                       aria-label={`Afficher la photo ${i + 1}`}
                     >
-                      <img src={img} alt={`Miniature ${i + 1}`} />
+                      <img src={optimizedPhoto(img)} alt={`${service.title} – aperçu ${i + 1}`} loading="lazy" />
                     </button>
                   ))}
                 </div>
@@ -224,15 +237,39 @@ function ServiceDetailPage() {
                 <p className="lead" style={{ color: '#2d3748', lineHeight: 1.8 }}>
                   {service.detailedOverview}
                 </p>
+                {service.overviewSections?.map(({ title, text }) => (
+                  <div key={title} className="mt-4">
+                    <h3 className="h5 fw-bold">{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                ))}
               </div>
             </div>
             <div className="col-lg-4">
               <div className="service-quote-box p-4 rounded-4 shadow-sm text-center" style={{ background: 'linear-gradient(135deg, #f0f9ff 0%, #e6f4fe 100%)', border: '1.5px solid #bae3ff' }}>
-                <i className="bi bi-shield-check text-primary" style={{ fontSize: '3rem' }} />
-                <h4 className="fw-bold mt-2 mb-2" style={{ color: '#04508d' }}>Garantie de Satisfaction</h4>
+                <i className="bi bi-file-earmark-text text-primary" style={{ fontSize: '3rem' }} />
+                <h3 className="h4 fw-bold mt-2 mb-2" style={{ color: '#04508d' }}>{service.quoteGuidance.title}</h3>
                 <p className="small text-muted mb-4">
-                  Chaque intervention est rigoureusement contrôlée avec vous avant le départ de notre équipe.
+                  {service.quoteGuidance.description}
                 </p>
+                {service.quoteGuidance.areas && (
+                  <div className="text-start mb-3">
+                    <label className="form-label fw-semibold" htmlFor="service-quote-area">Quartier ou commune</label>
+                    <select
+                      id="service-quote-area"
+                      className="form-select"
+                      value={selectedArea}
+                      onChange={(event) => setSelectedArea(event.target.value)}
+                    >
+                      <option value="">Autre secteur ou à préciser</option>
+                      {service.quoteGuidance.areas.map(({ label, names }) => (
+                        <optgroup key={label} label={label}>
+                          {names.map((name) => <option key={name} value={name}>{name}</option>)}
+                        </optgroup>
+                      ))}
+                    </select>
+                  </div>
+                )}
                 <button
                   type="button"
                   onClick={openQuickBook}
@@ -278,7 +315,7 @@ function ServiceDetailPage() {
       </section>
 
       {/* Equipment used */}
-      <section className="section bg-white py-5">
+      <section className="section bg-white py-5" hidden={service.equipment.length === 0}>
         <div className="container">
           <div className="text-center mb-5">
             <span className="badge px-3 py-2 rounded-pill mb-2" style={{ background: '#e1f2ff', color: '#04508d', fontWeight: 700 }}>
@@ -419,8 +456,9 @@ function ServiceDetailPage() {
                 <div className="other-service-card h-100 bg-white rounded-4 overflow-hidden shadow-sm border">
                   <div className="other-service-img-wrap" style={{ height: '180px', overflow: 'hidden' }}>
                     <img
-                      src={item.images[0]}
+                      src={optimizedPhoto(item.images[0])}
                       alt={item.title}
+                      loading="lazy"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
                   </div>

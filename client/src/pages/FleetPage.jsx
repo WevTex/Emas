@@ -12,8 +12,8 @@ function FleetPage() {
   return (
     <>
       <Seo
-        title="Equipes et Materiel de Nettoyage"
-        description="EMAS Nettoyage mobilise equipes domicile, equipes professionnelles, machines, produits et materiel adaptes dans plusieurs villes du Maroc."
+        title="Équipes, matériel et zones d’intervention"
+        description="Découvrez les équipes EMAS, leur matériel de nettoyage et les villes desservies au Maroc pour l’entretien à domicile, en entreprise et après chantier."
         path="/fleet"
         image={content.fleet[0]?.image}
         keywords="materiel nettoyage, equipe nettoyage maroc, machines nettoyage, entretien bureaux, nettoyage chantier"
@@ -43,7 +43,7 @@ function FleetPage() {
             {content.fleet.map((item, idx) => (
               <motion.div className="col-12 col-lg-4" key={item.name} initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: idx * 0.1 }}>
                 <div className="fleet-card h-100">
-                  <img src={item.image} alt={item.name} className="img-fluid fleet-image" />
+                  <img src={item.image} alt={item.name} className="img-fluid fleet-image" loading="lazy" />
                   <div className="p-4">
                     <h5>{item.name}</h5>
                     <ul>{item.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
