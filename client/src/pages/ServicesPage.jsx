@@ -40,7 +40,7 @@ function ServicesPage() {
 
       <section className="inner-hero">
         <div className="container">
-          <h1>Services de Nettoyage Professionnel</h1>
+          <h1>Services de nettoyage professionnel au Maroc</h1>
           <p>Des prestations propres, rapides et structurees pour domicile, entreprise, chantier et evenement.</p>
         </div>
       </section>
@@ -71,15 +71,14 @@ function ServicesPage() {
                 <div className="home-service-card h-100">
                   <ServiceCardImage service={service} defaultIdx={idx} />
                   <div className="home-service-body">
-                    <h5>{service.title}</h5>
-                    <p>{service.description}</p>
                     <Link
                       to={`/services/${getServiceSlug(service)}`}
-                      className="home-service-btn"
+                      className="home-service-title"
                     >
-                      <span>Voir Détails & Devis</span>
-                      <i className="bi bi-arrow-right" />
+                      <span>{service.title}</span>
+                      <i className="bi bi-arrow-right" aria-hidden="true" />
                     </Link>
+                    <p>{service.description}</p>
                   </div>
                 </div>
               </motion.div>
@@ -105,7 +104,7 @@ function ServicesPage() {
                     <i className="bi bi-people-fill" />
                   </div>
                   <div>
-                    <h6 className="fw-bold mb-1" style={{ color: '#04508d' }}>100% Qualifiées & Déclarées</h6>
+                    <div className="h6 fw-bold mb-1" style={{ color: '#04508d' }}>100% Qualifiées & Déclarées</div>
                     <p className="small text-muted mb-0">Discrétion, rigueur et encadrement sur chaque mission.</p>
                   </div>
                 </div>
@@ -142,7 +141,7 @@ function ServicesPage() {
                       <i className="bi bi-house-heart-fill" />
                     </div>
                     <div>
-                      <h6 className="fw-bold mb-1" style={{ color: '#04508d' }}>Femmes de Ménage Triées</h6>
+                      <div className="h6 fw-bold mb-1" style={{ color: '#04508d' }}>Femmes de Ménage Triées</div>
                       <p className="small text-muted mb-0">Sélection rigoureuse, honnêteté et soin extrême des objets de valeur.</p>
                     </div>
                   </div>
@@ -153,7 +152,7 @@ function ServicesPage() {
                       <i className="bi bi-shield-lock-fill" />
                     </div>
                     <div>
-                      <h6 className="fw-bold mb-1" style={{ color: '#04508d' }}>Discrétion & Sécurité</h6>
+                      <div className="h6 fw-bold mb-1" style={{ color: '#04508d' }}>Discrétion & Sécurité</div>
                       <p className="small text-muted mb-0">Personnel en uniforme, déclaré et soumis à une charte de confidentialité.</p>
                     </div>
                   </div>
@@ -164,7 +163,7 @@ function ServicesPage() {
                       <i className="bi bi-person-check-fill" />
                     </div>
                     <div>
-                      <h6 className="fw-bold mb-1" style={{ color: '#04508d' }}>Supervision Continue</h6>
+                      <div className="h6 fw-bold mb-1" style={{ color: '#04508d' }}>Supervision Continue</div>
                       <p className="small text-muted mb-0">Un chef d'équipe contrôle les tâches réalisées avant validation finale.</p>
                     </div>
                   </div>
@@ -175,7 +174,7 @@ function ServicesPage() {
                       <i className="bi bi-calendar2-week-fill" />
                     </div>
                     <div>
-                      <h6 className="fw-bold mb-1" style={{ color: '#04508d' }}>Flexibilité 7j/7</h6>
+                      <div className="h6 fw-bold mb-1" style={{ color: '#04508d' }}>Flexibilité 7j/7</div>
                       <p className="small text-muted mb-0">Horaires sur mesure : passage unique, hebdomadaire ou contrat mensuel.</p>
                     </div>
                   </div>
@@ -208,7 +207,7 @@ function ServicesPage() {
                   <span className="equipment-badge-overlay">Sols & Marbre</span>
                 </div>
                 <div className="equipment-card-content">
-                  <h5 className="fw-bold mb-2" style={{ color: '#04508d' }}>Monobrosses Industrielles</h5>
+                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Monobrosses Industrielles</div>
                   <p className="small text-muted mb-0">
                     Décapage puissant, lustrage et cristallisation thermo-chimique pour redonner au marbre et carrelage un éclat miroir durable.
                   </p>
@@ -223,7 +222,7 @@ function ServicesPage() {
                   <span className="equipment-badge-overlay">Textiles & Meubles</span>
                 </div>
                 <div className="equipment-card-content">
-                  <h5 className="fw-bold mb-2" style={{ color: '#04508d' }}>Injecteurs-Extracteurs Kärcher</h5>
+                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Injecteurs-Extracteurs Kärcher</div>
                   <p className="small text-muted mb-0">
                     Pulvérisation et extraction simultanée à haute pression éliminant taches rebelles, acariens et odeurs au cœur des fibres textiles.
                   </p>
@@ -238,7 +237,7 @@ function ServicesPage() {
                   <span className="equipment-badge-overlay">Vitrerie Haute Précision</span>
                 </div>
                 <div className="equipment-card-content">
-                  <h5 className="fw-bold mb-2" style={{ color: '#04508d' }}>Perches Télescopiques Carbone</h5>
+                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Perches Télescopiques Carbone</div>
                   <p className="small text-muted mb-0">
                     Système de lavage à eau osmosée jusqu'à 15 mètres de hauteur assurant une finition 100% sans traces ni résidus de calcaire.
                   </p>
@@ -253,7 +252,7 @@ function ServicesPage() {
                   <span className="equipment-badge-overlay">Hygiène & Santé</span>
                 </div>
                 <div className="equipment-card-content">
-                  <h5 className="fw-bold mb-2" style={{ color: '#04508d' }}>Aspirateurs HEPA & Produits Écolabel</h5>
+                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Aspirateurs HEPA & Produits Écolabel</div>
                   <p className="small text-muted mb-0">
                     Filtration totale des particules de plâtre et poussières fines, alliée à des détergents écologiques sans risque pour enfants et animaux.
                   </p>
@@ -271,7 +270,7 @@ function ServicesPage() {
             {faqs.map((item) => (
               <div className="col-md-6" key={item.q}>
                 <div className="faq-item h-100">
-                  <h6>{item.q}</h6>
+                  <div className="h6">{item.q}</div>
                   <p>{item.a}</p>
                 </div>
               </div>

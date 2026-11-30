@@ -198,7 +198,7 @@ export const detailedServices = [
       'Nettoyage Intérieur & Extérieur des Placards',
       'Équipe Complète avec Superviseur'
     ],
-    detailedOverview: 'À Casablanca, EMAS organise un grand nettoyage de votre domicile, qu’il s’agisse d’un studio, d’un appartement, d’un duplex, d’une maison, d’un riad ou d’une villa. Le devis précise les pièces et les surfaces à remettre en état, que le logement soit vide ou meublé.',
+    detailedOverview: 'À Casablanca, EMAS organise le grand nettoyage des appartements, maisons et villas, y compris les studios, duplex et riads. Le devis précise les pièces et les surfaces à remettre en état, que le logement soit vide ou meublé.',
     overviewSections: [
       {
         title: 'Nettoyage avant ou après déménagement et fin de bail',

@@ -17,7 +17,7 @@ export const enterpriseServiceDetails = [
       title: 'Devis d’entretien pour une boutique ou un showroom',
       description: 'Précisez la surface de vente, les horaires d’ouverture et la fréquence de passage. Pour le lavage des vitrines, indiquez aussi leur nombre, leurs dimensions et leur accessibilité.'
     },
-    shortDescription: 'Gardez votre espace de vente propre et prêt à accueillir vos clients. EMAS planifie le nettoyage de votre magasin selon vos horaires d’ouverture.',
+    shortDescription: 'EMAS planifie le nettoyage de votre magasin au Maroc selon vos horaires d’ouverture pour préparer l’espace de vente avant l’arrivée de vos clients.',
     images: ['/services/bureaux.jpg', '/services/vitres-1.jpg'],
     highlights: ['Boutiques et showrooms', 'Horaires adaptés à l’ouverture', 'Vitrines, sols et surfaces de vente'],
     detailedOverview: 'Le nettoyage d’un magasin doit tenir compte du passage des clients et des zones les plus visibles. EMAS définit avec vous les surfaces à traiter et les créneaux d’intervention. Le devis peut distinguer l’entretien courant du nettoyage des vitrines et du lustrage des sols, selon les besoins du commerce.',
@@ -43,7 +43,7 @@ export const enterpriseServiceDetails = [
       title: 'Devis de nettoyage d’entrepôt ou de dépôt',
       description: 'Indiquez les surfaces à traiter, l’état des sols industriels et les créneaux possibles. Précisez si le décapage des sols, les zones de stockage ou les vestiaires sont inclus.'
     },
-    shortDescription: 'EMAS organise l’entretien des zones de stockage, des voies de circulation et des espaces sociaux de votre site selon ses contraintes d’exploitation.',
+    shortDescription: 'EMAS organise le nettoyage de votre site industriel au Maroc, des zones de stockage aux espaces sociaux, selon vos contraintes d’exploitation.',
     images: ['/services/chantier-2.jpg', '/services/sols-1.jpg'],
     highlights: ['Dépôts et sites logistiques', 'Entretien des sols industriels', 'Organisation adaptée aux consignes du site'],
     detailedOverview: 'Dans un dépôt ou un entrepôt en activité, les zones à nettoyer, les flux de circulation et les créneaux d’accès doivent être définis avant le passage. Pour établir le devis, précisez le revêtement des sols, le type de salissures et les zones à traiter. EMAS peut aussi prévoir l’entretien des vestiaires, réfectoires et sanitaires.',
@@ -69,7 +69,7 @@ export const enterpriseServiceDetails = [
       title: 'Devis de nettoyage d’immeuble pour un syndic',
       description: 'Indiquez le nombre d’étages, de cages d’escalier et d’ascenseurs. Précisez la fréquence souhaitée pour l’entretien des parties communes et les besoins du parking.'
     },
-    shortDescription: 'EMAS prépare avec les syndics et gestionnaires un planning d’entretien des espaces partagés, adapté au passage des résidents.',
+    shortDescription: 'EMAS prépare avec les syndics et gestionnaires de copropriétés au Maroc un planning d’entretien adapté au passage des résidents.',
     images: ['/services/sols-2.jpg', '/services/vitres-2.png'],
     highlights: ['Immeubles et résidences', 'Entretien ponctuel ou régulier', 'Planning par espace commun'],
     detailedOverview: 'Le hall, les paliers et les ascenseurs n’ont pas toujours besoin de la même fréquence de nettoyage. EMAS peut préparer un planning qui précise les zones à traiter à chaque passage et les interventions à prévoir séparément, par exemple le lavage du parking ou des vitrages communs.',
@@ -95,7 +95,7 @@ export const enterpriseServiceDetails = [
       title: 'Devis de nettoyage après un salon ou une réception',
       description: 'Précisez le lieu, la date, le nombre de participants et l’heure de restitution. Indiquez si le nettoyage événementiel doit aussi couvrir la préparation ou les passages pendant le salon.'
     },
-    shortDescription: 'EMAS planifie le nettoyage de votre lieu de réception selon les horaires d’installation, d’accueil du public et de démontage.',
+    shortDescription: 'EMAS planifie le nettoyage de votre lieu de réception au Maroc selon les horaires d’installation, d’accueil du public et de démontage.',
     images: ['/services/bureaux-3.png', '/services/sols-3.png'],
     highlights: ['Salons et événements professionnels', 'Intervention selon le déroulé', 'Remise en état du lieu'],
     detailedOverview: 'Pour coordonner le nettoyage d’un événement, indiquez les horaires d’accès, les espaces utilisés et les consignes de restitution du lieu. Le devis peut couvrir la préparation, l’entretien des zones fréquentées pendant l’événement et le nettoyage final après le démontage.',

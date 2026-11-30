@@ -72,9 +72,9 @@ const defaultSiteContent = {
   phones: ['+212 725 57 25 50'],
   email: 'noureddinema03@gmail.com',
   hero: {
-    title: 'Service de Nettoyage Professionnel',
+    title: 'Société de nettoyage au Maroc',
     subtitle:
-      'EMAS Nettoyage intervient pour maisons, bureaux, commerces, chantiers et sites professionnels avec des equipes fiables, du materiel adapte et un resultat propre jusque dans les details.',
+      'EMAS Nettoyage intervient dans les maisons, bureaux, commerces, chantiers et sites professionnels avec des équipes fiables et du matériel adapté.',
     ctaPrimary: 'Demander un Devis',
     ctaSecondary: 'Voir Tous Les Services',
     backgroundImage: '/hero.jpeg'

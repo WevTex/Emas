@@ -31,7 +31,7 @@ function FleetPage() {
       />
       <section className="inner-hero inner-hero-fleet">
         <div className="container">
-          <h1>Equipes et Materiel de Nettoyage</h1>
+          <h1>Équipes, matériel et zones d’intervention</h1>
           <p>Agents formes, superviseurs, machines et produits adaptes pour des interventions propres et fiables.</p>
         </div>
       </section>
@@ -45,7 +45,7 @@ function FleetPage() {
                 <div className="fleet-card h-100">
                   <img src={item.image} alt={item.name} className="img-fluid fleet-image" loading="lazy" />
                   <div className="p-4">
-                    <h5>{item.name}</h5>
+                    <h3 className="h5">{item.name}</h3>
                     <ul>{item.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
                   </div>
                 </div>
@@ -89,9 +89,9 @@ function FleetPage() {
         <div className="container">
           <h2 className="section-title">Qualite et Fiabilite</h2>
           <div className="row g-4 mt-2">
-            <div className="col-md-4"><div className="number-card h-100"><h4>Proprete</h4><p>Agents attentifs aux details, aux surfaces sensibles et a la finition.</p></div></div>
-            <div className="col-md-4"><div className="number-card h-100"><h4>Securite</h4><p>Produits adaptes, materiel controle et respect des consignes du lieu.</p></div></div>
-            <div className="col-md-4"><div className="number-card h-100"><h4>Serenite</h4><p>Planning clair, equipe ponctuelle et suivi apres intervention si besoin.</p></div></div>
+            <div className="col-md-4"><div className="number-card h-100"><div className="number-card-title h4">Proprete</div><p>Agents attentifs aux details, aux surfaces sensibles et a la finition.</p></div></div>
+            <div className="col-md-4"><div className="number-card h-100"><div className="number-card-title h4">Securite</div><p>Produits adaptes, materiel controle et respect des consignes du lieu.</p></div></div>
+            <div className="col-md-4"><div className="number-card h-100"><div className="number-card-title h4">Serenite</div><p>Planning clair, equipe ponctuelle et suivi apres intervention si besoin.</p></div></div>
           </div>
         </div>
       </section>

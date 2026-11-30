@@ -180,7 +180,7 @@ function EnterpriseServicesPage() {
           <nav aria-label="breadcrumb" className="service-breadcrumb mb-3">
             <ol className="breadcrumb mb-0">
               <li className="breadcrumb-item">
-                <Link to="/"><i className="bi bi-house-door-fill me-1" /> Accueil</Link>
+                <Link to="/"><i className="bi bi-house-door-fill me-1" /> Page d'accueil</Link>
               </li>
               <li className="breadcrumb-item active" aria-current="page">
                 Services aux Entreprises
@@ -274,9 +274,9 @@ function EnterpriseServicesPage() {
                   </div>
                 </div>
                 <div className="p-3 text-center">
-                  <h6 className="fw-bold mb-1" style={{ color: '#04508d' }}>
+                  <div className="h6 fw-bold mb-1" style={{ color: '#04508d' }}>
                     <i className="bi bi-shield-check text-success me-1" /> Partenaire Certifié Propreté B2B
-                  </h6>
+                  </div>
                   <p className="small text-muted mb-0">Audit gratuit sur site et période d'essai sans engagement.</p>
                 </div>
               </div>
@@ -361,7 +361,7 @@ function EnterpriseServicesPage() {
                   <i className="bi bi-clock-history" />
                 </div>
                 <div>
-                  <h5 className="fw-bold mb-2" style={{ color: '#04508d' }}>Horaires Décalés & Discrétion</h5>
+                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Horaires Décalés & Discrétion</div>
                   <p className="small text-muted mb-0">
                     Intervention en dehors des heures de bureau (avant 8h ou après 18h) pour ne jamais gêner vos réunions et la concentration de vos équipes.
                   </p>
@@ -375,7 +375,7 @@ function EnterpriseServicesPage() {
                   <i className="bi bi-shield-lock-fill" />
                 </div>
                 <div>
-                  <h5 className="fw-bold mb-2" style={{ color: '#04508d' }}>Sécurité & Confidentialité</h5>
+                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Sécurité & Confidentialité</div>
                   <p className="small text-muted mb-0">
                     Agents en uniforme avec badge, déclarés à la CNSS et signataires d’un engagement strict de confidentialité pour vos données d'entreprise.
                   </p>
@@ -389,7 +389,7 @@ function EnterpriseServicesPage() {
                   <i className="bi bi-clipboard2-check-fill" />
                 </div>
                 <div>
-                  <h5 className="fw-bold mb-2" style={{ color: '#04508d' }}>Superviseur Dédié & Contrôle</h5>
+                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Superviseur Dédié & Contrôle</div>
                   <p className="small text-muted mb-0">
                     Un interlocuteur unique et des visites inopinées de contrôle qualité avec fiche d'émargement numérique hebdomadaire.
                   </p>
@@ -403,7 +403,7 @@ function EnterpriseServicesPage() {
                   <i className="bi bi-box-seam-fill" />
                 </div>
                 <div>
-                  <h5 className="fw-bold mb-2" style={{ color: '#04508d' }}>Gestion des Consommables</h5>
+                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Gestion des Consommables</div>
                   <p className="small text-muted mb-0">
                     Plus de rupture de stock : nous approvisionnons vos distributeurs en papier hygiénique, savon mousse, essuie-mains et sacs poubelles.
                   </p>
@@ -417,7 +417,7 @@ function EnterpriseServicesPage() {
                   <i className="bi bi-receipt" />
                 </div>
                 <div>
-                  <h5 className="fw-bold mb-2" style={{ color: '#04508d' }}>Facturation B2B Claire</h5>
+                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Facturation B2B Claire</div>
                   <p className="small text-muted mb-0">
                     Facture mensuelle unique détaillée, tarifs compétitifs sans coûts cachés et possibilité d'ajuster les prestations selon vos effectifs.
                   </p>
@@ -431,7 +431,7 @@ function EnterpriseServicesPage() {
                   <i className="bi bi-star-fill" />
                 </div>
                 <div>
-                  <h5 className="fw-bold mb-2" style={{ color: '#04508d' }}>1 Mois d'Essai Sans Engagement</h5>
+                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>1 Mois d'Essai Sans Engagement</div>
                   <p className="small text-muted mb-0">
                     Testez nos services pendant 30 jours sans obligation de renouvellement pour valider notre standard de propreté sur vos propres locaux.
                   </p>
@@ -459,7 +459,7 @@ function EnterpriseServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="service-process-card h-100">
                 <div className="process-step-num">01</div>
-                <h5 className="fw-bold mb-2">Audit Gratuit Sur Site</h5>
+                <div className="h5 fw-bold mb-2">Audit Gratuit Sur Site</div>
                 <p className="small text-muted mb-0">
                   Visite de vos espaces pour mesurer les surfaces, recenser les matériaux fragiles et définir la fréquence idéale.
                 </p>
@@ -468,7 +468,7 @@ function EnterpriseServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="service-process-card h-100">
                 <div className="process-step-num">02</div>
-                <h5 className="fw-bold mb-2">Cahier des Charges & Devis</h5>
+                <div className="h5 fw-bold mb-2">Cahier des Charges & Devis</div>
                 <p className="small text-muted mb-0">
                   Élaboration d'une proposition sur-mesure sous 24h avec planning d'intervention et tarification claire.
                 </p>
@@ -477,7 +477,7 @@ function EnterpriseServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="service-process-card h-100">
                 <div className="process-step-num">03</div>
-                <h5 className="fw-bold mb-2">Affectation & Démarrage</h5>
+                <div className="h5 fw-bold mb-2">Affectation & Démarrage</div>
                 <p className="small text-muted mb-0">
                   Mise en place d'agents formés à vos consignes de sécurité avec dotation complète en machines et produits agréés.
                 </p>
@@ -486,7 +486,7 @@ function EnterpriseServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="service-process-card h-100">
                 <div className="process-step-num">04</div>
-                <h5 className="fw-bold mb-2">Supervision & Reporting</h5>
+                <div className="h5 fw-bold mb-2">Supervision & Reporting</div>
                 <p className="small text-muted mb-0">
                   Audits qualité réguliers avec votre responsable RH ou Facility Manager pour maintenir un standard d'excellence constant.
                 </p>
@@ -509,7 +509,7 @@ function EnterpriseServicesPage() {
           <div className="accordion service-faq-accordion" id="b2bFaqAccordion">
             {b2bFaqs.map((faq, idx) => (
               <div className="accordion-item mb-3 border rounded-3 overflow-hidden shadow-sm" key={idx}>
-                <h2 className="accordion-header">
+                <h3 className="accordion-header">
                   <button
                     className={`accordion-button fw-bold ${openFaq === idx ? '' : 'collapsed'}`}
                     type="button"
@@ -519,7 +519,7 @@ function EnterpriseServicesPage() {
                     <i className="bi bi-question-circle me-2 text-primary" />
                     {faq.q}
                   </button>
-                </h2>
+                </h3>
                 <div className={`accordion-collapse collapse ${openFaq === idx ? 'show' : ''}`}>
                   <div className="accordion-body text-secondary" style={{ lineHeight: 1.7 }}>
                     {faq.a}

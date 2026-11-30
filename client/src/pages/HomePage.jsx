@@ -105,14 +105,20 @@ function HomePage() {
 
   const heroBackgrounds = useMemo(
     () => [
-      resolvedHeroImage,
-      'hero-2.webp',
-      'hero-3.webp',
-      'hero-4.webp'
+      {
+        src: resolvedHeroImage,
+        alt: resolvedHeroImage === 'hero.webp'
+          ? 'Nettoyage d’une façade vitrée en hauteur'
+          : 'Illustration des services de nettoyage d’EMAS'
+      },
+      { src: 'hero-2.webp', alt: 'Maison contemporaine avec de grandes baies vitrées' },
+      { src: 'hero-3.webp', alt: 'Villa avec piscine, terrasse et baies vitrées' },
+      { src: 'hero-4.webp', alt: 'Couloir de bureaux avec cloisons vitrées' }
     ],
     [resolvedHeroImage]
   );
   const [heroBgIndex, setHeroBgIndex] = useState(0);
+  const activeHeroImage = heroBackgrounds[heroBgIndex];
 
   const prevHeroBg = (e) => {
     if (e) {
@@ -173,8 +179,8 @@ function HomePage() {
       />
       <section className="hero-section">
         <picture>
-          <source media="(max-width: 767.98px)" srcSet={heroBgIndex === 0 ? mobileHeroImage : heroBackgrounds[heroBgIndex]} />
-          <img src={heroBackgrounds[heroBgIndex]} alt="" className="hero-background" fetchPriority="high" />
+          <source media="(max-width: 767.98px)" srcSet={heroBgIndex === 0 ? mobileHeroImage : activeHeroImage.src} />
+          <img src={activeHeroImage.src} alt={activeHeroImage.alt} className="hero-background" fetchPriority="high" />
         </picture>
         <div className="hero-overlay" />
         
@@ -276,15 +282,14 @@ function HomePage() {
                 <div className="home-service-card h-100">
                   <ServiceCardImage service={service} defaultIdx={idx} />
                   <div className="home-service-body">
-                    <h5>{service.title}</h5>
-                    <p>{service.description}</p>
                     <Link
                       to={`/services/${getServiceSlug(service)}`}
-                      className="home-service-btn"
+                      className="home-service-title"
                     >
-                      <span>Voir Détails & Devis</span>
-                      <i className="bi bi-arrow-right" />
+                      <span>{service.title}</span>
+                      <i className="bi bi-arrow-right" aria-hidden="true" />
                     </Link>
+                    <p>{service.description}</p>
                   </div>
                 </div>
               </motion.div>
@@ -304,7 +309,7 @@ function HomePage() {
         <div className="container">
           <h2 className="section-title">Qui Sommes-Nous ?</h2>
           <p className="home-about-lead text-center">
-            EMAS Nettoyage intervient à domicile et en entreprise à Casablanca, Mohammedia, Rabat, Marrakech et Tanger.
+            EMAS Nettoyage est une société de nettoyage au Maroc. Nos équipes interviennent à domicile et en entreprise à Casablanca, Mohammedia, Rabat, Marrakech et Tanger.
             Consultez nos <Link to="/fleet">zones d’intervention au Maroc</Link> et indiquez votre ville dans votre demande de devis.
           </p>
           <div className="row g-4 mt-2 align-items-stretch">
@@ -312,7 +317,7 @@ function HomePage() {
               <div className="about-photo-wrap h-100">
                 <img
                   src={resolvedHeroImage}
-                  alt="Équipe EMAS Nettoyage en intervention"
+                  alt={heroBackgrounds[0].alt}
                   className="about-photo"
                   loading="lazy"
                 />
@@ -324,7 +329,7 @@ function HomePage() {
                   <div className="about-premium-card h-100">
                     <span className="about-badge">À Domicile</span>
                     <span className="about-card-icon"><i className="bi bi-house-check-fill" /></span>
-                    <h5>Nettoyage à Domicile</h5>
+                    <div className="about-card-title h5">Nettoyage à Domicile</div>
                     <p>Intervention sur mesure pour villas et appartements : entretien régulier, grand ménage, vitres, canapés et remise en état complète.</p>
                   </div>
                 </div>
@@ -332,7 +337,7 @@ function HomePage() {
                   <div className="about-premium-card h-100">
                     <span className="about-badge">Équipe</span>
                     <span className="about-card-icon"><i className="bi bi-people-fill" /></span>
-                    <h5>Équipe Pro & Femmes de Ménage</h5>
+                    <div className="about-card-title h5">Équipe Pro & Femmes de Ménage</div>
                     <p>Agents qualifiés et femmes de ménage expérimentées, ponctuelles, de confiance et formées aux exigences de propreté les plus strictes.</p>
                   </div>
                 </div>
@@ -340,7 +345,7 @@ function HomePage() {
                   <div className="about-premium-card h-100">
                     <span className="about-badge">Équipement</span>
                     <span className="about-card-icon"><i className="bi bi-tools" /></span>
-                    <h5>Matériel Professionnel</h5>
+                    <div className="about-card-title h5">Matériel Professionnel</div>
                     <p>Machines industrielles de haute performance : injecteurs-extracteurs pour tissus, monobrosses, nettoyeurs haute pression et perches télescopiques.</p>
                   </div>
                 </div>
@@ -348,7 +353,7 @@ function HomePage() {
                   <div className="about-premium-card h-100">
                     <span className="about-badge">Professionnel</span>
                     <span className="about-card-icon"><i className="bi bi-building-check" /></span>
-                    <h5>Bureaux & Chantiers</h5>
+                    <div className="about-card-title h5">Bureaux & Chantiers</div>
                     <p>Entretien quotidien ou périodique de locaux professionnels, open spaces, commerces et nettoyage en profondeur de fin de chantier.</p>
                   </div>
                 </div>
@@ -370,7 +375,7 @@ function HomePage() {
             >
               <h2 className="section-title text-start mb-3">Equipe EMAS Nettoyage: Organisation, Qualite et Fiabilite</h2>
               <p className="section-copy mb-3">
-                EMAS Nettoyage planifie chaque passage, prepare les produits adaptes et controle le resultat.
+                EMAS Nettoyage planifie chaque passage, prépare les produits adaptés et contrôle le résultat.
               </p>
               <p className="section-copy mb-4">
                 Nos agents interviennent avec methode et discretion pour livrer des espaces propres et agreables.
@@ -379,28 +384,28 @@ function HomePage() {
                 <div className="col-sm-6">
                   <div className="ops-mini-card h-100">
                     <i className="bi bi-activity" />
-                    <h6>Planning Clair</h6>
+                    <div className="ops-card-title h6">Planning Clair</div>
                     <p>Organisation des passages selon vos contraintes et priorites.</p>
                   </div>
                 </div>
                 <div className="col-sm-6">
                   <div className="ops-mini-card h-100">
                     <i className="bi bi-stopwatch-fill" />
-                    <h6>Intervention Rapide</h6>
+                    <div className="ops-card-title h6">Intervention Rapide</div>
                     <p>Equipe disponible pour nettoyage ponctuel ou contrat regulier.</p>
                   </div>
                 </div>
                 <div className="col-sm-6">
                   <div className="ops-mini-card h-100">
                     <i className="bi bi-shield-check" />
-                    <h6>Service Fiable</h6>
+                    <div className="ops-card-title h6">Service Fiable</div>
                     <p>Methodes de nettoyage claires, controle final et respect des lieux.</p>
                   </div>
                 </div>
                 <div className="col-sm-6">
                   <div className="ops-mini-card h-100">
                     <i className="bi bi-people-fill" />
-                    <h6>Equipe Encadree</h6>
+                    <div className="ops-card-title h6">Équipe encadrée</div>
                     <p>Agents formes, supervises et informes des attentes de chaque client.</p>
                   </div>
                 </div>
@@ -497,7 +502,7 @@ function HomePage() {
                 <div className="review-feature-top">
                   <div className="review-person-pill">
                     <div>
-                      <h6>{featuredReview.name}</h6>
+                      <div className="review-name h6">{featuredReview.name}</div>
                       <span>{featuredReview.role}</span>
                     </div>
                   </div>
@@ -519,7 +524,7 @@ function HomePage() {
                   >
                     <div className="review-note-top">
                       <div>
-                        <h6>{person.name}</h6>
+                        <div className="review-name h6">{person.name}</div>
                         <span>{person.role}</span>
                       </div>
                       <i className="bi bi-quote review-note-quote" />
@@ -587,9 +592,9 @@ function HomePage() {
         <div className="container">
           <h2 className="section-title">Nettoyage Evenementiel et Professionnel</h2>
           <div className="row g-4 mt-2">
-            <div className="col-md-4"><div className="partner-card h-100"><h5>Congres et Salons</h5><p>Equipe de nettoyage avant ouverture, pendant l evenement et apres fermeture.</p></div></div>
-            <div className="col-md-4"><div className="partner-card h-100"><h5>Evenements Sportifs et Culturels</h5><p>Gestion des dechets, sanitaires, zones publiques et remise en etat rapide.</p></div></div>
-            <div className="col-md-4"><div className="partner-card h-100"><h5>Chantiers et Sites Professionnels</h5><p>Nettoyage technique, poussiere fine, vitres, sols et preparation avant livraison.</p></div></div>
+            <div className="col-md-4"><div className="partner-card h-100"><div className="h5">Congrès et salons</div><p>Équipe de nettoyage avant ouverture, pendant l’événement et après fermeture.</p></div></div>
+            <div className="col-md-4"><div className="partner-card h-100"><div className="h5">Événements sportifs et culturels</div><p>Gestion des déchets, entretien des sanitaires et des zones publiques, et remise en état des lieux.</p></div></div>
+            <div className="col-md-4"><div className="partner-card h-100"><div className="h5">Chantiers et sites professionnels</div><p>Nettoyage technique, poussière fine, vitres, sols et préparation avant livraison.</p></div></div>
           </div>
         </div>
       </section>

@@ -39,7 +39,7 @@ function GalleryPage() {
       <section className="inner-hero inner-hero-gallery">
         <div className="container">
           <h1>Galerie et Interventions</h1>
-          <p>Exemples de prestations de nettoyage, entretien, remise en etat et desinfection assurees par EMAS.</p>
+          <p>Exemples de prestations de nettoyage, d’entretien, de remise en état et de désinfection assurées par EMAS.</p>
         </div>
       </section>
 
@@ -63,7 +63,7 @@ function GalleryPage() {
             {missions.map((mission) => (
               <div key={`${mission.city}-${mission.type}`} className="col-md-6 col-lg-3">
                 <div className="timeline-card h-100">
-                  <h6>{mission.city}</h6>
+                  <div className="h6">{mission.city}</div>
                   <p>{mission.type}</p>
                   <span className="timeline-no">{mission.time}</span>
                 </div>
@@ -81,7 +81,7 @@ function GalleryPage() {
               <div className="col-12 col-lg-4" key={person.name}>
                 <div className="testimonial-card h-100">
                   <p>"{person.text}"</p>
-                  <h6>{person.name}</h6>
+                  <div className="h6">{person.name}</div>
                   <small>{person.role}</small>
                 </div>
               </div>

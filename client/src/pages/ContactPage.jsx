@@ -136,7 +136,7 @@ function ContactPage() {
           <nav aria-label="breadcrumb" className="service-breadcrumb mb-3">
             <ol className="breadcrumb mb-0">
               <li className="breadcrumb-item">
-                <a href="/"><i className="bi bi-house-door-fill me-1" /> Accueil</a>
+                <a href="/"><i className="bi bi-house-door-fill me-1" /> Page d'accueil</a>
               </li>
               <li className="breadcrumb-item active" aria-current="page">
                 Contact & Devis
@@ -168,7 +168,7 @@ function ContactPage() {
                   <span className="badge px-3 py-2 rounded-pill mb-3" style={{ background: 'rgba(0, 210, 196, 0.2)', color: '#00f0de', border: '1px solid rgba(0, 210, 196, 0.4)' }}>
                     <i className="bi bi-geo-alt-fill me-1" /> COORDONNÉES DIRECTES
                   </span>
-                  <h3 className="fw-bold mb-4">À Votre Écoute 7j/7 Partout au Maroc</h3>
+                  <h2 className="h3 fw-bold mb-4">À Votre Écoute 7j/7 Partout au Maroc</h2>
                 </div>
 
                 <div className="contact-info-block">
@@ -176,7 +176,7 @@ function ContactPage() {
                     <i className="bi bi-telephone-fill" />
                   </div>
                   <div className="contact-info-text">
-                    <h6>Appel Téléphonique</h6>
+                    <div className="contact-info-label h6">Appel Téléphonique</div>
                     <a href={`tel:${phoneDigits}`}>07 25 57 25 50</a>
                   </div>
                 </div>
@@ -186,7 +186,7 @@ function ContactPage() {
                     <i className="bi bi-whatsapp" />
                   </div>
                   <div className="contact-info-text">
-                    <h6>WhatsApp Direct</h6>
+                    <div className="contact-info-label h6">WhatsApp Direct</div>
                     <a href={`https://wa.me/${whatsappDigits}`} target="_blank" rel="noreferrer">
                       07 25 57 25 50 (Réponse rapide)
                     </a>
@@ -198,7 +198,7 @@ function ContactPage() {
                     <i className="bi bi-envelope-at-fill" />
                   </div>
                   <div className="contact-info-text">
-                    <h6>Adresse Email</h6>
+                    <div className="contact-info-label h6">Adresse Email</div>
                     <a href="mailto:noureddinema03@gmail.com">noureddinema03@gmail.com</a>
                   </div>
                 </div>
@@ -208,7 +208,7 @@ function ContactPage() {
                     <i className="bi bi-clock-fill" />
                   </div>
                   <div className="contact-info-text">
-                    <h6>Disponibilité</h6>
+                    <div className="contact-info-label h6">Disponibilité</div>
                     <p>7 jours sur 7 — 24h/24 pour urgences et interventions programmées</p>
                   </div>
                 </div>
@@ -218,7 +218,7 @@ function ContactPage() {
                     <i className="bi bi-pin-map-fill" />
                   </div>
                   <div className="contact-info-text">
-                    <h6>Zones d'Intervention</h6>
+                    <div className="contact-info-label h6">Zones d'Intervention</div>
                     <p>Casablanca, Rabat, Mohammedia, Marrakech et Tanger. <Link to="/fleet" className="link-light">Voir nos zones d’intervention au Maroc</Link>.</p>
                   </div>
                 </div>
@@ -247,9 +247,9 @@ function ContactPage() {
                     <i className="bi bi-file-earmark-text-fill" />
                   </span>
                   <div>
-                    <h4 className="mb-1 fw-bold" style={{ color: '#04508d' }}>
+                    <h2 className="h4 mb-1 fw-bold" style={{ color: '#04508d' }}>
                       Formulaire de Devis en Ligne
-                    </h4>
+                    </h2>
                     <p className="text-muted small mb-0">
                       Remplissez ce formulaire pour recevoir une estimation personnalisée sous 1 heure
                     </p>
@@ -459,7 +459,7 @@ function ContactPage() {
             <div className="col-md-4">
               <div className="service-process-card h-100">
                 <div className="process-step-num">01</div>
-                <h5 className="fw-bold mb-2">Étude & Devis sous 1h</h5>
+                <div className="h5 fw-bold mb-2">Étude & Devis sous 1h</div>
                 <p className="small text-muted mb-0">
                   Notre responsable examine votre demande et vous rappelle pour affiner le besoin et vous donner une estimation précise.
                 </p>
@@ -469,7 +469,7 @@ function ContactPage() {
             <div className="col-md-4">
               <div className="service-process-card h-100">
                 <div className="process-step-num">02</div>
-                <h5 className="fw-bold mb-2">Planification Sur-Mesure</h5>
+                <div className="h5 fw-bold mb-2">Planification Sur-Mesure</div>
                 <p className="small text-muted mb-0">
                   Nous fixons le jour et l’horaire qui vous conviennent le mieux, avec affectation des agents et préparation du matériel adéquat.
                 </p>
@@ -479,7 +479,7 @@ function ContactPage() {
             <div className="col-md-4">
               <div className="service-process-card h-100">
                 <div className="process-step-num">03</div>
-                <h5 className="fw-bold mb-2">Intervention & Contrôle</h5>
+                <div className="h5 fw-bold mb-2">Intervention & Contrôle</div>
                 <p className="small text-muted mb-0">
                   Nos professionnels réalisent le nettoyage dans les règles de l’art et vérifient avec vous chaque détail pour une satisfaction totale.
                 </p>
@@ -502,7 +502,7 @@ function ContactPage() {
           <div className="accordion service-faq-accordion" id="contactFaqAccordion">
             {contactFaqs.map((faq, idx) => (
               <div className="accordion-item mb-3 border rounded-3 overflow-hidden shadow-sm" key={idx}>
-                <h2 className="accordion-header">
+                <h3 className="accordion-header">
                   <button
                     className="accordion-button fw-bold collapsed"
                     type="button"
@@ -513,7 +513,7 @@ function ContactPage() {
                     <i className="bi bi-question-circle me-2 text-primary" />
                     {faq.q}
                   </button>
-                </h2>
+                </h3>
                 <div id={`faqCollapse${idx}`} className="accordion-collapse collapse">
                   <div className="accordion-body text-secondary" style={{ lineHeight: 1.7 }}>
                     {faq.a}

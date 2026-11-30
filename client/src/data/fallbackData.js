@@ -4,7 +4,7 @@ export const fallbackData = {
   phones: ['+212 725 57 25 50'],
   email: 'noureddinema03@gmail.com',
   hero: {
-    title: 'Service de Nettoyage Professionnel',
+    title: 'Société de nettoyage au Maroc',
     subtitle:
       'EMAS Nettoyage intervient avec expertise pour vos vitres, panneaux solaires, canapés & tapis, grand ménage, fin de chantier, traitement des sols et nettoyage de bureaux. Équipes fiables, matériel professionnel et résultat impeccable jusque dans les détails.',
     ctaPrimary: 'Demander un Devis',

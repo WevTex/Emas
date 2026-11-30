@@ -2,6 +2,8 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useSiteData } from '../context/SiteDataContext';
 import { detailedServices } from '../data/servicesData';
+import { publicPages } from '../routes';
+import { toAbsoluteUrl } from '../seo/site';
 import logo from '../assets/logo.png';
 import ChatAssistant from './ChatAssistant';
 import QuoteModal from './QuoteModal';
@@ -9,6 +11,10 @@ import QuoteModal from './QuoteModal';
 function SiteShell() {
   const { content } = useSiteData();
   const location = useLocation();
+  const path = location.pathname.replace(/\/+$/, '').toLowerCase() || '/';
+  const isPublicPage = publicPages.some((page) => page.path === path)
+    || detailedServices.some((service) => `/services/${service.slug}` === path);
+  const shareUrl = isPublicPage ? encodeURIComponent(toAbsoluteUrl(path)) : '';
   const [showQuickBook, setShowQuickBook] = useState(false);
   const [quickBookData, setQuickBookData] = useState(null);
   const phones = Array.isArray(content.phones) && content.phones.length ? content.phones : [content.phone];
@@ -27,12 +33,12 @@ function SiteShell() {
     'Appelez-nous ou ecrivez sur WhatsApp. Notre equipe vous repond rapidement pour planifier une intervention de nettoyage.';
 
   const quickLinks = [
-    { to: '/', label: 'Accueil' },
-    { to: '/services', label: 'Services' },
-    { to: '/services-entreprises', label: 'Services aux Entreprises' },
+    { to: '/', label: 'Accueil EMAS' },
+    { to: '/services', label: 'Catalogue des prestations' },
+    { to: '/services-entreprises', label: 'Nettoyage pour entreprises' },
     { to: '/fleet', label: 'Équipes et zones d’intervention' },
-    { to: '/gallery', label: 'Galerie' },
-    { to: '/contact', label: 'Contact' }
+    { to: '/gallery', label: 'Photos des interventions' },
+    { to: '/contact', label: 'Coordonnées et devis' }
   ];
 
   useEffect(() => {
@@ -118,19 +124,35 @@ function SiteShell() {
                 <div className="footer-logo-wrap">
                   <img src={logo} alt={`${content.company} logo`} className="footer-logo-img" />
                   <div>
-                    <h4 className="mb-0 notranslate" translate="no">EMAS Nettoyage</h4>
+                    <div className="h4 mb-0 notranslate" translate="no">EMAS Nettoyage</div>
                     <small>Nettoyage Professionnel</small>
                   </div>
                 </div>
                 <p className="mt-3 mb-3">Nettoyage complet pour maisons, bureaux, commerces, chantiers, vitres, textiles et espaces communs.</p>
-                <div className="footer-socials">
-                  <a href={`https://wa.me/${whatsappDigits}`} target="_blank" rel="noreferrer" aria-label="WhatsApp EMAS Nettoyage"><i className="bi bi-whatsapp" /></a>
-                </div>
+                <a className="link-light" href={`https://wa.me/${whatsappDigits}`} target="_blank" rel="noreferrer">
+                  <i className="bi bi-whatsapp me-2" aria-hidden="true" />Contacter EMAS sur WhatsApp
+                </a>
+                {shareUrl && (
+                  <div className="mt-3">
+                    <p className="mb-2">Partager cette page</p>
+                    <div className="footer-socials" role="group" aria-label="Partager cette page">
+                      <a href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`} target="_blank" rel="noreferrer" aria-label="Partager sur Facebook" title="Partager sur Facebook">
+                        <i className="bi bi-facebook" aria-hidden="true" />
+                      </a>
+                      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} target="_blank" rel="noreferrer" aria-label="Partager sur LinkedIn" title="Partager sur LinkedIn">
+                        <i className="bi bi-linkedin" aria-hidden="true" />
+                      </a>
+                      <a href={`https://wa.me/?text=${shareUrl}`} target="_blank" rel="noreferrer" aria-label="Partager sur WhatsApp" title="Partager sur WhatsApp">
+                        <i className="bi bi-whatsapp" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
             <div className="col-md-6 col-lg-3">
-              <h6 className="footer-title">Liens Rapides</h6>
+              <div className="footer-title h6">Liens rapides</div>
               <ul className="footer-links">
                 {quickLinks.map((item) => (
                   <li key={item.to}><NavLink to={item.to}>{item.label}</NavLink></li>
@@ -139,10 +161,10 @@ function SiteShell() {
             </div>
 
             <div className="col-md-6 col-lg-4">
-              <h6 className="footer-title">Services Nettoyage</h6>
+              <div className="footer-title h6">Services de nettoyage</div>
               <ul className="footer-links">
-                {detailedServices.map(({ slug, title }) => (
-                  <li key={slug}><NavLink to={`/services/${slug}`}>{title}</NavLink></li>
+                {detailedServices.map(({ slug, seoTitle }) => (
+                  <li key={slug}><NavLink to={`/services/${slug}`}>{seoTitle}</NavLink></li>
                 ))}
               </ul>
             </div>

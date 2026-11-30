@@ -100,10 +100,10 @@ function ServiceDetailPage() {
           <nav aria-label="breadcrumb" className="service-breadcrumb mb-3">
             <ol className="breadcrumb mb-0">
               <li className="breadcrumb-item">
-                <Link to="/"><i className="bi bi-house-door-fill me-1" /> Accueil</Link>
+                <Link to="/"><i className="bi bi-house-door-fill me-1" aria-hidden="true" /> Page d’accueil</Link>
               </li>
               <li className="breadcrumb-item">
-                <Link to="/services">Services</Link>
+                <Link to="/services">Prestations de nettoyage</Link>
               </li>
               <li className="breadcrumb-item active" aria-current="page">
                 {service.title}
@@ -306,7 +306,7 @@ function ServiceDetailPage() {
                     <i className="bi bi-check2-circle" />
                   </div>
                   <div>
-                    <h5 className="checklist-title mb-2">{item.title}</h5>
+                    <div className="checklist-title h5 mb-2">{item.title}</div>
                     <p className="checklist-desc mb-0">{item.desc}</p>
                   </div>
                 </div>
@@ -336,7 +336,7 @@ function ServiceDetailPage() {
                   <div className="equipment-icon-bubble mx-auto mb-3">
                     <i className="bi bi-tools" />
                   </div>
-                  <h5 className="fw-bold mb-2" style={{ color: '#04508d' }}>{eq.name}</h5>
+                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>{eq.name}</div>
                   <p className="small text-muted mb-0">{eq.desc}</p>
                 </div>
               </div>
@@ -363,7 +363,7 @@ function ServiceDetailPage() {
               <div className="col-md-6 col-lg-3" key={idx}>
                 <div className="service-process-card h-100">
                   <div className="process-step-num">{p.step}</div>
-                  <h5 className="fw-bold mb-2">{p.title}</h5>
+                  <div className="h5 fw-bold mb-2">{p.title}</div>
                   <p className="small text-muted mb-0">{p.desc}</p>
                 </div>
               </div>
@@ -385,7 +385,7 @@ function ServiceDetailPage() {
           <div className="accordion service-faq-accordion" id="serviceFaqAccordion">
             {service.faqs.map((faq, idx) => (
               <div className="accordion-item mb-3 border rounded-3 overflow-hidden shadow-sm" key={idx}>
-                <h2 className="accordion-header">
+                <h3 className="accordion-header">
                   <button
                     className={`accordion-button fw-bold ${openFaq === idx ? '' : 'collapsed'}`}
                     type="button"
@@ -395,7 +395,7 @@ function ServiceDetailPage() {
                     <i className="bi bi-question-circle me-2 text-primary" />
                     {faq.q}
                   </button>
-                </h2>
+                </h3>
                 <div className={`accordion-collapse collapse ${openFaq === idx ? 'show' : ''}`}>
                   <div className="accordion-body text-secondary" style={{ lineHeight: 1.7 }}>
                     {faq.a}
@@ -445,7 +445,7 @@ function ServiceDetailPage() {
               <span className="badge px-3 py-2 rounded-pill mb-2" style={{ background: '#e1f2ff', color: '#04508d', fontWeight: 700 }}>
                 DÉCOUVREZ AUSSI
               </span>
-              <h3 className="fw-bold mb-0" style={{ color: '#04508d' }}>Nos Autres Prestations de Nettoyage</h3>
+              <h2 className="h3 fw-bold mb-0" style={{ color: '#04508d' }}>Nos autres prestations de nettoyage</h2>
             </div>
             <Link to="/services" className="btn btn-outline-primary rounded-pill fw-bold">
               Tous les services <i className="bi bi-arrow-right ms-1" />
@@ -465,16 +465,14 @@ function ServiceDetailPage() {
                     />
                   </div>
                   <div className="p-3">
-                    <h5 className="fw-bold mb-2" style={{ color: '#04508d' }}>{item.title}</h5>
-                    <p className="small text-muted mb-3" style={{ height: '40px', overflow: 'hidden' }}>
-                      {item.shortDescription}
-                    </p>
                     <Link
                       to={`/services/${item.slug}`}
-                      className="btn btn-sm btn-outline-primary w-100 rounded-pill fw-bold"
+                      className="home-service-title"
                     >
-                      Voir Détails & Devis <i className="bi bi-arrow-right ms-1" />
+                      <span>{item.title}</span>
+                      <i className="bi bi-arrow-right" aria-hidden="true" />
                     </Link>
+                    <p className="small text-muted mb-0">{item.shortDescription}</p>
                   </div>
                 </div>
               </div>
