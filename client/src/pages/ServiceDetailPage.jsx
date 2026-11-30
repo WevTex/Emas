@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { getServiceBySlug, detailedServices } from '../data/servicesData';
-import { windowCleaningPaths } from '../data/windowCleaningLocales';
+import { serviceLocales } from '../data/serviceLocales';
 import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
 import NotFoundPage from './NotFoundPage';
@@ -49,9 +49,11 @@ function ServiceDetailPage() {
     );
   };
 
-  const otherServices = detailedServices.filter((s) => s.slug !== service.slug);
+  const otherServices = service.relatedServiceSlugs
+    ? service.relatedServiceSlugs.map(getServiceBySlug).filter(Boolean)
+    : detailedServices.filter((item) => item.slug !== service.slug);
   const servicePath = `/services/${service.slug}`;
-  const hasArabicVersion = servicePath === windowCleaningPaths['fr-MA'];
+  const alternates = serviceLocales[service.slug];
 
   const prevImage = () => {
     setActiveImgIndex((prev) => (prev - 1 + service.images.length) % service.images.length);
@@ -67,7 +69,7 @@ function ServiceDetailPage() {
         title={service.seoTitle}
         description={service.seoDescription}
         path={servicePath}
-        alternates={hasArabicVersion ? windowCleaningPaths : undefined}
+        alternates={alternates}
         image={service.images[0]}
         structuredData={[
           buildWebPageSchema({
@@ -108,8 +110,8 @@ function ServiceDetailPage() {
               </li>
             </ol>
           </nav>
-          {hasArabicVersion && (
-            <Link className="btn btn-sm btn-outline-primary mb-3" to={windowCleaningPaths['ar-MA']} lang="ar-MA" hrefLang="ar-MA">
+          {alternates && (
+            <Link className="btn btn-sm btn-outline-primary mb-3" to={alternates['ar-MA']} lang="ar-MA" hrefLang="ar-MA">
               العربية
             </Link>
           )}

@@ -85,75 +85,108 @@ export const detailedServices = [
   {
     slug: 'canapes-tapis-moquettes',
     title: 'Canapés, Tapis et Moquettes',
-    heroTitle: 'Lavage & Désinfection de Canapés, Tapis, Matelas & Moquettes',
+    heroTitle: 'Nettoyage de canapés, tapis et moquettes à Casablanca',
     badge: 'Textiles & Meubles',
     icon: 'bi-brush',
-    seoTitle: 'Nettoyage de canapés et tapis à domicile',
-    seoDescription: 'Lavage de canapés, tapis et moquettes à domicile au Maroc. Décrivez le textile, les taches et les dimensions pour obtenir un devis adapté.',
+    seoTitle: 'Nettoyage canapé, tapis et moquette à Casablanca',
+    seoDescription: 'Lavage de canapés, salons marocains, tapis, moquettes et matelas à Casablanca. Intervention à domicile selon le textile. Demandez un devis à EMAS.',
     quoteGuidance: {
-      title: 'Tarif du nettoyage de canapé et de tapis',
-      description: 'Pour un lavage de canapé à domicile ou un détachage de moquette, précisez le nombre de places ou les dimensions, le type de tissu et la nature des taches.'
+      title: 'Prix du nettoyage de canapé, tapis ou moquette à Casablanca',
+      description: 'Indiquez le nombre de places du canapé, les dimensions du matelas ou la surface du tapis ou de la moquette en m². Le tarif dépend aussi du revêtement, des taches et de l’accès.',
+      areas: [
+        {
+          label: 'Casablanca',
+          names: ['Aïn Chock', 'Aïn Diab', 'Aïn Sebaâ', 'Anfa', 'Belvédère', 'Bourgogne', 'Californie', 'Casa Finance City (CFC)', 'Gauthier', 'Hay Hassani', 'Maârif', 'Oasis', 'Oulfa', 'Palmier', 'Racine', 'Sidi Maârouf', 'Val Fleuri']
+        },
+        {
+          label: 'Autour de Casablanca',
+          names: ['Benslimane', 'Bouskoura', 'Dar Bouazza', 'Mansouria', 'Mohammedia']
+        }
+      ]
     },
-    shortDescription: 'Nettoyage en profondeur par injection-extraction, élimination des taches tenaces, acariens et odeurs sur tous textiles d’intérieur.',
+    shortDescription: 'EMAS intervient à domicile à Casa pour le lavage et le détachage des canapés, salons marocains, tapis, moquettes et matelas. La méthode dépend du revêtement.',
     images: [
       '/services/canapes-1.jpg',
       '/services/canapes-2.jpg',
       '/services/canapes-3.jpg'
     ],
     highlights: [
-      'Injection-Extraction Haute Pression',
-      'Élimination à 99% des Acariens, Bactéries & Allergènes',
-      'Détachage Spécifique : Café, Graisse, Encre, Urine animale',
-      'Séchage Accéléré en Quelques Heures'
+      'Injection-extraction sur les textiles compatibles',
+      'Lavage des canapés, fauteuils et salons marocains',
+      'Détachage selon la matière et le type de tache',
+      'Tapis, moquettes et matelas à domicile'
     ],
-    detailedOverview: `
-      Les canapés, fauteuils, tapis et moquettes accumulent poussière, cellules mortes, acariens, odeurs et taches tenaces au fil du temps. 
-      Notre méthode professionnelle par injection-extraction permet de nettoyer la fibre en profondeur sans l'endommager.
-      
-      Nous injectons à cœur une solution nettoyante et désinfectante agréée, puis extrayons simultanément toute l'eau sale et les impuretés 
-      grâce à un moteur d'aspiration surpuissant. Résultat : des couleurs ravivées, un parfum frais et un meuble assaini pour votre santé.
-    `,
+    detailedOverview: 'Pour le nettoyage de vos textiles à Casablanca, EMAS évalue la matière, les taches et les consignes du fabricant. Quand la fibre s’y prête, l’injection-extraction applique une solution nettoyante puis aspire l’humidité et les salissures.',
+    overviewSections: [
+      {
+        title: 'Lavage de canapés, fauteuils et salons marocains à domicile',
+        text: 'Qu’il s’agisse d’un canapé d’angle, d’un fauteuil, de chaises en tissu ou des sedari et tlamet d’un salon marocain, envoyez une photo et précisez le nombre d’assises. Pour le cuir, le daim, le velours ou la microfibre, joignez l’étiquette d’entretien si elle est disponible.'
+      },
+      {
+        title: 'Nettoyage de tapis berbères, modernes et à poils longs',
+        text: 'Indiquez les dimensions, la fibre et le type de tapis, par exemple laine, soie ou shaggy. Pour un tapis délicat, faites vérifier si un traitement sur place est adapté. Si vous cherchez un pressing avec ramassage à domicile et livraison, signalez cette demande pour vérifier les modalités possibles.'
+      },
+      {
+        title: 'Shampouinage et détachage des moquettes',
+        text: 'Pour une moquette de maison, d’escalier, de bureau, d’hôtel ou de mosquée, indiquez les surfaces en m², les taches et les horaires d’accès. La méthode et le temps de séchage sont à confirmer avant la remise en service des lieux.'
+      },
+      {
+        title: 'Lavage de matelas et de têtes de lit en tissu',
+        text: 'Précisez la taille du matelas, les faces à traiter et les traces visibles. Si vous souhaitez inclure une tête de lit ou demander une désinfection du matelas, signalez-le dans le devis pour que l’équipe examine le revêtement et le traitement adapté.'
+      }
+    ],
     checklist: [
       { title: 'Aspiration en profondeur', desc: 'Élimination des miettes, poussières et poils d’animaux incrustés dans les moindres recoins.' },
       { title: 'Détachage ciblé avant injection', desc: 'Traitement personnalisé des taches rebelles (boissons, sang, transpiration, sauce).' },
       { title: 'Shampooing & Injection sous pression', desc: 'Pénétration en profondeur des agents nettoyants au cœur de la maille du textile.' },
       { title: 'Extraction simultanée de l’eau sale', desc: 'Aspiration puissante qui retire la crasse liquide pour un temps de séchage réduit.' },
-      { title: 'Désodorisation & Assainissement', desc: 'Traitement antibactérien et neutralisateur d’odeurs tenaces (tabac, animaux, humidité).' },
+      { title: 'Traitement des odeurs', desc: 'Évaluation de la source des odeurs et choix d’un traitement compatible avec le textile.' },
       { title: 'Traitement spécial Cuir & Velours', desc: 'Nettoyage doux adapté pour canapés en cuir avec application d’une crème nourrissante protectrice.' }
     ],
     equipment: [
       { name: 'Injecteur-Extracteur Professionnel Kärcher Puzzi', desc: 'Pression de pulvérisation et débit d’aspiration puissants pour un nettoyage en profondeur.' },
       { name: 'Brosses Rotatives Ergonomiques', desc: 'Brossage délicat qui décolle les salissures sans casser la fibre textile.' },
-      { name: 'Produits Écologiques Certifiés', desc: 'Solutions hypoallergéniques sans danger pour les enfants et les animaux domestiques.' },
+      { name: 'Produits adaptés au revêtement', desc: 'Choix de la solution de nettoyage après identification de la fibre et vérification des consignes d’entretien.' },
       { name: 'Turbines de Séchage Rapide', desc: 'Circulation d’air ciblée pour rendre vos assises réutilisables rapidement.' }
     ],
     process: [
       { step: '01', title: 'Inspection & Test de Fibre', desc: 'Identification du textile (coton, polyester, lin, velours, cuir) et test de réaction des teintes.' },
       { step: '02', title: 'Détachage Préalable', desc: 'Application d’enzymes et détachants ciblés sur les zones les plus sales et les taches anciennes.' },
       { step: '03', title: 'Injection - Extraction', desc: 'Lavage mécanique en profondeur qui déloge la saleté et aspire immédiatement les impuretés.' },
-      { step: '04', title: 'Désinfection & Parfumage', desc: 'Vaporisation d’un spray assainissant anti-acariens et contrôle final avec le client.' }
+      { step: '04', title: 'Contrôle final et séchage', desc: 'Vérification du résultat avec le client et indications sur le séchage selon le revêtement.' }
     ],
     faqs: [
       { q: 'Combien de temps faut-il pour que le canapé sèche ?', a: 'Grâce à la puissance d’extraction de nos machines, le séchage prend généralement entre 3 et 6 heures selon la ventilation de la pièce.' },
       { q: 'Faites-vous le nettoyage directement à mon domicile ?', a: 'Oui, nos techniciens se déplacent chez vous avec tout le matériel nécessaire pour traiter vos canapés, tapis et matelas sur place.' },
-      { q: 'Les produits utilisés sont-ils dangereux pour les bébés ou animaux ?', a: 'Non, nous employons des produits professionnels certifiés, non toxiques et hypoallergéniques sans danger pour toute la famille.' },
+      { q: 'Le nettoyage à la vapeur convient-il aux canapés et tapis ?', a: 'La chaleur et l’humidité peuvent être déconseillées pour certains revêtements. Envoyez une photo de l’étiquette pour faire vérifier la méthode proposée, notamment l’injection-extraction ou un traitement spécifique.' },
       { q: 'Pouvez-vous récupérer des taches anciennes ?', a: 'Dans la majorité des cas, nos détachants enzymatiques éliminent même les taches incrustées depuis plusieurs mois.' },
-      { q: 'Le shampouinage convient-il à tous les canapés en tissu ?', a: 'Le nettoyage dépend du textile et des consignes d’entretien. Si possible, indiquez la matière ou envoyez une photo de l’étiquette pour que l’équipe vérifie la méthode adaptée.' }
+      { q: 'Le shampouinage convient-il à tous les canapés en tissu ?', a: 'Le nettoyage dépend du textile et des consignes d’entretien. Si possible, indiquez la matière ou envoyez une photo de l’étiquette pour que l’équipe vérifie la méthode adaptée.' },
+      { q: 'Comment demander un devis au Maârif, à Anfa ou à Mohammedia ?', a: 'Sélectionnez votre quartier ou commune dans le formulaire. EMAS confirme la disponibilité selon l’adresse, le revêtement et la prestation demandée.' }
     ]
   },
   {
     slug: 'grand-menage',
     title: 'Grand Ménage',
-    heroTitle: 'Grand ménage pour villas et appartements',
+    heroTitle: 'Grand ménage à domicile à Casablanca',
     badge: 'Maison & Résidence',
     icon: 'bi-stars',
-    seoTitle: 'Grand ménage pour maisons et appartements',
-    seoDescription: 'Grand ménage de villas et appartements au Maroc. Nettoyage complet de la cuisine, des sanitaires et des sols avant emménagement ou après déménagement.',
+    seoTitle: 'Grand ménage à Casablanca pour appartements et villas',
+    seoDescription: 'Nettoyage en profondeur de maisons, appartements et villas à Casablanca. Grand ménage avant emménagement, après déménagement ou en fin de bail. Devis EMAS.',
     quoteGuidance: {
-      title: 'Devis de grand ménage après déménagement',
-      description: 'Pour un nettoyage complet avant la remise des clés, indiquez la surface, le nombre de pièces, si le logement est vide et si les placards et les vitres sont à inclure.'
+      title: 'Prix et devis de grand ménage à Casablanca',
+      description: 'Le tarif dépend de la superficie, de l’état du logement et des tâches prévues. Indiquez si le logement est vide ou meublé, les pièces à nettoyer et les éventuels balcons, terrasses, vitres ou appareils à inclure.',
+      areas: [
+        {
+          label: 'Casablanca',
+          names: ['Aïn Chock', 'Aïn Diab', 'Aïn Sebaâ', 'Anfa', 'Belvédère', 'Bourgogne', 'Californie', 'Casa Anfa', 'Casa Finance City (CFC)', 'Centre-ville', 'Gauthier', 'Hay Hassani', 'Maârif', 'Marina de Casablanca', 'Oasis', 'Oulfa', 'Palmier', 'Racine', 'Sidi Maârouf', 'Val Fleuri']
+        },
+        {
+          label: 'Autour de Casablanca',
+          names: ['Benslimane', 'Bouskoura', 'Dar Bouazza', 'Mansouria', 'Mohammedia', 'Nouaceur']
+        }
+      ]
     },
-    shortDescription: 'Remise en propre intégrale et approfondie pour appartements et villas, avant ou après déménagement, fêtes ou longue fermeture.',
+    shortDescription: 'EMAS organise le nettoyage en profondeur de votre maison, appartement ou villa à Casablanca, pour un déménagement, une fin de bail ou un grand ménage ponctuel.',
     images: [
       '/services/grand-menage-1.png',
       '/services/grand-menage-2.jpg',
@@ -165,14 +198,21 @@ export const detailedServices = [
       'Nettoyage Intérieur & Extérieur des Placards',
       'Équipe Complète avec Superviseur'
     ],
-    detailedOverview: `
-      Le Grand Ménage EMAS Nettoyage est une prestation intensive pensée pour remettre votre bien dans un état de propreté immaculé. 
-      Que ce soit pour un emménagement, après un départ de locataire, avant une réception ou après une longue période d’inoccupation, 
-      notre équipe intervient avec rigueur et méthode.
-      
-      Chaque pièce est prise en charge de fond en comble : dégraissage de la cuisine (hotte, four, électroménager), détartrage complet des salles de bains, 
-      lavage des vitres, dépoussiérage des plinthes, portes, interrupteurs et désinfection complète des surfaces.
-    `,
+    detailedOverview: 'À Casablanca, EMAS organise un grand nettoyage de votre domicile, qu’il s’agisse d’un studio, d’un appartement, d’un duplex, d’une maison, d’un riad ou d’une villa. Le devis précise les pièces et les surfaces à remettre en état, que le logement soit vide ou meublé.',
+    overviewSections: [
+      {
+        title: 'Nettoyage avant ou après déménagement et fin de bail',
+        text: 'Pour préparer un emménagement ou un état des lieux de sortie, indiquez la date de remise des clés, les surfaces accessibles et ce qu’il reste à nettoyer après le départ du locataire. Pour une location courte durée ou un Airbnb, précisez l’heure de départ du locataire et celle de la prochaine arrivée.'
+      },
+      {
+        title: 'Nettoyage en profondeur de la cuisine et des salles de bain',
+        text: 'Le devis peut inclure le dégraissage de la cuisine, le nettoyage du four ou de la hotte, le détartrage de la salle de bain et le lavage des sols. Précisez si vous souhaitez un nettoyage à la vapeur ou une désinfection des surfaces pour que l’équipe vérifie la méthode adaptée.'
+      },
+      {
+        title: 'Grand ménage de printemps, avant Ramadan ou après une fête',
+        text: 'Pour une remise en propre ponctuelle, indiquez les pièces prioritaires et les espaces extérieurs à inclure, par exemple le balcon d’un appartement ou la terrasse d’une villa. Communiquez la date souhaitée pour faire confirmer le créneau.'
+      }
+    ],
     checklist: [
       { title: 'Dégraissage cuisine complet', desc: 'Nettoyage minutieux des plans de travail, plaques, crédences, extérieur/intérieur des placards et électroménager.' },
       { title: 'Détartrage & Désinfection sanitaires', desc: 'Traitement anti-calcaire des douches, baignoires, robinetteries, parois vitrées et WC avec action bactéricide.' },
@@ -183,7 +223,7 @@ export const detailedServices = [
     ],
     equipment: [
       { name: 'Aspirateurs Industriels Eau & Poussière', desc: 'Aspiration ultra-puissante pour capturer les particules fines et la poussière compacte.' },
-      { name: 'Nettoyeurs Vapeur Haute Température', desc: 'Désinfection écologique à 140°C pour dégraisser les joints et assainir les sanitaires.' },
+      { name: 'Nettoyeurs vapeur', desc: 'Nettoyage de surfaces et de joints compatibles, selon le revêtement et les tâches convenues.' },
       { name: 'Monobrosses Sols & Émulsions Décapantes', desc: 'Nettoyage en profondeur pour raviver le carrelage, grès cérame et marbre.' },
       { name: 'Microfibres Codées par Couleur', desc: 'Protocole d’hygiène évitant toute contamination croisée entre sanitaires et cuisine.' }
     ],
@@ -198,43 +238,66 @@ export const detailedServices = [
       { q: 'Combien de personnes interviennent pour un grand ménage ?', a: 'Selon la surface de votre logement (villa ou appartement), nous mobilisons entre 2 et 6 agents encadrés par un chef d’équipe.' },
       { q: 'Dois-je être présent pendant toute la durée de l’intervention ?', a: 'Vous pouvez être présent au début pour ouvrir et donner vos consignes, puis revenir pour la visite de contrôle en fin de journée.' },
       { q: 'Combien de temps dure un grand ménage ?', a: 'Généralement entre 4 et 8 heures selon la surface et l’état initial du logement.' },
-      { q: 'Peut-on demander un nettoyage d’appartement avant emménagement ?', a: 'Oui. Indiquez la date de remise des clés et les zones à préparer, notamment l’intérieur des placards, la cuisine et les sanitaires.' }
+      { q: 'Peut-on demander un nettoyage d’appartement avant emménagement ?', a: 'Oui. Indiquez la date de remise des clés et les zones à préparer, notamment l’intérieur des placards, la cuisine et les sanitaires.' },
+      { q: 'Comment demander un nettoyage pour un appartement très encrassé ou insalubre ?', a: 'Décrivez l’état du logement et envoyez des photos. EMAS examine les conditions d’accès et l’état des lieux avant de confirmer si l’intervention est possible et ce qu’elle peut inclure.' }
     ]
   },
   {
     slug: 'nettoyage-fin-de-chantier',
     title: 'Nettoyage Fin de Chantier',
-    heroTitle: 'Nettoyage de fin de chantier et remise en état après travaux',
+    heroTitle: 'Nettoyage de fin de chantier à Casablanca',
     badge: 'Après Travaux',
     icon: 'bi-cone-striped',
-    seoTitle: 'Nettoyage de fin de chantier au Maroc',
-    seoDescription: 'Nettoyage après travaux et remise en état de fin de chantier à Casablanca et au Maroc. Traitement des poussières de plâtre et des traces de peinture ou ciment.',
+    seoTitle: 'Nettoyage de fin de chantier à Casablanca',
+    seoDescription: 'Remise en état après construction ou rénovation à Casablanca. Dépoussiérage, nettoyage des sols et des vitres, traitement des résidus. Devis EMAS.',
     quoteGuidance: {
-      title: 'Devis de nettoyage après rénovation',
-      description: 'Pour chiffrer la remise en état, indiquez la surface, la date de fin des travaux, les revêtements et les résidus à traiter, comme le plâtre ou les traces de peinture.'
+      title: 'Prix et devis de nettoyage après travaux à Casablanca',
+      description: 'Indiquez la surface en m², les revêtements, la quantité de résidus, les conditions d’accès et la date de livraison. Le tarif dépend aussi des tâches à prévoir, comme le décapage ou le lavage des vitres.',
+      areas: [
+        {
+          label: 'Casablanca',
+          names: ['Aïn Chock', 'Aïn Diab', 'Aïn Sebaâ', 'Anfa', 'Belvédère', 'Bourgogne', 'Californie', 'Casa Anfa', 'Casa Finance City (CFC)', 'Centre-ville', 'Gauthier', 'Hay Hassani', 'Maârif', 'Marina de Casablanca', 'Oasis', 'Oulfa', 'Palmier', 'Racine', 'Sidi Maârouf', 'Val Fleuri']
+        },
+        {
+          label: 'Autour de Casablanca',
+          names: ['Benslimane', 'Bouskoura', 'Dar Bouazza', 'Mansouria', 'Mohammedia', 'Nouaceur', 'Zenata']
+        }
+      ]
     },
-    shortDescription: 'Évacuation de poussière fine, décapage des sols, élimination des traces de peinture, ciment et plâtre pour un espace prêt à habiter.',
+    shortDescription: 'Nettoyage après rénovation ou construction à Casa pour préparer un emménagement, une ouverture de commerce ou la livraison d’un chantier.',
     images: [
       '/services/chantier-1.jpg',
       '/services/chantier-2.jpg',
       '/services/chantier-3.png'
     ],
     highlights: [
-      'Élimination Complète du Voile de Ciment & Plâtre',
-      'Grattoyage Expert sans Rayure des Peintures & Silicones',
-      'Décapage Mécanisé des Sols à la Monobrosse',
-      'Livraison Clés en Main Prêt à Habiter ou Exploiter'
+      'Dépoussiérage après travaux',
+      'Traitement des traces de peinture, plâtre et ciment',
+      'Décapage des sols selon le revêtement',
+      'Nettoyage des vitrages avant livraison'
     ],
-    detailedOverview: `
-      Les travaux de rénovation ou de construction laissent inévitablement des dépôts de poussière de plâtre ultra-fine, 
-      des éclaboussures de peinture, des résidus de colle, de mastic silicone et des voiles de ciment sur les carrelages. 
-      Ces salissures ne partent pas avec un simple nettoyage classique et risquent d'abîmer vos installations si elles sont mal traitées.
-      
-      EMAS Nettoyage déploie du matériel lourd et des décapants spécifiques pour neutraliser le ciment, récurer les joints de carrelage 
-      et dépoussiérer les gaines et faux-plafonds, pour livrer un bâtiment prêt à être inauguré ou habité.
-    `,
+    detailedOverview: 'EMAS organise le nettoyage de fin de chantier à Casablanca après construction, rénovation ou aménagement. Avant la remise en état, nous identifions les surfaces à traiter et les résidus à retirer pour définir le périmètre du devis.',
+    overviewSections: [
+      {
+        title: 'Nettoyage d’un appartement, d’une maison ou d’une villa après travaux',
+        text: 'Pour nettoyer un logement neuf avant emménagement ou remettre une pièce en état après rénovation, précisez les zones concernées. Signalez les poussières de plâtre, les projections de peinture et les traces de colle sur les vitres, la menuiserie, les sols ou les sanitaires.'
+      },
+      {
+        title: 'Remise en état des bureaux, commerces et bâtiments avant livraison',
+        text: 'Pour la réception d’un immeuble avec un promoteur, l’ouverture d’un magasin ou d’un restaurant, indiquez les espaces à livrer et la date de remise des clés. Pour une usine ou un entrepôt, précisez aussi les accès et les contraintes du site.'
+      },
+      {
+        title: 'Décapage du carrelage et traitement du marbre après travaux',
+        text: 'Le traitement du voile de ciment se choisit selon le revêtement. Sur le marbre, indiquez en particulier les rayures et les zones ternies pour faire évaluer un éventuel ponçage ou une cristallisation. Joignez des photos des vitrages et des traces de peinture pour chiffrer leur nettoyage.'
+      },
+      {
+        title: 'Résidus de chantier et évacuation des gravats',
+        text: 'Pour une demande après le gros œuvre, indiquez séparément les emballages, les petits déchets et les gravats lourds. Le volume, le type de débris et l’accès permettent de vérifier ce qui peut être pris en charge et prévu au devis.'
+      }
+    ],
+    relatedServiceSlugs: ['nettoyage-de-vitres', 'traitement-cristallisation-des-sols', 'grand-menage'],
     checklist: [
-      { title: 'Élimination du voile de ciment (laitance)', desc: 'Décapage acide doux neutralisé pour faire ressortir l’éclat naturel du carrelage neuf.' },
+      { title: 'Traitement du voile de ciment (laitance)', desc: 'Choix du décapage selon la matière du sol et les consignes d’entretien du revêtement.' },
       { title: 'Dépoussiérage intégral de la poussière fine', desc: 'Aspiration industrielle des murs, plinthes, placards intérieurs, prises et goulottes.' },
       { title: 'Grattoyage des vitres et menuiseries', desc: 'Retrait minutieux des adhésifs, rubans de masquage, traces de silicone et projections de peinture.' },
       { title: 'Lavage et décapage mécanique des sols', desc: 'Passage de monobrosse avec disques spécifiques pour désincruster les résidus de chantier.' },
@@ -249,57 +312,80 @@ export const detailedServices = [
     ],
     process: [
       { step: '01', title: 'Visite de Chantier & Diagnostic', desc: 'Repérage des matériaux fragiles, degré d’encrassement et établissement d’un devis sur-mesure.' },
-      { step: '02', title: 'Évacuation des Résidus Grossiers', desc: 'Nettoyage des gros débris, protections plastiques et aspiration de la couche superficielle.' },
+      { step: '02', title: 'Retrait des résidus prévus au devis', desc: 'Retrait des protections, emballages et petits déchets convenus avant le dépoussiérage.' },
       { step: '03', title: 'Décapage & Traitement Spécifique', desc: 'Application des solutions professionnelles, passage de la monobrosse et grattage des vitrages.' },
       { step: '04', title: 'Finition Fine & Réception Chantier', desc: 'Aspiration finale, lustrage des surfaces et remise d’un espace impeccable prêt à la livraison.' }
     ],
     faqs: [
       { q: 'À quel moment doit-on planifier le nettoyage de fin de chantier ?', a: 'Idéalement lorsque tous les corps d’état (peintres, électriciens, plombiers) ont complètement achevé leurs travaux.' },
       { q: 'Les traces de peinture sur les vitres partent-elles sans rayer ?', a: 'Oui, nous utilisons des grattoirs professionnels spécifiques et des solvants doux qui décollent la peinture sans altérer le verre.' },
-      { q: 'Pouvez-vous nettoyer des locaux de grande surface (bureaux, entrepôts) ?', a: 'Absolument, nous possédons les capacités humaines et techniques pour traiter des surfaces de 100 m² à plus de 5 000 m².' },
+      { q: 'Comment demander un nettoyage après travaux pour un bureau ou un entrepôt ?', a: 'Communiquez la surface, les zones à livrer, la date de réception et les consignes d’accès. L’équipe évalue les moyens nécessaires avant de proposer un devis.' },
       { q: 'Fournissez-vous une attestation de fin de nettoyage ?', a: 'Oui, nous validons avec vous une fiche de contrôle qualité lors de la réception pour attester de la conformité du travail.' },
-      { q: 'Que prévoir après la peinture ou la rénovation d’une pièce ?', a: 'Indiquez les surfaces à remettre en état et celles sur lesquelles restent de la poussière ou des traces de peinture. Des photos aident à distinguer le nettoyage courant du décapage.' }
+      { q: 'Que prévoir après la peinture ou la rénovation d’une pièce ?', a: 'Indiquez les surfaces à remettre en état et celles sur lesquelles restent de la poussière ou des traces de peinture. Des photos aident à distinguer le nettoyage courant du décapage.' },
+      { q: 'Comment demander un devis à Bouskoura, Dar Bouazza ou Mohammedia ?', a: 'Sélectionnez la commune ou le quartier et indiquez l’adresse, l’état des lieux et la date de livraison. EMAS confirme la disponibilité pour le chantier.' }
     ]
   },
   {
     slug: 'traitement-cristallisation-des-sols',
     title: 'Traitement et Cristallisation des Sols',
-    heroTitle: 'Cristallisation du marbre et rénovation des sols',
+    heroTitle: 'Ponçage et cristallisation du marbre à Casablanca',
     badge: 'Rénovation Sols',
     icon: 'bi-grid-3x3-gap-fill',
-    seoTitle: 'Cristallisation du marbre et rénovation des sols',
-    seoDescription: 'Ponçage, polissage et cristallisation du marbre au Maroc. EMAS adapte le décapage ou le lustrage à votre sol et à son état.',
+    seoTitle: 'Cristallisation et ponçage du marbre à Casablanca',
+    seoDescription: 'Ponçage, polissage et cristallisation du marbre à Casablanca. Décapage, lustrage et entretien des sols selon le revêtement. Demandez un devis au m².',
     quoteGuidance: {
-      title: 'Prix du ponçage et du polissage du marbre',
-      description: 'Le devis dépend de la surface, du revêtement et de son état. Des photos des rayures ou des zones ternies aident à déterminer si un ponçage ou un lustrage est indiqué.'
+      title: 'Prix au m² du ponçage et de la cristallisation du marbre',
+      description: 'Indiquez la surface en m² ou le nombre de marches, la matière du sol et l’état des rayures ou des taches. Le tarif dépend du traitement retenu, de l’accès et de la finition souhaitée.',
+      areas: [
+        {
+          label: 'Casablanca',
+          names: ['Aïn Chock', 'Aïn Diab', 'Aïn Sebaâ', 'Anfa', 'Bourgogne', 'Californie', 'Gauthier', 'Maârif', 'Oasis', 'Palmier', 'Racine', 'Sidi Maârouf', 'Val Fleuri']
+        },
+        {
+          label: 'Autour de Casablanca',
+          names: ['Benslimane', 'Bouskoura', 'Dar Bouazza', 'Mansouria', 'Mohammedia']
+        }
+      ]
     },
-    shortDescription: 'Décapage approfondi, ponçage, lustrage et cristallisation pour redonner éclat et brillance au marbre, carrelage et parquets.',
+    shortDescription: 'EMAS intervient à Casablanca pour rénover un sol ou un escalier en marbre et entretenir vos sols. Le ponçage, la cristallisation, le décapage ou le lustrage se choisissent selon le revêtement.',
     images: [
       '/services/sols-1.jpg',
       '/services/sols-2.jpg',
       '/services/sols-3.png'
     ],
     highlights: [
-      'Effet Miroir Haute Brillance & Durabilité',
-      'Ponçage aux Disques Diamantés pour Effacer les Rayures',
-      'Protection Hydrofuge & Oléofuge Anti-Taches',
-      'Applicable sur Marbre, Granito, Travertin & Carrelage'
+      'Ponçage et polissage du marbre selon son état',
+      'Cristallisation et lustrage sur les pierres compatibles',
+      'Décapage des sols et retrait des anciennes cires',
+      'Devis pour sols, escaliers et zones de passage'
     ],
-    detailedOverview: `
-      Le marbre et la pierre naturelle sont des revêtements nobles qui ternissent avec le piétinement, les produits chimiques inadaptés et l'usure du temps. 
-      La cristallisation est une réaction thermo-chimique combinée à un lustrage mécanique qui densifie la surface de la pierre 
-      et lui rend son éclat miroir d'origine.
-      
-      EMAS Nettoyage utilise des monobrosses lourdes haute performance et des poudres de cristallisation premium pour éliminer micro-rayures, 
-      taches de porosité et ternissures, tout en facilitant l'entretien quotidien de votre sol.
-    `,
+    detailedOverview: 'Pour rénover un sol en marbre à Casablanca, EMAS commence par identifier la pierre et son état. Le ponçage traite les irrégularités et certaines rayures. Le polissage affine la finition, tandis que la cristallisation peut raviver la brillance sur les pierres compatibles.',
+    overviewSections: [
+      {
+        title: 'Rénovation du marbre au sol et dans les escaliers',
+        text: 'Pour un appartement, une villa, un hôtel ou des bureaux, envoyez des photos des marches, des rayures et des zones ternies. Indiquez si vous cherchez un détachage localisé, un ponçage suivi d’une cristallisation ou un entretien pour retrouver la brillance.'
+      },
+      {
+        title: 'Traitement du granit, granito, carrelage et pierre naturelle',
+        text: 'Le granit et le granito sont à identifier avant de choisir entre ponçage, polissage et autre finition. Pour un carrelage, de la terre cuite, du bejmat ou du zellige, indiquez l’état des joints et la présence d’une ancienne protection. Le décapage et l’imperméabilisation sont évalués selon le support.'
+      },
+      {
+        title: 'Entretien du parquet et des sols professionnels',
+        text: 'Précisez la finition du bois si votre demande concerne un ponçage ou une vitrification du parquet. Pour un sol en béton, en résine époxy, en PVC ou thermoplastique, partagez les contraintes d’accès et d’entretien du site, qu’il s’agisse d’un commerce, d’une clinique ou d’une usine.'
+      },
+      {
+        title: 'Décapage, lustrage et protection du sol',
+        text: 'Si le sol porte une ancienne cire, des traces grasses ou des couches ternies, signalez-les pour faire évaluer le décapage. Le devis précise le matériel adapté, comme une monobrosse ou une autolaveuse selon le chantier, et si une finition par cirage, métallisation ou protection est envisageable.'
+      }
+    ],
+    relatedServiceSlugs: ['nettoyage-fin-de-chantier', 'nettoyage-industriel', 'nettoyage-de-bureaux'],
     checklist: [
       { title: 'Diagnostic de l’état de la pierre', desc: 'Identification de la porosité, des rayures et des zones ternies pour adapter le grain diamanté.' },
       { title: 'Décapage mécanique et chimique', desc: 'Retrait des anciennes couches de cire, encrassements et graisses incrustées dans la roche.' },
       { title: 'Micro-ponçage diamanté', desc: 'Passage successif de pads diamantés pour égaliser la surface et effacer les griffures superficielles.' },
       { title: 'Cristallisation thermo-chimique', desc: 'Traitement à la poudre de cristallisation créant une réaction vitrifiante étincelante.' },
       { title: 'Lustrage haute vitesse (High Speed)', desc: 'Finition au pad blanc ou paille d’acier pour révéler la profondeur et l’effet miroir du marbre.' },
-      { title: 'Imprégnation protectrice anti-taches', desc: 'Application d’un produit hydrofuge imperméabilisant les pores contre café, huile et eau.' }
+      { title: 'Protection du support', desc: 'Évaluation d’un traitement protecteur compatible avec la porosité et la finition du sol.' }
     ],
     equipment: [
       { name: 'Monobrosses Lourdes Haute Pression', desc: 'Poids adapté pour exercer la pression thermique nécessaire à la réaction chimique de cristallisation.' },
@@ -316,42 +402,64 @@ export const detailedServices = [
     faqs: [
       { q: 'Polissage, ponçage ou cristallisation pour un marbre rayé ?', a: 'Le ponçage peut corriger les rayures profondes et les irrégularités. Le polissage et la cristallisation agissent sur la finition. L’état du marbre détermine les étapes nécessaires.' },
       { q: 'Combien de temps dure la brillance d’un marbre cristallisé ?', a: 'En moyenne entre 1 et 3 ans dans une habitation privée selon l’intensité de passage et les produits d’entretien utilisés.' },
-      { q: 'Peut-on cristalliser d’autres sols que le marbre ?', a: 'Oui, la cristallisation s’applique sur le travertin, le granito, le terrazzo et la pierre marbrière calcaire.' },
-      { q: 'La cristallisation rend-elle le sol glissant ?', a: 'Contrairement aux idées reçues, la cristallisation augmente la friction par rapport à une cire traditionnelle et n’est pas particulièrement glissante à sec.' }
+      { q: 'Le granit, le granito et le marbre se traitent-ils de la même façon ?', a: 'Le choix de la finition dépend de la composition et de l’état du sol. Envoyez des photos ou précisez la référence du revêtement si vous la connaissez afin de faire vérifier la méthode.' },
+      { q: 'Quels éléments prévoir pour un devis au Maârif, à Bouskoura ou à Mohammedia ?', a: 'Sélectionnez votre secteur et indiquez la surface ou le nombre de marches, l’état du revêtement et les accès. EMAS confirme la disponibilité et le traitement au devis.' }
     ]
   },
   {
     slug: 'nettoyage-de-bureaux',
     title: 'Nettoyage de Bureaux et Locaux',
-    heroTitle: 'Nettoyage de bureaux et entretien des espaces de travail',
+    heroTitle: 'Nettoyage de bureaux et locaux professionnels à Casablanca',
     badge: 'Entreprises & Pro',
     icon: 'bi-building-check',
-    seoTitle: 'Nettoyage de bureaux et open spaces au Maroc',
-    seoDescription: 'Entretien de bureaux et locaux professionnels à Casablanca et au Maroc. Demandez un devis pour des passages quotidiens ou hebdomadaires.',
+    seoTitle: 'Nettoyage de bureaux et locaux à Casablanca',
+    seoDescription: 'Nettoyage de bureaux, open spaces et locaux professionnels à Casablanca. Devis pour des passages ponctuels ou un contrat d’entretien régulier.',
     quoteGuidance: {
-      title: 'Devis pour un contrat de nettoyage de bureaux',
-      description: 'Indiquez la surface de l’open space, le nombre de salles et de sanitaires, les horaires d’accès et la fréquence souhaitée pour l’entretien des locaux.'
+      title: 'Prix et devis de nettoyage de bureaux à Casablanca',
+      description: 'Le tarif dépend de la surface en m², du nombre de postes et de sanitaires, des tâches, des horaires et de la fréquence. Précisez si vous souhaitez un passage ponctuel ou un contrat d’entretien.',
+      areas: [
+        {
+          label: 'Casablanca',
+          names: ['Aïn Chock', 'Aïn Sebaâ', 'Anfa', 'Belvédère', 'Bourgogne', 'Californie', 'Casa Anfa', 'Casa Finance City (CFC)', 'Centre-ville', 'Gauthier', 'Hay Hassani', 'Maârif', 'Marina de Casablanca', 'Oasis', 'Palmier', 'Racine', 'Roches Noires', 'Sidi Maârouf', 'Technopark Casablanca']
+        },
+        {
+          label: 'Autour de Casablanca',
+          names: ['Benslimane', 'Bouskoura', 'Mohammedia', 'Nouaceur', 'Zenata']
+        }
+      ]
     },
-    shortDescription: 'Entretien quotidien ou périodique des espaces de travail, open spaces, salles de réunion, commerces et sanitaires professionnels.',
+    shortDescription: 'EMAS entretient les bureaux et locaux professionnels à Casablanca, pour un passage ponctuel ou selon un planning quotidien, hebdomadaire ou mensuel.',
     images: [
       '/services/bureaux-1.png',
       '/services/bureaux-2.png',
       '/services/bureaux-3.png'
     ],
     highlights: [
-      'Contrats Flexibles : Quotidien, Hebdomadaire ou Mensuel',
-      'Horaires Adaptés : Tôt le Matin, Soir ou Week-end',
-      'Désinfection des Postes Informatiques & Points de Contact',
-      'Personnel Déclaré, Ponctuel et Sous Charte de Confidentialité'
+      'Entretien quotidien, hebdomadaire ou mensuel',
+      'Créneaux avant l’ouverture ou après les heures de travail',
+      'Postes de travail, accueils, salles de réunion et sanitaires',
+      'Cahier des charges adapté au site'
     ],
-    detailedOverview: `
-      Un environnement de travail propre et soigné favorise la productivité des collaborateurs, réduit l'absentéisme 
-      et renforce l'image de marque de votre entreprise auprès de vos clients et partenaires.
-      
-      EMAS Nettoyage propose des formules complètes d'entretien de bureaux adaptées à vos contraintes organisationnelles. 
-      Nos agents formés interviennent en toute discrétion en dehors des heures ouvrées ou en journée continue pour assurer 
-      la propreté des bureaux, salles de réunion, cuisines d'entreprise, sanitaires et halls d'accueil.
-    `,
+    detailedOverview: 'EMAS est un prestataire de nettoyage de bureaux à Casablanca. Pour externaliser l’entretien de vos locaux, définissez les tâches de l’équipe, les espaces prioritaires et le rythme des passages dans un cahier des charges.',
+    overviewSections: [
+      {
+        title: 'Entretien des bureaux, sièges sociaux et espaces de coworking',
+        text: 'Dans un immeuble de bureaux, un open space ou un centre d’appels, précisez le nombre de postes, les salles de réunion, les coins café et les sanitaires. Pour une banque ou une agence, signalez les zones d’accueil et les espaces dont l’accès est restreint.'
+      },
+      {
+        title: 'Contrat de nettoyage régulier ou passage ponctuel',
+        text: 'Définissez ce qui doit être entretenu chaque jour, chaque semaine ou chaque mois. Si vous souhaitez un passage des agents après les heures de travail, communiquez les horaires d’accès à l’immeuble et vos consignes de fermeture pour faire confirmer le créneau.'
+      },
+      {
+        title: 'Nettoyage des locaux commerciaux et des espaces ouverts au public',
+        text: 'Pour un magasin, une boutique, un showroom, un café, un restaurant ou un hôtel, indiquez les zones de passage et les horaires d’ouverture. Pour une école, une crèche ou une salle de sport, précisez également les espaces occupés et les consignes d’accès.'
+      },
+      {
+        title: 'Demandes pour les locaux de santé, sites industriels et parties communes',
+        text: 'Pour un cabinet médical ou dentaire, une clinique, un laboratoire ou une pharmacie, indiquez les zones concernées et le protocole demandé, y compris pour la désinfection. Pour un entrepôt, une usine ou l’entretien des parties communes d’une copropriété, précisez les conditions du site pour faire confirmer le périmètre de la prestation.'
+      }
+    ],
+    relatedServiceSlugs: ['nettoyage-de-commerces', 'nettoyage-industriel', 'nettoyage-parties-communes'],
     checklist: [
       { title: 'Postes de travail & informatique', desc: 'Dépoussiérage et désinfection soignée des claviers, écrans, téléphones, souris et plateaux de bureau.' },
       { title: 'Salles de réunion & espaces de réception', desc: 'Nettoyage des tables de conférence, chaises, tableaux blancs et mise en ordre impeccable.' },
@@ -377,83 +485,125 @@ export const detailedServices = [
       { q: 'Les agents sont-ils formés à la confidentialité ?', a: 'Oui, tous nos employés signent une charte stricte de confidentialité et de discrétion absolue relative à vos documents et locaux.' },
       { q: 'Fournissez-vous également les consommables (savon, papier) ?', a: 'Oui, nous pouvons intégrer la fourniture et la gestion de stock du papier hygiénique, essuie-mains, sacs poubelles et savons.' },
       { q: 'Pouvons-nous tester le service sans engagement à long terme ?', a: 'Tout à fait, nous proposons une période d’essai sans engagement pour vous permettre de juger de la qualité de notre travail.' },
-      { q: 'Peut-on combiner un ménage hebdomadaire des bureaux et un entretien quotidien des sanitaires ?', a: 'Oui. Précisez quelles zones nécessitent un passage quotidien et lesquelles peuvent être traitées chaque semaine afin de préparer un planning adapté.' }
+      { q: 'Peut-on combiner un ménage hebdomadaire des bureaux et un entretien quotidien des sanitaires ?', a: 'Oui. Précisez quelles zones nécessitent un passage quotidien et lesquelles peuvent être traitées chaque semaine afin de préparer un planning adapté.' },
+      { q: 'Comment demander un devis à Sidi Maârouf, au CFC ou au Technopark ?', a: 'Sélectionnez le secteur et indiquez l’adresse, la surface et la fréquence souhaitée. EMAS vous confirme les créneaux et les tâches à inclure au devis.' }
     ]
   },
   {
     slug: 'nettoyage-panneaux-solaires',
     title: 'Nettoyage de Panneaux Solaires',
-    heroTitle: 'Nettoyage Professionnel de Panneaux Solaires & Photovoltaïques au Maroc',
-    badge: 'Énergie & Rendement Maximal',
+    heroTitle: 'Nettoyage de panneaux solaires à Casablanca',
+    badge: 'Entretien photovoltaïque',
     icon: 'bi-sun-fill',
-    seoTitle: 'Nettoyage de panneaux solaires au Maroc',
-    seoDescription: 'Lavage et entretien de panneaux photovoltaïques au Maroc, à l’eau déminéralisée. Devis pour toitures, pompage solaire agricole et centrales au sol.',
+    seoTitle: 'Nettoyage de panneaux solaires à Casablanca',
+    seoDescription: 'Lavage de panneaux photovoltaïques à l’eau déminéralisée à Casablanca. Devis pour villas, toitures professionnelles, fermes et parcs solaires.',
     quoteGuidance: {
-      title: 'Tarif du lavage de panneaux photovoltaïques',
-      description: 'Pour évaluer l’entretien de votre installation solaire, indiquez le nombre de panneaux, le type d’installation, la hauteur et les conditions d’accès.'
+      title: 'Prix et devis de nettoyage de panneaux solaires à Casablanca',
+      description: 'Indiquez le nombre de panneaux ou la surface en m², le type d’installation, la hauteur et les conditions d’accès. Pour un contrat de lavage, précisez la fréquence souhaitée.',
+      areas: [
+        {
+          label: 'Casablanca',
+          names: ['Aïn Chock', 'Aïn Diab', 'Aïn Sebaâ', 'Anfa', 'Californie', 'Hay Hassani', 'Maârif', 'Sidi Maârouf']
+        },
+        {
+          label: 'Autour de Casablanca',
+          names: ['Benslimane', 'Berrechid', 'Bouskoura', 'Dar Bouazza', 'Had Soualem', 'Mansouria', 'Mohammedia', 'Nouaceur', 'Settat', 'Tit Mellil', 'Zenata']
+        }
+      ]
     },
-    shortDescription: 'Lavage spécialisé à l’eau déminéralisée pure et brosses douces anti-rayures pour éliminer poussières, sable et fientes et maximiser votre production électrique.',
+    shortDescription: 'Lavage des panneaux photovoltaïques à Casa pour retirer poussière, sable et fientes, avec une méthode adaptée aux modules et à l’accès au site.',
     images: [
       '/services/solaire-1.jpg',
       '/services/solaire-2.jpg',
       '/services/solaire-3.jpg'
     ],
     highlights: [
-      'Gain de Rendement Énergétique de +15% à +30%',
-      'Nettoyage à l’Eau Pure Déminéralisée (Zéro Calcaire)',
-      'Brosses Douces Spécifiques Anti-Rayures & Anti-Choc',
-      'Intervention pour Villas, Pompage Agricole & Grandes Toitures'
+      'Lavage à l’eau déminéralisée',
+      'Brosses adaptées aux panneaux',
+      'Toitures de villas, entreprises et sites agricoles',
+      'Passage ponctuel ou planning d’entretien'
     ],
-    detailedOverview: `
-      Au Maroc, l'accumulation de poussière, de sable (sirocco/chergui), de suie et de déjections d'oiseaux sur vos panneaux photovoltaïques peut réduire leur rendement électrique de 15% à plus de 30%. Un simple arrosage à l'eau du robinet crée des dépôts de calcaire destructeurs pour les cellules photovoltaïques.
-
-      Chez EMAS Nettoyage, nous intervenons avec un matériel de pointe spécialement certifié pour les installations solaires : système de filtration et purification d'eau osmosée déminéralisée (zéro trace de calcaire, zéro résidu chimique), perches télescopiques en fibre de carbone jusqu'à 15 mètres et brosses rotatives à poils extra-doux qui respectent le verre trempé et les revêtements anti-reflets.
-
-      Que vous soyez un particulier équipé de panneaux solaires en toiture de villa, un exploitant agricole (pompage solaire) ou un industriel disposant d'une centrale solaire sur toiture ou au sol, nos techniciens certifiés garantissent un nettoyage minutieux, sécurisé et un retour immédiat à votre rendement énergétique optimal.
-    `,
+    detailedOverview: 'EMAS organise le nettoyage professionnel d’installations solaires à Casablanca. Pour préparer le lavage, indiquez le nombre de modules, leur emplacement et le type de dépôts à retirer, ainsi que les consignes du fabricant si vous les avez.',
+    overviewSections: [
+      {
+        title: 'Lavage de panneaux solaires sur les toitures de villas et de maisons',
+        text: 'Envoyez une photo des panneaux et de l’accès à la toiture. Le devis tient compte de la hauteur, de la disposition des modules et des moyens d’accès nécessaires.'
+      },
+      {
+        title: 'Nettoyage photovoltaïque pour entreprises et installations agricoles',
+        text: 'Pour une usine, un entrepôt, un hôtel ou une toiture d’entreprise, précisez le nombre de panneaux et les contraintes du site. Pour un parc solaire, une centrale au sol ou un système de pompage agricole au Maroc, indiquez aussi l’emplacement et les zones à traiter pour confirmer l’intervention.'
+      },
+      {
+        title: 'Lavage à l’eau pure et entretien régulier des panneaux',
+        text: 'EMAS prévoit un lavage à l’eau déminéralisée, sans détergent ajouté lorsque les consignes du fabricant le permettent. Pour un contrat d’entretien, indiquez les périodes où les modules s’encrassent et la fréquence souhaitée. Si votre demande de maintenance inclut aussi un diagnostic électrique, signalez-le pour préciser le périmètre.'
+      }
+    ],
     checklist: [
-      { title: 'Contrôle visuel pré-intervention', desc: 'Inspection préalable des modules, détection des micro-fissures éventuelles, points chauds ou câbles dégradés.' },
-      { title: 'Lavage à l’eau déminéralisée pure (osmosée)', desc: 'Utilisation exclusive d’une eau purifiée sans chlore ni calcaire, garantissant un séchage instantané sans aucun résidu.' },
-      { title: 'Brossage rotatif anti-abrasion', desc: 'Nettoyage mécanique doux avec brosses solaires spécifiques préservant intégralement le film anti-reflet des panneaux.' },
+      { title: 'Examen visuel avant intervention', desc: 'Repérage de l’accessibilité, des dépôts et des défauts visibles sur les panneaux.' },
+      { title: 'Lavage à l’eau déminéralisée', desc: 'Rinçage adapté aux modules et aux consignes du fabricant.' },
+      { title: 'Brossage adapté aux modules', desc: 'Utilisation d’une brosse douce selon le type de panneau et l’état de sa surface.' },
       { title: 'Élimination des fientes et encrassements tenaces', desc: 'Décollement en douceur des résidus organiques d’oiseaux, pollens et boues collées par la rosée matinale.' },
       { title: 'Dégagement des cadres et rigoles d’évacuation', desc: 'Nettoyage des contours en aluminium pour éviter la rétention d’eau stagnante et le verdissement.' },
-      { title: 'Rapport d’intervention & vérification de production', desc: 'Constat visuel avant/après et recommandations pour le planning optimal de vos futurs nettoyages.' }
+      { title: 'Contrôle visuel après lavage', desc: 'Vérification des zones nettoyées et discussion du prochain passage selon l’encrassement du site.' }
     ],
     equipment: [
-      { name: 'Station Mobile d’Eau Pure Osmosée', desc: 'Système professionnel à résine déionisante produisant une eau à 0 ppm de minéraux.' },
-      { name: 'Perches Télescopiques Carbone Ultra-Légères', desc: 'Accès sécurisé aux toitures inclinées et hangars jusqu’à 15 mètres sans marcher sur les panneaux.' },
-      { name: 'Brosses Solaires Rotatives Spécifiques', desc: 'Brosses motorisées et manuelles conçues par des fabricants agréés pour modules photovoltaïques.' },
-      { name: 'Équipement de Sécurité Hauteur & EPI', desc: 'Harnais antichute professionnels, lignes de vie temporaires et mousquetons certifiés EN 361.' }
+      { name: 'Station mobile d’eau déminéralisée', desc: 'Alimentation en eau pour le nettoyage et le rinçage des modules.' },
+      { name: 'Perches télescopiques', desc: 'Choix de la portée et de la méthode d’accès selon la configuration du site.' },
+      { name: 'Brosses pour panneaux solaires', desc: 'Matériel sélectionné selon la surface des modules et les consignes du fabricant.' },
+      { name: 'Équipement de protection', desc: 'Moyens à déterminer selon la hauteur et les conditions d’accès.' }
     ],
     process: [
       { step: '01', title: 'Diagnostic & Devis Gratuit', desc: 'Estimation du nombre de panneaux, de la puissance installée (kWc), de la hauteur et de l’accessibilité.' },
       { step: '02', title: 'Sécurisation & Choix des Horaires', desc: 'Intervention aux heures fraîches (tôt le matin) pour éviter tout choc thermique sur les verres chauds.' },
       { step: '03', title: 'Brossage & Rinçage à l’Eau Pure', desc: 'Nettoyage méthodique rangée par rangée à l’eau pure déminéralisée pour un résultat immaculé.' },
-      { step: '04', title: 'Contrôle Final & Validation Client', desc: 'Vérification de la propreté sous tous les angles et contrôle immédiat de la hausse de puissance sur l’onduleur.' }
+      { step: '04', title: 'Contrôle visuel final', desc: 'Vérification des zones lavées et signalement des observations au client.' }
     ],
     faqs: [
-      { q: 'Pourquoi ne faut-il pas laver les panneaux avec l’eau du robinet ou un nettoyeur haute pression (Kärcher) ?', a: 'L’eau du robinet est chargée en calcaire qui cuit sous le soleil et forme un voile blanc opaque irréversible. Quant aux nettoyeurs haute pression, ils risquent de briser les joints d’étanchéité et provoquer des micro-fissures dans les cellules photovoltaïques. C’est pourquoi nous utilisons exclusivement de l’eau déminéralisée pure à basse pression avec brosses douces adaptées.' },
-      { q: 'À quelle fréquence doit-on nettoyer des panneaux solaires au Maroc ?', a: 'En raison des vents de poussière et du sable fréquent au Maroc, nous recommandons un nettoyage au minimum 2 à 4 fois par an (au printemps, après les épisodes de cherqui/sirocco en été, et à l’entrée de l’hiver). Pour les sites agricoles ou en bord de route, un passage bimestriel est conseillé.' },
-      { q: 'Quel est le gain réel de production après un nettoyage professionnel ?', a: 'Nos clients constatent régulièrement un gain immédiat de 15% à 30% de puissance produite sur leur onduleur, particulièrement après de longues périodes sans pluie ou après un épisode de poussière fine.' },
-      { q: 'Quels types de toitures et de parcs photovoltaïques nettoyez-vous ?', a: 'EMAS intervient sur les installations résidentielles, les toitures de bâtiments professionnels, le pompage solaire agricole et les centrales au sol. Précisez le type d’accès lors du devis.' }
+      { q: 'À quelle fréquence faut-il nettoyer les panneaux photovoltaïques ?', a: 'La fréquence dépend de l’encrassement observé, de l’environnement et des consignes du fabricant. Pour un contrat, indiquez les périodes où les dépôts sont les plus importants.' },
+      { q: 'Quel effet le nettoyage peut-il avoir sur la production ?', a: 'Le gain éventuel dépend du niveau d’encrassement avant lavage et des conditions de mesure. Pour interpréter un écart de production, comparez des périodes avec un ensoleillement et des conditions comparables.' },
+      { q: 'Comment demander un devis pour Bouskoura, Mohammedia ou Berrechid ?', a: 'Sélectionnez le secteur et indiquez le type d’installation, le nombre de modules et l’accès. EMAS confirme la disponibilité pour l’adresse et les travaux à inclure.' }
     ]
   },
   {
     slug: 'femme-de-menage',
     title: 'Femme de ménage à domicile',
-    heroTitle: 'Réservez une femme de ménage à domicile',
+    heroTitle: 'Femme de ménage à domicile à Casablanca',
     badge: 'Ménage ponctuel ou régulier',
     icon: 'bi-house-heart-fill',
-    seoTitle: 'Femme de ménage à domicile au Maroc',
-    seoDescription: 'Trouvez une femme de ménage à domicile au Maroc. EMAS organise l’entretien de votre maison ou appartement, en passage ponctuel ou régulier.',
+    seoTitle: 'Femme de ménage à domicile à Casablanca',
+    seoDescription: 'Besoin d’une femme de ménage à Casablanca ? EMAS organise le ménage ponctuel ou régulier de votre maison, villa ou appartement. Demandez un devis selon vos besoins.',
     quoteGuidance: {
-      title: 'Tarif d’une femme de ménage à domicile',
-      description: 'Pour un ménage ponctuel ou un entretien hebdomadaire, indiquez votre ville, le nombre de pièces et les tâches prioritaires. EMAS vous proposera un devis selon ces éléments.'
+      title: 'Prix et devis pour une femme de ménage à Casablanca',
+      description: 'Pour connaître le tarif d’un passage de quelques heures ou à la journée, indiquez votre secteur, le nombre de pièces, les tâches et la fréquence souhaitée. EMAS confirme le prix et la disponibilité selon la demande.',
+      areas: [
+        {
+          label: 'Casablanca',
+          names: ['Aïn Chock', 'Aïn Diab', 'Aïn Sebaâ', 'Anfa', 'Belvédère', 'Bernoussi', 'Bourgogne', 'Californie', 'Casa Anfa', 'Casa Finance City (CFC)', 'Centre-ville', 'Gauthier', 'Hay Hassani', 'Maârif', 'Marina de Casablanca', 'Oasis', 'Oulfa', 'Palmier', 'Racine', 'Roches Noires', 'Sidi Maârouf', 'Sidi Othmane', 'Val Fleuri']
+        },
+        {
+          label: 'Autour de Casablanca',
+          names: ['Benslimane', 'Bouskoura', 'Dar Bouazza', 'Mansouria', 'Mohammedia', 'Nouaceur', 'Zenata']
+        }
+      ]
     },
-    shortDescription: 'EMAS met à votre disposition une femme de ménage pour l’entretien de votre maison ou de votre appartement. Précisez les tâches et la fréquence qui vous conviennent.',
+    shortDescription: 'Vous cherchez une aide ménagère à Casa ? EMAS organise le passage d’une intervenante pour entretenir votre villa, votre maison ou votre appartement.',
     images: ['/equipe-menage.jpg', '/services/domicile.jpg', '/services/grand-menage-2.jpg'],
     highlights: ['Maisons et appartements', 'Passage ponctuel ou régulier', 'Tâches définies selon vos besoins'],
-    detailedOverview: 'Vous cherchez une femme de ménage pour entretenir votre logement ? EMAS organise le passage d’une intervenante à votre domicile. Indiquez-nous votre ville, les pièces à entretenir et le rythme souhaité. Nous vous proposons une prestation adaptée aux tâches convenues.',
+    detailedOverview: 'Le service de ménage à domicile d’EMAS à Casablanca s’adresse aux personnes qui souhaitent faire intervenir une femme de ménage pour un besoin ponctuel ou pour l’entretien régulier de leur logement.',
+    overviewSections: [
+      {
+        title: 'Aide ménagère pour villas et appartements',
+        text: 'Précisez les pièces à entretenir et les tâches prioritaires, comme le lavage des sols, le dépoussiérage, la cuisine et les sanitaires. Pour une location de courte durée ou un logement Airbnb, communiquez aussi les horaires de départ et d’arrivée des voyageurs afin de vérifier le créneau.'
+      },
+      {
+        title: 'Ménage ponctuel, hebdomadaire ou mensuel',
+        text: 'Indiquez le rythme souhaité et le temps dont vous pensez avoir besoin, de quelques heures à une journée. Pour le week-end ou une demande urgente, précisez la date désirée afin que l’équipe puisse vérifier la disponibilité.'
+      },
+      {
+        title: 'Demandes particulières de personnel de ménage',
+        text: 'Pour du ménage avec repassage, une présence à mi-temps ou à plein temps, ou une demande de placement de personnel, détaillez le besoin. EMAS vous répondra sur les modalités possibles selon la demande.'
+      }
+    ],
     checklist: [
       { title: 'Sols et surfaces', desc: 'Aspiration et lavage des sols, dépoussiérage des meubles et surfaces accessibles.' },
       { title: 'Cuisine', desc: 'Nettoyage du plan de travail, de l’évier et des surfaces extérieures accessibles.' },
@@ -466,9 +616,10 @@ export const detailedServices = [
       { step: '03', title: 'Confirmez le créneau', desc: 'EMAS organise le passage de votre femme de ménage au créneau convenu.' }
     ],
     faqs: [
-      { q: 'Puis-je demander un seul passage ?', a: 'Oui, vous pouvez demander une intervention ponctuelle ou organiser des passages réguliers.' },
+      { q: 'Puis-je demander une femme de ménage à l’heure ou à la journée ?', a: 'Indiquez la durée souhaitée et le travail à prévoir. EMAS vous confirme les créneaux et le prix du passage au devis.' },
       { q: 'Puis-je préciser les pièces à nettoyer ?', a: 'Oui. Indiquez les pièces et les tâches prioritaires dans votre demande de devis afin de définir la prestation avec notre équipe.' },
-      { q: 'Quelle différence entre le ménage régulier et le grand ménage ?', a: 'Une femme de ménage peut assurer l’entretien courant de la maison ou de l’appartement. Un grand ménage est adapté à une remise en propre plus complète, par exemple lors d’un déménagement.' }
+      { q: 'Quelle différence entre le ménage régulier et le grand ménage ?', a: 'Une femme de ménage peut assurer l’entretien courant de la maison ou de l’appartement. Un grand ménage est adapté à une remise en propre plus complète, par exemple lors d’un déménagement.' },
+      { q: 'Comment demander un devis au Maârif, à Anfa ou à Bouskoura ?', a: 'Sélectionnez votre quartier ou commune dans le formulaire et indiquez votre adresse, le type de logement et la fréquence souhaitée. EMAS confirme la disponibilité pour votre adresse.' }
     ]
   },
   ...enterpriseServiceDetails
