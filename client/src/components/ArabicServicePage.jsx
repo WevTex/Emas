@@ -71,10 +71,10 @@ export default function ArabicServicePage({ slug, title, description, intro, sec
         <div className="container">
           <h2 className="section-title">{faqTitle}</h2>
           {faqs.map(({ q, a }) => (
-            <details className="border rounded-3 bg-white p-3 mb-3" key={q}>
-              <summary className="fw-semibold">{q}</summary>
-              <p className="mt-2 mb-0">{a}</p>
-            </details>
+            <div className="border rounded-3 bg-white p-3 mb-3" key={q}>
+              <h3 className="h6 fw-semibold mb-2">{q}</h3>
+              <p className="mb-0">{a}</p>
+            </div>
           ))}
         </div>
       </section>

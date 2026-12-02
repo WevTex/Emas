@@ -71,13 +71,15 @@ function ServicesPage() {
                 <div className="home-service-card h-100">
                   <ServiceCardImage service={service} defaultIdx={idx} />
                   <div className="home-service-body">
-                    <Link
-                      to={`/services/${getServiceSlug(service)}`}
-                      className="home-service-title"
-                    >
-                      <span>{service.title}</span>
-                      <i className="bi bi-arrow-right" aria-hidden="true" />
-                    </Link>
+                    <h3 className="m-0">
+                      <Link
+                        to={`/services/${getServiceSlug(service)}`}
+                        className="home-service-title"
+                      >
+                        <span>{service.title}</span>
+                        <i className="bi bi-arrow-right" aria-hidden="true" />
+                      </Link>
+                    </h3>
                     <p>{service.description}</p>
                   </div>
                 </div>
@@ -141,7 +143,7 @@ function ServicesPage() {
                       <i className="bi bi-house-heart-fill" />
                     </div>
                     <div>
-                      <div className="h6 fw-bold mb-1" style={{ color: '#04508d' }}>Femmes de Ménage Triées</div>
+                      <h3 className="h6 fw-bold mb-1" style={{ color: '#04508d' }}>Femmes de Ménage Triées</h3>
                       <p className="small text-muted mb-0">Sélection rigoureuse, honnêteté et soin extrême des objets de valeur.</p>
                     </div>
                   </div>
@@ -152,7 +154,7 @@ function ServicesPage() {
                       <i className="bi bi-shield-lock-fill" />
                     </div>
                     <div>
-                      <div className="h6 fw-bold mb-1" style={{ color: '#04508d' }}>Discrétion & Sécurité</div>
+                      <h3 className="h6 fw-bold mb-1" style={{ color: '#04508d' }}>Discrétion & Sécurité</h3>
                       <p className="small text-muted mb-0">Personnel en uniforme, déclaré et soumis à une charte de confidentialité.</p>
                     </div>
                   </div>
@@ -163,7 +165,7 @@ function ServicesPage() {
                       <i className="bi bi-person-check-fill" />
                     </div>
                     <div>
-                      <div className="h6 fw-bold mb-1" style={{ color: '#04508d' }}>Supervision Continue</div>
+                      <h3 className="h6 fw-bold mb-1" style={{ color: '#04508d' }}>Supervision Continue</h3>
                       <p className="small text-muted mb-0">Un chef d'équipe contrôle les tâches réalisées avant validation finale.</p>
                     </div>
                   </div>
@@ -174,7 +176,7 @@ function ServicesPage() {
                       <i className="bi bi-calendar2-week-fill" />
                     </div>
                     <div>
-                      <div className="h6 fw-bold mb-1" style={{ color: '#04508d' }}>Flexibilité 7j/7</div>
+                      <h3 className="h6 fw-bold mb-1" style={{ color: '#04508d' }}>Flexibilité 7j/7</h3>
                       <p className="small text-muted mb-0">Horaires sur mesure : passage unique, hebdomadaire ou contrat mensuel.</p>
                     </div>
                   </div>
@@ -207,7 +209,7 @@ function ServicesPage() {
                   <span className="equipment-badge-overlay">Sols & Marbre</span>
                 </div>
                 <div className="equipment-card-content">
-                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Monobrosses Industrielles</div>
+                  <h3 className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Monobrosses Industrielles</h3>
                   <p className="small text-muted mb-0">
                     Décapage puissant, lustrage et cristallisation thermo-chimique pour redonner au marbre et carrelage un éclat miroir durable.
                   </p>
@@ -222,7 +224,7 @@ function ServicesPage() {
                   <span className="equipment-badge-overlay">Textiles & Meubles</span>
                 </div>
                 <div className="equipment-card-content">
-                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Injecteurs-Extracteurs Kärcher</div>
+                  <h3 className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Injecteurs-Extracteurs Kärcher</h3>
                   <p className="small text-muted mb-0">
                     Pulvérisation et extraction simultanée à haute pression éliminant taches rebelles, acariens et odeurs au cœur des fibres textiles.
                   </p>
@@ -237,7 +239,7 @@ function ServicesPage() {
                   <span className="equipment-badge-overlay">Vitrerie Haute Précision</span>
                 </div>
                 <div className="equipment-card-content">
-                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Perches Télescopiques Carbone</div>
+                  <h3 className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Perches Télescopiques Carbone</h3>
                   <p className="small text-muted mb-0">
                     Système de lavage à eau osmosée jusqu'à 15 mètres de hauteur assurant une finition 100% sans traces ni résidus de calcaire.
                   </p>
@@ -252,7 +254,7 @@ function ServicesPage() {
                   <span className="equipment-badge-overlay">Hygiène & Santé</span>
                 </div>
                 <div className="equipment-card-content">
-                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Aspirateurs HEPA & Produits Écolabel</div>
+                  <h3 className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Aspirateurs HEPA & Produits Écolabel</h3>
                   <p className="small text-muted mb-0">
                     Filtration totale des particules de plâtre et poussières fines, alliée à des détergents écologiques sans risque pour enfants et animaux.
                   </p>
@@ -270,7 +272,7 @@ function ServicesPage() {
             {faqs.map((item) => (
               <div className="col-md-6" key={item.q}>
                 <div className="faq-item h-100">
-                  <div className="h6">{item.q}</div>
+                  <h3 className="h6">{item.q}</h3>
                   <p>{item.a}</p>
                 </div>
               </div>

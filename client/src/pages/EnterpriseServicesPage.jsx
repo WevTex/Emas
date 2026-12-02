@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
@@ -147,7 +146,7 @@ function EnterpriseServicesPage() {
   return (
     <div className="b2b-services-wrapper">
       <Seo
-        title="Contrats de nettoyage pour entreprises au Maroc"
+        title="Nettoyage pour entreprises au Maroc"
         description="Confiez l’entretien de vos bureaux, commerces, entrepôts ou parties communes à EMAS. Découvrez nos prestations pour entreprises et demandez un devis."
         path="/services-entreprises"
         image="/services/bureaux-1.png"
@@ -189,12 +188,7 @@ function EnterpriseServicesPage() {
           </nav>
 
           <div className="row align-items-center g-4">
-            <motion.div
-              className="col-lg-7"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
+            <div className="col-lg-7">
               <span className="badge service-hero-badge mb-3">
                 <i className="bi bi-building-check me-1" /> SOLUTIONS B2B & GRANDS COMPTES
               </span>
@@ -252,15 +246,10 @@ function EnterpriseServicesPage() {
                   <span>Gestion Complète des Consommables</span>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Visual Mosaic Showcase */}
-            <motion.div
-              className="col-lg-5"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
+            <div className="col-lg-5">
               <div className="service-detail-gallery-card">
                 <div className="service-detail-img-container" style={{ height: '360px' }}>
                   <img
@@ -280,7 +269,7 @@ function EnterpriseServicesPage() {
                   <p className="small text-muted mb-0">Audit gratuit sur site et période d'essai sans engagement.</p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -361,7 +350,7 @@ function EnterpriseServicesPage() {
                   <i className="bi bi-clock-history" />
                 </div>
                 <div>
-                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Horaires Décalés & Discrétion</div>
+                  <h3 className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Horaires Décalés & Discrétion</h3>
                   <p className="small text-muted mb-0">
                     Intervention en dehors des heures de bureau (avant 8h ou après 18h) pour ne jamais gêner vos réunions et la concentration de vos équipes.
                   </p>
@@ -375,7 +364,7 @@ function EnterpriseServicesPage() {
                   <i className="bi bi-shield-lock-fill" />
                 </div>
                 <div>
-                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Sécurité & Confidentialité</div>
+                  <h3 className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Sécurité & Confidentialité</h3>
                   <p className="small text-muted mb-0">
                     Agents en uniforme avec badge, déclarés à la CNSS et signataires d’un engagement strict de confidentialité pour vos données d'entreprise.
                   </p>
@@ -389,7 +378,7 @@ function EnterpriseServicesPage() {
                   <i className="bi bi-clipboard2-check-fill" />
                 </div>
                 <div>
-                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Superviseur Dédié & Contrôle</div>
+                  <h3 className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Superviseur Dédié & Contrôle</h3>
                   <p className="small text-muted mb-0">
                     Un interlocuteur unique et des visites inopinées de contrôle qualité avec fiche d'émargement numérique hebdomadaire.
                   </p>
@@ -403,7 +392,7 @@ function EnterpriseServicesPage() {
                   <i className="bi bi-box-seam-fill" />
                 </div>
                 <div>
-                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Gestion des Consommables</div>
+                  <h3 className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Gestion des Consommables</h3>
                   <p className="small text-muted mb-0">
                     Plus de rupture de stock : nous approvisionnons vos distributeurs en papier hygiénique, savon mousse, essuie-mains et sacs poubelles.
                   </p>
@@ -417,7 +406,7 @@ function EnterpriseServicesPage() {
                   <i className="bi bi-receipt" />
                 </div>
                 <div>
-                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Facturation B2B Claire</div>
+                  <h3 className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Facturation B2B Claire</h3>
                   <p className="small text-muted mb-0">
                     Facture mensuelle unique détaillée, tarifs compétitifs sans coûts cachés et possibilité d'ajuster les prestations selon vos effectifs.
                   </p>
@@ -431,7 +420,7 @@ function EnterpriseServicesPage() {
                   <i className="bi bi-star-fill" />
                 </div>
                 <div>
-                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>1 Mois d'Essai Sans Engagement</div>
+                  <h3 className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>1 Mois d'Essai Sans Engagement</h3>
                   <p className="small text-muted mb-0">
                     Testez nos services pendant 30 jours sans obligation de renouvellement pour valider notre standard de propreté sur vos propres locaux.
                   </p>
@@ -459,7 +448,7 @@ function EnterpriseServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="service-process-card h-100">
                 <div className="process-step-num">01</div>
-                <div className="h5 fw-bold mb-2">Audit Gratuit Sur Site</div>
+                <h3 className="h5 fw-bold mb-2">Audit Gratuit Sur Site</h3>
                 <p className="small text-muted mb-0">
                   Visite de vos espaces pour mesurer les surfaces, recenser les matériaux fragiles et définir la fréquence idéale.
                 </p>
@@ -468,7 +457,7 @@ function EnterpriseServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="service-process-card h-100">
                 <div className="process-step-num">02</div>
-                <div className="h5 fw-bold mb-2">Cahier des Charges & Devis</div>
+                <h3 className="h5 fw-bold mb-2">Cahier des Charges & Devis</h3>
                 <p className="small text-muted mb-0">
                   Élaboration d'une proposition sur-mesure sous 24h avec planning d'intervention et tarification claire.
                 </p>
@@ -477,7 +466,7 @@ function EnterpriseServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="service-process-card h-100">
                 <div className="process-step-num">03</div>
-                <div className="h5 fw-bold mb-2">Affectation & Démarrage</div>
+                <h3 className="h5 fw-bold mb-2">Affectation & Démarrage</h3>
                 <p className="small text-muted mb-0">
                   Mise en place d'agents formés à vos consignes de sécurité avec dotation complète en machines et produits agréés.
                 </p>
@@ -486,7 +475,7 @@ function EnterpriseServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="service-process-card h-100">
                 <div className="process-step-num">04</div>
-                <div className="h5 fw-bold mb-2">Supervision & Reporting</div>
+                <h3 className="h5 fw-bold mb-2">Supervision & Reporting</h3>
                 <p className="small text-muted mb-0">
                   Audits qualité réguliers avec votre responsable RH ou Facility Manager pour maintenir un standard d'excellence constant.
                 </p>

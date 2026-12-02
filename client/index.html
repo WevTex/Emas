@@ -3,17 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#04508d" />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="shortcut icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <noscript><style>#root [style*="opacity:0"] { opacity: 1 !important; transform: none !important; }</style></noscript>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18363723978"></script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=AW-18363723978"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'AW-18363723978');
-    </script>
-    <!-- Event snippet for Website lead conversion page -->
-    <script>
       function gtag_report_conversion(url) {
         var callback = function () {
           if (typeof(url) != 'undefined') {
@@ -22,19 +25,13 @@
         };
         if (typeof gtag === 'function') {
           gtag('event', 'conversion', {
-              'send_to': 'AW-18363723978/A8GVCMXEtOQcEMrhwLRE',
-              'event_callback': callback
+            'send_to': 'AW-18363723978/A8GVCMXEtOQcEMrhwLRE',
+            'event_callback': callback
           });
         }
         return false;
       }
     </script>
-    <link rel="icon" type="image/png" href="/logo.png" />
-    <link rel="shortcut icon" type="image/png" href="/logo.png" />
-    <link rel="apple-touch-icon" href="/logo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#04508d" />
-    <noscript><style>#root [style*="opacity:0"] { opacity: 1 !important; transform: none !important; }</style></noscript>
   </head>
   <body>
     <div id="root"></div>

@@ -5,5 +5,18 @@ import react from '@vitejs/plugin-react'
 export default defineConfig(({ isSsrBuild }) => ({
   base: process.env.GITHUB_ACTIONS && !process.env.VERCEL ? './' : '/',
   plugins: [react()],
-  build: { copyPublicDir: !isSsrBuild },
+  build: {
+    copyPublicDir: !isSsrBuild,
+    rollupOptions: isSsrBuild
+      ? undefined
+      : {
+          output: {
+            manualChunks: {
+              'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+              'vendor-motion': ['framer-motion'],
+              'vendor-http': ['axios']
+            }
+          }
+        }
+  },
 }))

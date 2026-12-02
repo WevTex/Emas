@@ -89,9 +89,9 @@ function FleetPage() {
         <div className="container">
           <h2 className="section-title">Qualite et Fiabilite</h2>
           <div className="row g-4 mt-2">
-            <div className="col-md-4"><div className="number-card h-100"><div className="number-card-title h4">Proprete</div><p>Agents attentifs aux details, aux surfaces sensibles et a la finition.</p></div></div>
-            <div className="col-md-4"><div className="number-card h-100"><div className="number-card-title h4">Securite</div><p>Produits adaptes, materiel controle et respect des consignes du lieu.</p></div></div>
-            <div className="col-md-4"><div className="number-card h-100"><div className="number-card-title h4">Serenite</div><p>Planning clair, equipe ponctuelle et suivi apres intervention si besoin.</p></div></div>
+            <div className="col-md-4"><div className="number-card h-100"><h3 className="number-card-title h4">Proprete</h3><p>Agents attentifs aux details, aux surfaces sensibles et a la finition.</p></div></div>
+            <div className="col-md-4"><div className="number-card h-100"><h3 className="number-card-title h4">Securite</h3><p>Produits adaptes, materiel controle et respect des consignes du lieu.</p></div></div>
+            <div className="col-md-4"><div className="number-card h-100"><h3 className="number-card-title h4">Serenite</h3><p>Planning clair, equipe ponctuelle et suivi apres intervention si besoin.</p></div></div>
           </div>
         </div>
       </section>

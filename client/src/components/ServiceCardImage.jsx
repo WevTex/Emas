@@ -42,6 +42,7 @@ function ServiceCardImage({ service, defaultIdx = 0 }) {
         alt={`${service.title} - ${currentIndex + 1}`}
         className="home-service-img"
         loading="lazy"
+        decoding="async"
       />
       <div className="home-service-badge">
         <i className={`bi ${service.icon || 'bi-stars'}`} />

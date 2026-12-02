@@ -15,6 +15,8 @@ function SiteShell() {
   const isPublicPage = publicPages.some((page) => page.path === path)
     || detailedServices.some((service) => `/services/${service.slug}` === path);
   const shareUrl = isPublicPage ? encodeURIComponent(toAbsoluteUrl(path)) : '';
+  const [openMenuPath, setOpenMenuPath] = useState(null);
+  const menuOpen = openMenuPath === location.pathname;
   const [showQuickBook, setShowQuickBook] = useState(false);
   const [quickBookData, setQuickBookData] = useState(null);
   const phones = Array.isArray(content.phones) && content.phones.length ? content.phones : [content.phone];
@@ -91,20 +93,27 @@ function SiteShell() {
 
       <nav className="navbar navbar-expand-lg sticky-top cmpf-nav">
         <div className="container">
-          <NavLink className="navbar-brand fw-bold d-flex align-items-center gap-2" to="/">
-            <img src={logo} alt={`${content.company} logo`} className="brand-logo" />
+          <NavLink className="navbar-brand fw-bold d-flex align-items-center gap-2" to="/" onClick={() => setOpenMenuPath(null)}>
+            <img src={logo} alt={`${content.company} logo`} className="brand-logo" width="145" height="93" decoding="async" />
           </NavLink>
-          <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#cmpfMenu">
+          <button
+            className="navbar-toggler"
+            type="button"
+            aria-controls="cmpfMenu"
+            aria-expanded={menuOpen}
+            aria-label="Afficher ou masquer le menu"
+            onClick={() => setOpenMenuPath((prev) => (prev === location.pathname ? null : location.pathname))}
+          >
             <span className="navbar-toggler-icon" />
           </button>
-          <div className="collapse navbar-collapse" id="cmpfMenu">
+          <div className={`collapse navbar-collapse ${menuOpen ? 'show' : ''}`} id="cmpfMenu">
             <ul className="navbar-nav ms-auto gap-lg-2">
-              <li className="nav-item"><NavLink className="nav-link" to="/">Accueil</NavLink></li>
-              <li className="nav-item"><NavLink className="nav-link" to="/services">Services</NavLink></li>
-              <li className="nav-item"><NavLink className="nav-link" to="/services-entreprises">Services aux Entreprises</NavLink></li>
-              <li className="nav-item"><NavLink className="nav-link" to="/gallery">Galerie</NavLink></li>
+              <li className="nav-item"><NavLink className="nav-link" to="/" onClick={() => setOpenMenuPath(null)}>Accueil</NavLink></li>
+              <li className="nav-item"><NavLink className="nav-link" to="/services" onClick={() => setOpenMenuPath(null)}>Services</NavLink></li>
+              <li className="nav-item"><NavLink className="nav-link" to="/services-entreprises" onClick={() => setOpenMenuPath(null)}>Services aux Entreprises</NavLink></li>
+              <li className="nav-item"><NavLink className="nav-link" to="/gallery" onClick={() => setOpenMenuPath(null)}>Galerie</NavLink></li>
             </ul>
-            <NavLink className="nav-contact-cta ms-lg-3 mt-3 mt-lg-0" to="/contact">
+            <NavLink className="nav-contact-cta ms-lg-3 mt-3 mt-lg-0" to="/contact" onClick={() => setOpenMenuPath(null)}>
               <i className="bi bi-telephone-fill" />
               <span>Contact</span>
             </NavLink>
@@ -122,7 +131,7 @@ function SiteShell() {
             <div className="col-lg-5">
               <div className="footer-brand-card h-100">
                 <div className="footer-logo-wrap">
-                  <img src={logo} alt={`${content.company} logo`} className="footer-logo-img" />
+                  <img src={logo} alt={`${content.company} logo`} className="footer-logo-img" width="68" height="44" loading="lazy" decoding="async" />
                   <div>
                     <div className="h4 mb-0 notranslate" translate="no">EMAS Nettoyage</div>
                     <small>Nettoyage Professionnel</small>

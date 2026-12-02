@@ -7,7 +7,7 @@ export const detailedServices = [
     heroTitle: 'Nettoyage de vitres, vitrines et façades vitrées à Casablanca',
     badge: 'Vitrerie pour professionnels et particuliers',
     icon: 'bi-window',
-    seoTitle: 'Nettoyage de vitres et vitrines à Casablanca',
+    seoTitle: 'Nettoyage de vitres et façades Casablanca',
     seoDescription: 'Lavage de vitrines de magasin, façades vitrées et vitres à domicile à Casablanca. Faites chiffrer un passage ou un contrat d’entretien avec EMAS.',
     quoteGuidance: {
       title: 'Prix et devis de nettoyage de vitres à Casablanca',
@@ -88,7 +88,7 @@ export const detailedServices = [
     heroTitle: 'Nettoyage de canapés, tapis et moquettes à Casablanca',
     badge: 'Textiles & Meubles',
     icon: 'bi-brush',
-    seoTitle: 'Nettoyage canapé, tapis et moquette à Casablanca',
+    seoTitle: 'Nettoyage canapé et tapis à Casablanca',
     seoDescription: 'Lavage de canapés, salons marocains, tapis, moquettes et matelas à Casablanca. Intervention à domicile selon le textile. Demandez un devis à EMAS.',
     quoteGuidance: {
       title: 'Prix du nettoyage de canapé, tapis ou moquette à Casablanca',
@@ -170,7 +170,7 @@ export const detailedServices = [
     heroTitle: 'Grand ménage à domicile à Casablanca',
     badge: 'Maison & Résidence',
     icon: 'bi-stars',
-    seoTitle: 'Grand ménage à Casablanca pour appartements et villas',
+    seoTitle: 'Grand ménage maison et villa Casablanca',
     seoDescription: 'Nettoyage en profondeur de maisons, appartements et villas à Casablanca. Grand ménage avant emménagement, après déménagement ou en fin de bail. Devis EMAS.',
     quoteGuidance: {
       title: 'Prix et devis de grand ménage à Casablanca',
@@ -331,7 +331,7 @@ export const detailedServices = [
     heroTitle: 'Ponçage et cristallisation du marbre à Casablanca',
     badge: 'Rénovation Sols',
     icon: 'bi-grid-3x3-gap-fill',
-    seoTitle: 'Cristallisation et ponçage du marbre à Casablanca',
+    seoTitle: 'Cristallisation du marbre à Casablanca',
     seoDescription: 'Ponçage, polissage et cristallisation du marbre à Casablanca. Décapage, lustrage et entretien des sols selon le revêtement. Demandez un devis au m².',
     quoteGuidance: {
       title: 'Prix au m² du ponçage et de la cristallisation du marbre',

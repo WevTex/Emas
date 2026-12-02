@@ -40,6 +40,7 @@ function ContactPage() {
   const [loading, setLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
+  const [openFaq, setOpenFaq] = useState(0);
 
   const phoneDigits = (content?.phone || '+212 725 57 25 50').replace(/[^\d+]/g, '');
   const whatsappDigits = (content?.phone || '+212 725 57 25 50').replace(/\D/g, '');
@@ -112,7 +113,7 @@ function ContactPage() {
   return (
     <div className="contact-page-wrapper">
       <Seo
-        title="Contact et devis de nettoyage"
+        title="Contact et devis gratuit nettoyage Maroc"
         description="Demandez un devis de nettoyage à EMAS au Maroc. Indiquez votre ville, la prestation et vos disponibilités. Contact par formulaire, téléphone ou WhatsApp."
         path="/contact"
         keywords="contact emas nettoyage, devis nettoyage gratuit, telephone nettoyage casablanca, societe nettoyage maroc whatsapp"
@@ -459,7 +460,7 @@ function ContactPage() {
             <div className="col-md-4">
               <div className="service-process-card h-100">
                 <div className="process-step-num">01</div>
-                <div className="h5 fw-bold mb-2">Étude & Devis sous 1h</div>
+                <h3 className="h5 fw-bold mb-2">Étude & Devis sous 1h</h3>
                 <p className="small text-muted mb-0">
                   Notre responsable examine votre demande et vous rappelle pour affiner le besoin et vous donner une estimation précise.
                 </p>
@@ -469,7 +470,7 @@ function ContactPage() {
             <div className="col-md-4">
               <div className="service-process-card h-100">
                 <div className="process-step-num">02</div>
-                <div className="h5 fw-bold mb-2">Planification Sur-Mesure</div>
+                <h3 className="h5 fw-bold mb-2">Planification Sur-Mesure</h3>
                 <p className="small text-muted mb-0">
                   Nous fixons le jour et l’horaire qui vous conviennent le mieux, avec affectation des agents et préparation du matériel adéquat.
                 </p>
@@ -479,7 +480,7 @@ function ContactPage() {
             <div className="col-md-4">
               <div className="service-process-card h-100">
                 <div className="process-step-num">03</div>
-                <div className="h5 fw-bold mb-2">Intervention & Contrôle</div>
+                <h3 className="h5 fw-bold mb-2">Intervention & Contrôle</h3>
                 <p className="small text-muted mb-0">
                   Nos professionnels réalisent le nettoyage dans les règles de l’art et vérifient avec vous chaque détail pour une satisfaction totale.
                 </p>
@@ -504,17 +505,17 @@ function ContactPage() {
               <div className="accordion-item mb-3 border rounded-3 overflow-hidden shadow-sm" key={idx}>
                 <h3 className="accordion-header">
                   <button
-                    className="accordion-button fw-bold collapsed"
+                    className={`accordion-button fw-bold ${openFaq === idx ? '' : 'collapsed'}`}
                     type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target={`#faqCollapse${idx}`}
-                    style={{ background: '#ffffff', color: '#04508d' }}
+                    aria-expanded={openFaq === idx}
+                    onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
+                    style={{ background: openFaq === idx ? '#f0f9ff' : '#ffffff', color: '#04508d' }}
                   >
                     <i className="bi bi-question-circle me-2 text-primary" />
                     {faq.q}
                   </button>
                 </h3>
-                <div id={`faqCollapse${idx}`} className="accordion-collapse collapse">
+                <div className={`accordion-collapse collapse ${openFaq === idx ? 'show' : ''}`}>
                   <div className="accordion-body text-secondary" style={{ lineHeight: 1.7 }}>
                     {faq.a}
                   </div>

@@ -37,7 +37,7 @@ export const enterpriseServiceDetails = [
     heroTitle: 'Nettoyage industriel pour dépôts et entrepôts',
     badge: 'Industrie et logistique',
     icon: 'bi-gear-wide-connected',
-    seoTitle: 'Nettoyage industriel et d’entrepôts au Maroc',
+    seoTitle: 'Nettoyage industriel et entrepôts Maroc',
     seoDescription: 'Nettoyage de dépôts, entrepôts et locaux industriels au Maroc. EMAS adapte le devis aux sols, zones de stockage et consignes de votre site.',
     quoteGuidance: {
       title: 'Devis de nettoyage d’entrepôt ou de dépôt',
@@ -63,7 +63,7 @@ export const enterpriseServiceDetails = [
     heroTitle: 'Nettoyage d’immeubles et de parties communes',
     badge: 'Syndics et copropriétés',
     icon: 'bi-door-open-fill',
-    seoTitle: 'Nettoyage d’immeubles et de copropriétés au Maroc',
+    seoTitle: 'Nettoyage immeubles et copropriétés',
     seoDescription: 'EMAS entretient les parties communes des immeubles et résidences au Maroc : halls, escaliers, ascenseurs et parkings selon les besoins du syndic.',
     quoteGuidance: {
       title: 'Devis de nettoyage d’immeuble pour un syndic',
@@ -89,7 +89,7 @@ export const enterpriseServiceDetails = [
     heroTitle: 'Nettoyage événementiel avant, pendant et après',
     badge: 'Salons, séminaires et réceptions',
     icon: 'bi-calendar2-check',
-    seoTitle: 'Nettoyage événementiel au Maroc',
+    seoTitle: 'Nettoyage événementiel Casablanca Maroc',
     seoDescription: 'Nettoyage de salons, séminaires et réceptions au Maroc. EMAS organise la préparation du lieu, l’entretien pendant l’événement et la remise en état.',
     quoteGuidance: {
       title: 'Devis de nettoyage après un salon ou une réception',

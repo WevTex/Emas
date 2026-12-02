@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { getServiceBySlug, detailedServices } from '../data/servicesData';
 import { serviceLocales } from '../data/serviceLocales';
 import { useSiteData } from '../context/SiteDataContext';
@@ -117,12 +116,7 @@ function ServiceDetailPage() {
           )}
 
           <div className="row align-items-center g-4">
-            <motion.div
-              className="col-lg-7"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
+            <div className="col-lg-7">
               <span className="badge service-hero-badge mb-3">
                 <i className={`bi ${service.icon} me-1`} /> {service.badge}
               </span>
@@ -166,15 +160,10 @@ function ServiceDetailPage() {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
 
             {/* Main Interactive Image Showcase */}
-            <motion.div
-              className="col-lg-5"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
+            <div className="col-lg-5">
               <div className="service-detail-gallery-card">
                 <div className="service-detail-img-container">
                   <img
@@ -221,7 +210,7 @@ function ServiceDetailPage() {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -306,7 +295,7 @@ function ServiceDetailPage() {
                     <i className="bi bi-check2-circle" />
                   </div>
                   <div>
-                    <div className="checklist-title h5 mb-2">{item.title}</div>
+                    <h3 className="checklist-title h5 mb-2">{item.title}</h3>
                     <p className="checklist-desc mb-0">{item.desc}</p>
                   </div>
                 </div>
@@ -336,7 +325,7 @@ function ServiceDetailPage() {
                   <div className="equipment-icon-bubble mx-auto mb-3">
                     <i className="bi bi-tools" />
                   </div>
-                  <div className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>{eq.name}</div>
+                  <h3 className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>{eq.name}</h3>
                   <p className="small text-muted mb-0">{eq.desc}</p>
                 </div>
               </div>
@@ -363,7 +352,7 @@ function ServiceDetailPage() {
               <div className="col-md-6 col-lg-3" key={idx}>
                 <div className="service-process-card h-100">
                   <div className="process-step-num">{p.step}</div>
-                  <div className="h5 fw-bold mb-2">{p.title}</div>
+                  <h3 className="h5 fw-bold mb-2">{p.title}</h3>
                   <p className="small text-muted mb-0">{p.desc}</p>
                 </div>
               </div>
@@ -465,13 +454,15 @@ function ServiceDetailPage() {
                     />
                   </div>
                   <div className="p-3">
-                    <Link
-                      to={`/services/${item.slug}`}
-                      className="home-service-title"
-                    >
-                      <span>{item.title}</span>
-                      <i className="bi bi-arrow-right" aria-hidden="true" />
-                    </Link>
+                    <h3 className="m-0">
+                      <Link
+                        to={`/services/${item.slug}`}
+                        className="home-service-title"
+                      >
+                        <span>{item.title}</span>
+                        <i className="bi bi-arrow-right" aria-hidden="true" />
+                      </Link>
+                    </h3>
                     <p className="small text-muted mb-0">{item.shortDescription}</p>
                   </div>
                 </div>

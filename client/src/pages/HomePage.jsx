@@ -161,10 +161,10 @@ function HomePage() {
         <link rel="preload" as="image" href={mobileHeroImage} media="(max-width: 767.98px)" fetchPriority="high" />
       )}
       <Seo
-        title="Société de nettoyage au Maroc"
+        title="Société de nettoyage Casablanca Maroc"
         description="EMAS Nettoyage intervient à Casablanca, Rabat et partout au Maroc : femme de ménage, entretien de bureaux, nettoyage après travaux, vitres, tapis et canapés."
         path="/"
-        image="hero.jpeg"
+        image="/hero.webp"
         keywords="nettoyage maroc, nettoyage casablanca, nettoyage bureaux, grand nettoyage, nettoyage fin de chantier, societe de nettoyage"
         structuredData={[
           buildOrganizationSchema(content),
@@ -180,7 +180,7 @@ function HomePage() {
       <section className="hero-section">
         <picture>
           <source media="(max-width: 767.98px)" srcSet={heroBgIndex === 0 ? mobileHeroImage : activeHeroImage.src} />
-          <img src={activeHeroImage.src} alt={activeHeroImage.alt} className="hero-background" fetchPriority="high" />
+          <img src={activeHeroImage.src} alt={activeHeroImage.alt} className="hero-background" fetchPriority="high" decoding="async" />
         </picture>
         <div className="hero-overlay" />
         
@@ -203,7 +203,7 @@ function HomePage() {
         </button>
 
         <div className="container position-relative">
-          <motion.div className="hero-content" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8 }}>
+          <div className="hero-content">
             <h1>{content.hero.title}</h1>
             <p>{content.hero.subtitle}</p>
             <div className="hero-urgency-note">
@@ -230,7 +230,7 @@ function HomePage() {
               </button>
               <Link to="/services" className="btn btn-light">{content.hero.ctaSecondary}</Link>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Hero Background Indicator Dots */}
@@ -282,13 +282,15 @@ function HomePage() {
                 <div className="home-service-card h-100">
                   <ServiceCardImage service={service} defaultIdx={idx} />
                   <div className="home-service-body">
-                    <Link
-                      to={`/services/${getServiceSlug(service)}`}
-                      className="home-service-title"
-                    >
-                      <span>{service.title}</span>
-                      <i className="bi bi-arrow-right" aria-hidden="true" />
-                    </Link>
+                    <h3 className="m-0">
+                      <Link
+                        to={`/services/${getServiceSlug(service)}`}
+                        className="home-service-title"
+                      >
+                        <span>{service.title}</span>
+                        <i className="bi bi-arrow-right" aria-hidden="true" />
+                      </Link>
+                    </h3>
                     <p>{service.description}</p>
                   </div>
                 </div>
@@ -329,7 +331,7 @@ function HomePage() {
                   <div className="about-premium-card h-100">
                     <span className="about-badge">À Domicile</span>
                     <span className="about-card-icon"><i className="bi bi-house-check-fill" /></span>
-                    <div className="about-card-title h5">Nettoyage à Domicile</div>
+                    <h3 className="about-card-title h5">Nettoyage à Domicile</h3>
                     <p>Intervention sur mesure pour villas et appartements : entretien régulier, grand ménage, vitres, canapés et remise en état complète.</p>
                   </div>
                 </div>
@@ -337,7 +339,7 @@ function HomePage() {
                   <div className="about-premium-card h-100">
                     <span className="about-badge">Équipe</span>
                     <span className="about-card-icon"><i className="bi bi-people-fill" /></span>
-                    <div className="about-card-title h5">Équipe Pro & Femmes de Ménage</div>
+                    <h3 className="about-card-title h5">Équipe Pro & Femmes de Ménage</h3>
                     <p>Agents qualifiés et femmes de ménage expérimentées, ponctuelles, de confiance et formées aux exigences de propreté les plus strictes.</p>
                   </div>
                 </div>
@@ -345,7 +347,7 @@ function HomePage() {
                   <div className="about-premium-card h-100">
                     <span className="about-badge">Équipement</span>
                     <span className="about-card-icon"><i className="bi bi-tools" /></span>
-                    <div className="about-card-title h5">Matériel Professionnel</div>
+                    <h3 className="about-card-title h5">Matériel Professionnel</h3>
                     <p>Machines industrielles de haute performance : injecteurs-extracteurs pour tissus, monobrosses, nettoyeurs haute pression et perches télescopiques.</p>
                   </div>
                 </div>
@@ -353,7 +355,7 @@ function HomePage() {
                   <div className="about-premium-card h-100">
                     <span className="about-badge">Professionnel</span>
                     <span className="about-card-icon"><i className="bi bi-building-check" /></span>
-                    <div className="about-card-title h5">Bureaux & Chantiers</div>
+                    <h3 className="about-card-title h5">Bureaux & Chantiers</h3>
                     <p>Entretien quotidien ou périodique de locaux professionnels, open spaces, commerces et nettoyage en profondeur de fin de chantier.</p>
                   </div>
                 </div>
@@ -384,28 +386,28 @@ function HomePage() {
                 <div className="col-sm-6">
                   <div className="ops-mini-card h-100">
                     <i className="bi bi-activity" />
-                    <div className="ops-card-title h6">Planning Clair</div>
+                    <h3 className="ops-card-title h6">Planning Clair</h3>
                     <p>Organisation des passages selon vos contraintes et priorites.</p>
                   </div>
                 </div>
                 <div className="col-sm-6">
                   <div className="ops-mini-card h-100">
                     <i className="bi bi-stopwatch-fill" />
-                    <div className="ops-card-title h6">Intervention Rapide</div>
+                    <h3 className="ops-card-title h6">Intervention Rapide</h3>
                     <p>Equipe disponible pour nettoyage ponctuel ou contrat regulier.</p>
                   </div>
                 </div>
                 <div className="col-sm-6">
                   <div className="ops-mini-card h-100">
                     <i className="bi bi-shield-check" />
-                    <div className="ops-card-title h6">Service Fiable</div>
+                    <h3 className="ops-card-title h6">Service Fiable</h3>
                     <p>Methodes de nettoyage claires, controle final et respect des lieux.</p>
                   </div>
                 </div>
                 <div className="col-sm-6">
                   <div className="ops-mini-card h-100">
                     <i className="bi bi-people-fill" />
-                    <div className="ops-card-title h6">Équipe encadrée</div>
+                    <h3 className="ops-card-title h6">Équipe encadrée</h3>
                     <p>Agents formes, supervises et informes des attentes de chaque client.</p>
                   </div>
                 </div>
@@ -502,7 +504,7 @@ function HomePage() {
                 <div className="review-feature-top">
                   <div className="review-person-pill">
                     <div>
-                      <div className="review-name h6">{featuredReview.name}</div>
+                      <h3 className="review-name h6">{featuredReview.name}</h3>
                       <span>{featuredReview.role}</span>
                     </div>
                   </div>
@@ -524,7 +526,7 @@ function HomePage() {
                   >
                     <div className="review-note-top">
                       <div>
-                        <div className="review-name h6">{person.name}</div>
+                        <h3 className="review-name h6">{person.name}</h3>
                         <span>{person.role}</span>
                       </div>
                       <i className="bi bi-quote review-note-quote" />
@@ -592,9 +594,9 @@ function HomePage() {
         <div className="container">
           <h2 className="section-title">Nettoyage Evenementiel et Professionnel</h2>
           <div className="row g-4 mt-2">
-            <div className="col-md-4"><div className="partner-card h-100"><div className="h5">Congrès et salons</div><p>Équipe de nettoyage avant ouverture, pendant l’événement et après fermeture.</p></div></div>
-            <div className="col-md-4"><div className="partner-card h-100"><div className="h5">Événements sportifs et culturels</div><p>Gestion des déchets, entretien des sanitaires et des zones publiques, et remise en état des lieux.</p></div></div>
-            <div className="col-md-4"><div className="partner-card h-100"><div className="h5">Chantiers et sites professionnels</div><p>Nettoyage technique, poussière fine, vitres, sols et préparation avant livraison.</p></div></div>
+            <div className="col-md-4"><div className="partner-card h-100"><h3 className="h5">Congrès et salons</h3><p>Équipe de nettoyage avant ouverture, pendant l’événement et après fermeture.</p></div></div>
+            <div className="col-md-4"><div className="partner-card h-100"><h3 className="h5">Événements sportifs et culturels</h3><p>Gestion des déchets, entretien des sanitaires et des zones publiques, et remise en état des lieux.</p></div></div>
+            <div className="col-md-4"><div className="partner-card h-100"><h3 className="h5">Chantiers et sites professionnels</h3><p>Nettoyage technique, poussière fine, vitres, sols et préparation avant livraison.</p></div></div>
           </div>
         </div>
       </section>
