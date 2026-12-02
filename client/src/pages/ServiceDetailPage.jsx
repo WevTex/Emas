@@ -5,7 +5,7 @@ import { serviceLocales } from '../data/serviceLocales';
 import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
 import NotFoundPage from './NotFoundPage';
-import { optimizedPhoto } from '../utils/resolveMediaPath';
+import { responsiveImage } from '../utils/resolveMediaPath';
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -168,10 +168,11 @@ function ServiceDetailPage() {
               <div className="service-detail-gallery-card">
                 <div className="service-detail-img-container">
                   <img
-                    src={optimizedPhoto(service.images[activeImgIndex] || service.images[0])}
+                    {...responsiveImage(service.images[activeImgIndex] || service.images[0], '', '(max-width: 991px) 92vw, 460px')}
                     alt={`${service.title} - Photo ${activeImgIndex + 1}`}
                     className="service-detail-main-img"
                     fetchPriority="high"
+                    decoding="async"
                   />
                   <div className="service-detail-badge-count">
                     {activeImgIndex + 1} / {service.images.length} Photos
@@ -206,7 +207,7 @@ function ServiceDetailPage() {
                       onClick={() => setActiveImgIndex(i)}
                       aria-label={`Afficher la photo ${i + 1}`}
                     >
-                      <img src={optimizedPhoto(img)} alt={`${service.title} – aperçu ${i + 1}`} loading="lazy" />
+                      <img src={responsiveImage(img).src} alt={`${service.title} – aperçu ${i + 1}`} loading="lazy" decoding="async" />
                     </button>
                   ))}
                 </div>
@@ -448,9 +449,10 @@ function ServiceDetailPage() {
                 <div className="other-service-card h-100 bg-white rounded-4 overflow-hidden shadow-sm border">
                   <div className="other-service-img-wrap" style={{ height: '180px', overflow: 'hidden' }}>
                     <img
-                      src={optimizedPhoto(item.images[0])}
+                      {...responsiveImage(item.images[0], '', '(max-width: 767px) 92vw, 380px')}
                       alt={item.title}
                       loading="lazy"
+                      decoding="async"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
                   </div>

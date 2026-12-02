@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
 import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schemas';
-import { optimizedPhoto, resolveMediaPath } from '../utils/resolveMediaPath';
+import { responsiveImage } from '../utils/resolveMediaPath';
 
 const missions = [
   { city: 'Casablanca', type: 'Grand nettoyage appartement apres demenagement', time: 'Livre' },
@@ -14,7 +14,6 @@ const missions = [
 
 function GalleryPage() {
   const { content, apiBaseUrl } = useSiteData();
-  const resolveImage = (value) => resolveMediaPath(optimizedPhoto(value), apiBaseUrl);
 
   return (
     <>
@@ -49,7 +48,7 @@ function GalleryPage() {
           <div className="gallery-grid mt-4">
             {content.gallery.concat(content.gallery).map((image, idx) => (
               <motion.div className="gallery-item" key={`${image}-${idx}`} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (idx % 6) * 0.05 }}>
-                <img src={resolveImage(image)} alt={`Intervention EMAS Nettoyage ${idx + 1}`} loading="lazy" />
+                <img {...responsiveImage(image, apiBaseUrl, '(max-width: 576px) 92vw, (max-width: 767px) 46vw, 380px')} alt={`Intervention EMAS Nettoyage ${idx + 1}`} loading="lazy" decoding="async" />
               </motion.div>
             ))}
           </div>

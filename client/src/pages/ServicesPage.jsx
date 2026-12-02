@@ -4,6 +4,7 @@ import Seo from '../components/Seo';
 import ServiceCardImage from '../components/ServiceCardImage';
 import { buildBreadcrumbSchema, buildFaqSchema, buildWebPageSchema } from '../seo/schemas';
 import { getServiceSlug } from '../data/servicesData';
+import { responsiveImage } from '../utils/resolveMediaPath';
 
 const faqs = [
   { q: 'Intervenez-vous 7j/7 ?', a: 'Oui, EMAS Nettoyage organise les passages selon vos contraintes, y compris tot le matin, le soir ou le week-end.' },
@@ -91,8 +92,9 @@ function ServicesPage() {
             <div className="col-lg-6">
               <div className="showcase-img-mosaic">
                 <img
-                  src="/equipe-menage.webp"
+                  {...responsiveImage('/equipe-menage.webp', '', '(max-width: 991px) 92vw, 540px')}
                   loading="lazy"
+                  decoding="async"
                   alt="Équipe professionnelle et femmes de ménage EMAS Nettoyage"
                   className="showcase-main-photo"
                 />
@@ -108,11 +110,11 @@ function ServicesPage() {
               </div>
               <div className="showcase-sub-gallery">
                 <div className="showcase-sub-img-wrap">
-                  <img src="/services/bureaux-3.webp" alt="Agents de nettoyage en intervention entreprise" loading="lazy" />
+                  <img {...responsiveImage('/services/bureaux-3.webp', '', '(max-width: 576px) 45vw, 260px')} alt="Agents de nettoyage en intervention entreprise" loading="lazy" decoding="async" />
                   <div className="showcase-sub-caption">Entretien Soigné & Discret</div>
                 </div>
                 <div className="showcase-sub-img-wrap">
-                  <img src="/services/chantier-1.webp" alt="Femmes de ménage et équipe fin de chantier" loading="lazy" />
+                  <img {...responsiveImage('/services/chantier-1.webp', '', '(max-width: 576px) 45vw, 260px')} alt="Femmes de ménage et équipe fin de chantier" loading="lazy" decoding="async" />
                   <div className="showcase-sub-caption">Intervention en Équipe</div>
                 </div>
               </div>
@@ -200,7 +202,7 @@ function ServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="equipment-showcase-card">
                 <div className="equipment-card-img-wrap">
-                  <img src="/services/sols-1.webp" alt="Monobrosse industrielle lustrage et décapage marbre" loading="lazy" />
+                  <img {...responsiveImage('/services/sols-1.webp', '', '(max-width: 767px) 92vw, 280px')} alt="Monobrosse industrielle lustrage et décapage marbre" loading="lazy" decoding="async" />
                   <span className="equipment-badge-overlay">Sols & Marbre</span>
                 </div>
                 <div className="equipment-card-content">
@@ -215,7 +217,7 @@ function ServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="equipment-showcase-card">
                 <div className="equipment-card-img-wrap">
-                  <img src="/services/canapes-1.webp" alt="Injecteur-extracteur nettoyage canapé et tapis" loading="lazy" />
+                  <img {...responsiveImage('/services/canapes-1.webp', '', '(max-width: 767px) 92vw, 280px')} alt="Injecteur-extracteur nettoyage canapé et tapis" loading="lazy" decoding="async" />
                   <span className="equipment-badge-overlay">Textiles & Meubles</span>
                 </div>
                 <div className="equipment-card-content">
@@ -230,7 +232,7 @@ function ServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="equipment-showcase-card">
                 <div className="equipment-card-img-wrap">
-                  <img src="/services/vitres-1.webp" alt="Perche télescopique nettoyage vitres en hauteur" loading="lazy" />
+                  <img {...responsiveImage('/services/vitres-1.webp', '', '(max-width: 767px) 92vw, 280px')} alt="Perche télescopique nettoyage vitres en hauteur" loading="lazy" decoding="async" />
                   <span className="equipment-badge-overlay">Vitrerie Haute Précision</span>
                 </div>
                 <div className="equipment-card-content">
@@ -245,7 +247,7 @@ function ServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="equipment-showcase-card">
                 <div className="equipment-card-img-wrap">
-                  <img src="/materiel-pro.webp" alt="Produits écologiques et aspirateurs HEPA" loading="lazy" decoding="async" />
+                  <img {...responsiveImage('/materiel-pro.webp', '', '(max-width: 767px) 92vw, 280px')} alt="Produits écologiques et aspirateurs HEPA" loading="lazy" decoding="async" />
                   <span className="equipment-badge-overlay">Hygiène & Santé</span>
                 </div>
                 <div className="equipment-card-content">

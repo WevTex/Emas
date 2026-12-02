@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
-import { optimizedPhoto } from '../utils/resolveMediaPath';
+import { responsiveImage } from '../utils/resolveMediaPath';
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -253,8 +253,9 @@ function EnterpriseServicesPage() {
               <div className="service-detail-gallery-card">
                 <div className="service-detail-img-container" style={{ height: '360px' }}>
                   <img
-                    src="/services/bureaux-1.webp"
+                    {...responsiveImage('/services/bureaux-1.webp', '', '(max-width: 991px) 92vw, 460px')}
                     fetchPriority="high"
+                    decoding="async"
                     alt="Nettoyage bureaux et sièges d'entreprises"
                     className="service-detail-main-img"
                   />
@@ -293,9 +294,10 @@ function EnterpriseServicesPage() {
                 <div className="b2b-sector-card h-100 bg-white rounded-4 overflow-hidden border shadow-sm d-flex flex-column">
                   <div className="b2b-sector-img-wrap" style={{ height: '200px', overflow: 'hidden', position: 'relative' }}>
                     <img
-                      src={optimizedPhoto(sector.image)}
+                      {...responsiveImage(sector.image, '', '(max-width: 767px) 92vw, 380px')}
                       alt={sector.title}
                       loading="lazy"
+                      decoding="async"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
                     <span className="badge position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill text-white" style={{ background: 'rgba(4, 80, 141, 0.88)', backdropFilter: 'blur(4px)' }}>

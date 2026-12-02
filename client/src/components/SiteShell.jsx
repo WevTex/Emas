@@ -5,6 +5,7 @@ import { detailedServices } from '../data/servicesData';
 import { publicPages } from '../routes';
 import { toAbsoluteUrl } from '../seo/site';
 import logo from '../assets/logo.webp';
+import logoSmall from '../assets/logo-sm.webp';
 import ChatAssistant from './ChatAssistant';
 import QuoteModal from './QuoteModal';
 
@@ -131,7 +132,7 @@ function SiteShell() {
             <div className="col-lg-5">
               <div className="footer-brand-card h-100">
                 <div className="footer-logo-wrap">
-                  <img src={logo} alt={`${content.company} logo`} className="footer-logo-img" width="68" height="44" loading="lazy" decoding="async" />
+                  <img src={logoSmall} alt={`${content.company} logo`} className="footer-logo-img" width="68" height="44" loading="lazy" decoding="async" />
                   <div>
                     <div className="h4 mb-0 notranslate" translate="no">EMAS Nettoyage</div>
                     <small>Nettoyage Professionnel</small>

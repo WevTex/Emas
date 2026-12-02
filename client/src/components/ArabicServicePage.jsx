@@ -4,7 +4,7 @@ import { useSiteData } from '../context/SiteDataContext';
 import { getServiceBySlug } from '../data/servicesData';
 import { serviceLocales } from '../data/serviceLocales';
 import { buildFaqSchema, buildServiceSchema, buildWebPageSchema } from '../seo/schemas';
-import { optimizedPhoto } from '../utils/resolveMediaPath';
+import { responsiveImage } from '../utils/resolveMediaPath';
 
 const language = 'ar-MA';
 
@@ -13,7 +13,7 @@ export default function ArabicServicePage({ slug, title, description, intro, sec
   const alternates = serviceLocales[slug];
   const path = alternates[language];
   const [image] = getServiceBySlug(slug).images;
-  const displayImage = `${import.meta.env.BASE_URL}${optimizedPhoto(image).slice(1)}`;
+  const imgProps = responsiveImage(image, '', '(max-width: 991px) 92vw, 400px');
   const phone = (content.phone || '+212 725 57 25 50').replace(/\D/g, '');
   const message = encodeURIComponent(quote.message);
   const quoteUrl = `https://wa.me/${phone}?text=${message}`;
@@ -55,7 +55,7 @@ export default function ArabicServicePage({ slug, title, description, intro, sec
               ))}
             </div>
             <div className="col-lg-4">
-              <img className="img-fluid rounded mb-3" src={displayImage} alt={imageAlt} loading="lazy" />
+              <img className="img-fluid rounded mb-3" {...imgProps} alt={imageAlt} loading="lazy" decoding="async" />
               <section className="service-quote-box rounded-4 border p-4">
                 <h2 className="h4">{quote.title}</h2>
                 <p>{quote.text}</p>

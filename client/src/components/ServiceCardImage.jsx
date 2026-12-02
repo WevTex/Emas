@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { optimizedPhoto, resolveMediaPath } from '../utils/resolveMediaPath';
+import { responsiveImage } from '../utils/resolveMediaPath';
 
 function ServiceCardImage({ service, defaultIdx = 0 }) {
   const serviceTitle = (service.title || '').toLowerCase();
@@ -33,12 +33,12 @@ function ServiceCardImage({ service, defaultIdx = 0 }) {
     setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
   };
 
-  const currentSrc = resolveMediaPath(optimizedPhoto(images[currentIndex]));
+  const imgProps = responsiveImage(images[currentIndex], '', '(max-width: 767px) 92vw, (max-width: 991px) 46vw, 380px');
 
   return (
     <div className="home-service-image-wrap">
       <img
-        src={currentSrc}
+        {...imgProps}
         alt={`${service.title} - ${currentIndex + 1}`}
         className="home-service-img"
         loading="lazy"

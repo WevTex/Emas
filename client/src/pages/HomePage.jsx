@@ -3,7 +3,7 @@ import { motion, useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
-import { optimizedPhoto, resolveMediaPath } from '../utils/resolveMediaPath';
+import { optimizedPhoto, resolveMediaPath, responsiveImage } from '../utils/resolveMediaPath';
 import ServiceCardImage from '../components/ServiceCardImage';
 import { getServiceSlug } from '../data/servicesData';
 import {
@@ -314,10 +314,13 @@ function HomePage() {
             <div className="col-lg-5">
               <div className="about-photo-wrap h-100">
                 <img
-                  src={resolvedHeroImage}
+                  src={resolvedHeroImage === 'hero.webp' ? 'hero-400w.webp' : resolvedHeroImage}
+                  srcSet={resolvedHeroImage === 'hero.webp' ? 'hero-400w.webp 420w, hero-mobile.webp 768w' : undefined}
+                  sizes="(max-width: 991px) 92vw, 450px"
                   alt={heroBackgrounds[0].alt}
                   className="about-photo"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>
@@ -420,7 +423,7 @@ function HomePage() {
               <div className="ops-photo-grid">
                 <div className="ops-photo-main">
                   <img
-                    src="7.webp"
+                    {...responsiveImage('7.webp', '', '(max-width: 576px) 92vw, 300px')}
                     alt="Equipe EMAS Nettoyage avec aspirateur professionnel"
                     loading="lazy"
                     decoding="async"
@@ -428,7 +431,7 @@ function HomePage() {
                 </div>
                 <div className="ops-photo-small ops-photo-small-top">
                   <img
-                    src="1.webp"
+                    {...responsiveImage('1.webp', '', '(max-width: 576px) 45vw, 240px')}
                     alt="Nettoyage soigne d une cuisine"
                     loading="lazy"
                     decoding="async"
@@ -436,7 +439,7 @@ function HomePage() {
                 </div>
                 <div className="ops-photo-small ops-photo-small-bottom">
                   <img
-                    src="6.webp"
+                    {...responsiveImage('6.webp', '', '(max-width: 576px) 45vw, 240px')}
                     alt="Desinfection professionnelle des surfaces"
                     loading="lazy"
                     decoding="async"
