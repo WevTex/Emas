@@ -101,21 +101,22 @@ function HomePage() {
   const whatsappDigits = (content.phone || '').replace(/\D/g, '');
   const heroImage = content?.hero?.backgroundImage || 'hero.jpeg';
   const resolvedHeroImage = resolveMediaPath(optimizedPhoto(heroImage), apiBaseUrl);
-  const mobileHeroImage = resolvedHeroImage === 'hero.webp' ? 'hero-mobile.webp' : resolvedHeroImage;
+  const isDefaultHero = resolvedHeroImage.endsWith('/hero.webp') || resolvedHeroImage === 'hero.webp';
+  const mobileHeroImage = isDefaultHero ? resolveMediaPath('hero-mobile.webp') : resolvedHeroImage;
 
   const heroBackgrounds = useMemo(
     () => [
       {
         src: resolvedHeroImage,
-        alt: resolvedHeroImage === 'hero.webp'
+        alt: isDefaultHero
           ? 'Nettoyage d’une façade vitrée en hauteur'
           : 'Illustration des services de nettoyage d’EMAS'
       },
-      { src: 'hero-2.webp', alt: 'Maison contemporaine avec de grandes baies vitrées' },
-      { src: 'hero-3.webp', alt: 'Villa avec piscine, terrasse et baies vitrées' },
-      { src: 'hero-4.webp', alt: 'Couloir de bureaux avec cloisons vitrées' }
+      { src: resolveMediaPath('hero-2.webp'), alt: 'Maison contemporaine avec de grandes baies vitrées' },
+      { src: resolveMediaPath('hero-3.webp'), alt: 'Villa avec piscine, terrasse et baies vitrées' },
+      { src: resolveMediaPath('hero-4.webp'), alt: 'Couloir de bureaux avec cloisons vitrées' }
     ],
-    [resolvedHeroImage]
+    [resolvedHeroImage, isDefaultHero]
   );
   const [heroBgIndex, setHeroBgIndex] = useState(0);
   const activeHeroImage = heroBackgrounds[heroBgIndex];
@@ -314,8 +315,8 @@ function HomePage() {
             <div className="col-lg-5">
               <div className="about-photo-wrap h-100">
                 <img
-                  src={resolvedHeroImage === 'hero.webp' ? 'hero-400w.webp' : resolvedHeroImage}
-                  srcSet={resolvedHeroImage === 'hero.webp' ? 'hero-400w.webp 420w, hero-mobile.webp 768w' : undefined}
+                  src={isDefaultHero ? resolveMediaPath('hero-400w.webp') : resolvedHeroImage}
+                  srcSet={isDefaultHero ? `${resolveMediaPath('hero-400w.webp')} 420w, ${resolveMediaPath('hero-mobile.webp')} 768w` : undefined}
                   sizes="(max-width: 991px) 92vw, 450px"
                   alt={heroBackgrounds[0].alt}
                   className="about-photo"
