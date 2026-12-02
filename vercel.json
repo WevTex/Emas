@@ -3,20 +3,15 @@
   "framework": null,
   "buildCommand": "npm run vercel-build",
   "outputDirectory": "client/dist",
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "redirects": [
-    { "source": "/admin/blog", "destination": "/admin", "permanent": true },
-    { "source": "/services-entreprises/:path+", "destination": "/services-entreprises", "permanent": true }
-  ],
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/index"
-    },
-    {
-      "source": "/uploads/(.*)",
-      "destination": "/api/index"
-    }
+  "routes": [
+    { "src": "/admin/blog", "headers": { "Location": "/admin" }, "status": 308 },
+    { "src": "/services-entreprises/.+", "headers": { "Location": "/services-entreprises" }, "status": 308 },
+    { "src": "/(.+)/", "headers": { "Location": "/$1" }, "status": 308 },
+    { "src": "/(.+)\\.html", "headers": { "Location": "/$1" }, "status": 308 },
+    { "src": "/api/(.*)", "dest": "/api/index" },
+    { "src": "/uploads/(.*)", "dest": "/api/index" },
+    { "handle": "filesystem" },
+    { "src": "/([^.]+)", "dest": "/$1.html", "check": true },
+    { "src": "/.*", "dest": "/404.html", "status": 404 }
   ]
 }
