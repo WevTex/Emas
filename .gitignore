@@ -6,3 +6,5 @@ server/node_modules/
 client/node_modules/
 dist/
 client/dist/
+.vercel
+.env*

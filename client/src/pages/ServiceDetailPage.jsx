@@ -68,6 +68,7 @@ function ServiceDetailPage() {
         title={service.seoTitle}
         description={service.seoDescription}
         path={servicePath}
+        keywords={service.seoKeywords || `${service.title}, ${service.title} Casablanca, ${service.title} Maroc, EMAS Nettoyage`}
         alternates={alternates}
         image={service.images[0]}
         structuredData={[

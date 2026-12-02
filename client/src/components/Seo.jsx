@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { SITE_NAME, toAbsoluteUrl } from '../seo/site';
 
-function Seo({ title, description, path = '/', image, type = 'website', noindex = false, structuredData = [], language = 'fr', alternates }) {
+function Seo({ title, description, path = '/', image, type = 'website', keywords, noindex = false, structuredData = [], language = 'fr', alternates }) {
   const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
   const canonicalUrl = toAbsoluteUrl(path);
   const socialImage = toAbsoluteUrl(image || '/logo.png');
@@ -14,6 +14,7 @@ function Seo({ title, description, path = '/', image, type = 'website', noindex 
     <>
       <title>{pageTitle}</title>
       {description && <meta name="description" content={description} />}
+      {keywords && <meta name="keywords" content={keywords} />}
       <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
       {!noindex && (
         <>

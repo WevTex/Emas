@@ -271,13 +271,9 @@ function HomePage() {
 
           <div className="row g-4 mt-2">
             {content.services.map((service, idx) => (
-              <motion.div
+              <div
                 key={service.title}
                 className="col-12 col-md-6 col-lg-4"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: (idx % 3) * 0.1, duration: 0.4 }}
               >
                 <div className="home-service-card h-100">
                   <ServiceCardImage service={service} defaultIdx={idx} />
@@ -294,7 +290,7 @@ function HomePage() {
                     <p>{service.description}</p>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
