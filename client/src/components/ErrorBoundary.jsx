@@ -1,5 +1,5 @@
 import React from 'react';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.webp';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {

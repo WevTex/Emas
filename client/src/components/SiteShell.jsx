@@ -4,7 +4,7 @@ import { useSiteData } from '../context/SiteDataContext';
 import { detailedServices } from '../data/servicesData';
 import { publicPages } from '../routes';
 import { toAbsoluteUrl } from '../seo/site';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.webp';
 import ChatAssistant from './ChatAssistant';
 import QuoteModal from './QuoteModal';
 

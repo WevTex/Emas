@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
 import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schemas';
+import { optimizedPhoto, resolveMediaPath } from '../utils/resolveMediaPath';
 
 const coverage = ['Agadir', 'Casablanca', 'Fes', 'Laayoune', 'Marrakech', 'Meknes', 'Nador', 'Ouarzazate', 'Oujda', 'Rabat', 'Tanger', 'Tetouan'];
 
 function FleetPage() {
-  const { content } = useSiteData();
+  const { content, apiBaseUrl } = useSiteData();
 
   return (
     <>
@@ -43,7 +44,7 @@ function FleetPage() {
             {content.fleet.map((item, idx) => (
               <motion.div className="col-12 col-lg-4" key={item.name} initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: idx * 0.1 }}>
                 <div className="fleet-card h-100">
-                  <img src={item.image} alt={item.name} className="img-fluid fleet-image" loading="lazy" />
+                  <img src={resolveMediaPath(optimizedPhoto(item.image), apiBaseUrl)} alt={item.name} className="img-fluid fleet-image" loading="lazy" decoding="async" />
                   <div className="p-4">
                     <h3 className="h5">{item.name}</h3>
                     <ul>{item.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>

@@ -420,23 +420,26 @@ function HomePage() {
               <div className="ops-photo-grid">
                 <div className="ops-photo-main">
                   <img
-                    src="7.jpeg"
+                    src="7.webp"
                     alt="Equipe EMAS Nettoyage avec aspirateur professionnel"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="ops-photo-small ops-photo-small-top">
                   <img
-                    src="1.jpeg"
+                    src="1.webp"
                     alt="Nettoyage soigne d une cuisine"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="ops-photo-small ops-photo-small-bottom">
                   <img
-                    src="6.jpeg"
+                    src="6.webp"
                     alt="Desinfection professionnelle des surfaces"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="ops-photo-badge">

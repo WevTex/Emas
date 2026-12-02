@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
 import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schemas';
-import { resolveMediaPath } from '../utils/resolveMediaPath';
+import { optimizedPhoto, resolveMediaPath } from '../utils/resolveMediaPath';
 
 const missions = [
   { city: 'Casablanca', type: 'Grand nettoyage appartement apres demenagement', time: 'Livre' },
@@ -14,7 +14,7 @@ const missions = [
 
 function GalleryPage() {
   const { content, apiBaseUrl } = useSiteData();
-  const resolveImage = (value) => resolveMediaPath(value, apiBaseUrl);
+  const resolveImage = (value) => resolveMediaPath(optimizedPhoto(value), apiBaseUrl);
 
   return (
     <>

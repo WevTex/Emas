@@ -245,7 +245,7 @@ function ServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="equipment-showcase-card">
                 <div className="equipment-card-img-wrap">
-                  <img src="/materiel-pro.jpg" alt="Produits écologiques et aspirateurs HEPA" loading="lazy" />
+                  <img src="/materiel-pro.webp" alt="Produits écologiques et aspirateurs HEPA" loading="lazy" decoding="async" />
                   <span className="equipment-badge-overlay">Hygiène & Santé</span>
                 </div>
                 <div className="equipment-card-content">
