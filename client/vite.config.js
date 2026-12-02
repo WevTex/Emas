@@ -17,16 +17,26 @@ const criticalCssPlugin = (isSsrBuild) => ({
         .replace(/\s*([{}:;,])\s*/g, '$1')
         .trim()
 
+      let styleTagInjected = false
       let nextHtml = html.replace(
         /<link rel="stylesheet"([^>]*href="([^"]+\.css)"[^>]*)>/g,
-        (_match, attrs, href) =>
-          `<link rel="preload" as="style"${attrs} onload="this.onload=null;this.rel='stylesheet'">` +
-          `<noscript><link rel="stylesheet" href="${href}"></noscript>`
+        (_match, attrs, href) => {
+          const criticalPrefix = styleTagInjected
+            ? ''
+            : ((styleTagInjected = true), `<style data-critical="">${minifiedCss}</style>\n    `)
+          return (
+            criticalPrefix +
+            `<link rel="preload" as="style"${attrs} onload="this.onload=null;this.rel='stylesheet'">` +
+            `<noscript><link rel="stylesheet" href="${href}"></noscript>`
+          )
+        }
       )
-      nextHtml = nextHtml.replace(
-        '</head>',
-        `    <style data-critical="">${minifiedCss}</style>\n  </head>`
-      )
+      if (!styleTagInjected) {
+        nextHtml = nextHtml.replace(
+          '</head>',
+          `    <style data-critical="">${minifiedCss}</style>\n  </head>`
+        )
+      }
       return nextHtml
     }
   }
