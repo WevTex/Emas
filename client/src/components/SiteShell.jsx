@@ -33,7 +33,7 @@ function SiteShell() {
   const phoneDigits = phoneRaw.replace(/[^\d+]/g, '');
   const whatsappDigits = phoneRaw.replace(/\D/g, '');
   const mobileContact = contactLinks(phoneRaw);
-  const hasInlineQuote = path === '/' || path === '/devis-gratuit';
+  const hasInlineQuote = path === '/devis-gratuit';
   const activeBookPhone = quickBookData?.phone || content.phone || '';
   const activeBookEmail = quickBookData?.email || content.email || '';
   const activeBookAddress = quickBookData?.address || '';

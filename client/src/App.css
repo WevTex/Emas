@@ -1931,18 +1931,6 @@ body {
   max-width: 52ch;
 }
 
-.silo-language,
-.silo-text-link {
-  color: #145b46;
-  font-weight: 650;
-}
-
-.silo-language {
-  display: inline-block;
-  margin-bottom: 0.8rem;
-}
-
-.silo-trust,
 .silo-link-grid {
   display: flex;
   flex-wrap: wrap;
@@ -1951,7 +1939,6 @@ body {
   list-style: none;
 }
 
-.silo-trust li,
 .silo-link-grid a {
   display: inline-block;
   border: 1px solid #cee0da;
