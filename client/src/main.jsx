@@ -16,14 +16,15 @@ const app = (
   </React.StrictMode>
 );
 
-const { hostname, pathname, hash } = window.location;
+const { hostname, pathname, hash, search } = window.location;
 const activePath = isGitHubPages(hostname) ? hash.slice(1).split('?')[0] : pathname;
 const normalizedPath = activePath.replace(/\/+$/, '') || '/';
+const hasPrefilledZone = normalizedPath === '/devis-gratuit' && new URLSearchParams(search).has('zone');
 
-if (root.hasChildNodes() && root.dataset.prerendered === normalizedPath) {
+if (root.hasChildNodes() && root.dataset.prerendered === normalizedPath && !hasPrefilledZone) {
   ReactDOM.hydrateRoot(root, app);
 } else {
-  // A GitHub Pages deep link starts with the HTML generated for its homepage.
+  // Deep links and query-prefilled forms can differ from the static HTML.
   document.head.querySelectorAll('[data-prerendered-head]').forEach((element) => element.remove());
   ReactDOM.createRoot(root).render(app);
 }

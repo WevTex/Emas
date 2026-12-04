@@ -4,6 +4,7 @@ import { useSiteContent } from './hooks/useSiteContent';
 import SiteShell from './components/SiteShell';
 import ServiceDetailPage from './pages/ServiceDetailPage';
 import LocalServicePage from './pages/LocalServicePage';
+import ZoneOverviewPage from './pages/ZoneOverviewPage';
 import AdminBlogPage from './pages/AdminBlogPage';
 import NotFoundPage from './pages/NotFoundPage';
 import { isGitHubPages, publicPages } from './routes';
@@ -21,6 +22,7 @@ function App({ router, location }) {
             {publicPages.map(({ path, Component }) => <Route key={path} path={path} element={<Component />} />)}
             <Route path="/services/:slug" element={<ServiceDetailPage />} />
             <Route path="/services/:slug/:areaSlug" element={<LocalServicePage />} />
+            <Route path="/zones/:areaSlug" element={<ZoneOverviewPage />} />
             <Route path="/services-entreprises/*" element={<Navigate to="/services-entreprises" replace />} />
             <Route path="/admin" element={<AdminBlogPage />} />
             <Route path="/admin/blog" element={<Navigate to="/admin" replace />} />

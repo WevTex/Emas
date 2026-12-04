@@ -6,6 +6,7 @@ import EnterpriseServicesPage from './pages/EnterpriseServicesPage';
 import FleetPage from './pages/FleetPage';
 import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
+import QuickQuotePage from './pages/QuickQuotePage';
 import ArabicWindowCleaningPage from './pages/ArabicWindowCleaningPage';
 import ArabicHousekeepingPage from './pages/ArabicHousekeepingPage';
 import ArabicUpholsteryCleaningPage from './pages/ArabicUpholsteryCleaningPage';
@@ -26,6 +27,7 @@ export const publicPages = [
   { path: '/fleet', Component: FleetPage },
   { path: '/gallery', Component: GalleryPage },
   { path: '/contact', Component: ContactPage },
+  { path: '/devis-gratuit', Component: QuickQuotePage },
   { path: serviceLocales['nettoyage-de-vitres']['ar-MA'], Component: ArabicWindowCleaningPage, language: 'ar-MA' },
   { path: serviceLocales['femme-de-menage']['ar-MA'], Component: ArabicHousekeepingPage, language: 'ar-MA' },
   { path: serviceLocales['canapes-tapis-moquettes']['ar-MA'], Component: ArabicUpholsteryCleaningPage, language: 'ar-MA' },

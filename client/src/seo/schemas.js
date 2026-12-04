@@ -1,13 +1,14 @@
 import { SITE_NAME, SITE_URL, toAbsoluteUrl } from './site';
+import { localAreas } from '../data/localServiceAreas';
 
-const areaServed = [
-  ...['Casablanca', 'Rabat', 'Mohammedia', 'Marrakech', 'Tanger'].map((name) => ({ '@type': 'City', name })),
-  { '@type': 'Country', name: 'Maroc' }
-];
+const areaServed = localAreas.map(({ name, group }) => ({
+  '@type': group === 'pays' ? 'Country' : 'Place',
+  name
+}));
 
 export const buildOrganizationSchema = (content) => ({
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': 'LocalBusiness',
   '@id': `${SITE_URL}#organization`,
   name: content?.company || SITE_NAME,
   url: toAbsoluteUrl(),
@@ -61,7 +62,7 @@ export const buildServiceSchema = ({ name, description, path = '/', image, servi
   url: toAbsoluteUrl(path),
   image: image ? toAbsoluteUrl(image) : undefined,
   provider: {
-    '@type': 'Organization',
+    '@type': 'LocalBusiness',
     '@id': `${SITE_URL}#organization`,
     name: SITE_NAME,
     url: toAbsoluteUrl()

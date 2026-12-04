@@ -10,10 +10,12 @@ import { localAreas, localServicePath } from './data/localServiceAreas';
 import { localServiceProfiles } from './data/localServiceProfiles';
 import { publicPages } from './routes';
 import { SITE_URL, toAbsoluteUrl } from './seo/site';
+import { serializeStructuredData, StructuredDataContext } from './seo/structuredData';
 
 const outputDirectory = resolve('dist');
 const publicPaths = [
   ...publicPages.map(({ path }) => path),
+  ...localAreas.map(({ slug }) => `/zones/${slug}`),
   ...detailedServices.map(({ slug }) => `/services/${slug}`),
   ...detailedServices
     .filter(({ slug }) => Object.hasOwn(localServiceProfiles, slug))
@@ -36,20 +38,22 @@ if (!process.env.GITHUB_ACTIONS || process.env.VERCEL) {
 
   for (const path of [...publicPaths, '/admin', '/404']) {
     const language = publicPages.find((page) => page.path === path)?.language || 'fr';
+    const schemas = [];
     const markup = renderToString(
-      <>
+      <StructuredDataContext.Provider value={schemas}>
         {path === '/admin' && <Seo title="Connexion Admin" description="Connexion admin EMAS." noindex />}
         <div id="root" data-prerendered={path}>
           {path !== '/admin' && <App router={StaticRouter} location={path} />}
         </div>
-      </>
+      </StructuredDataContext.Provider>
     );
     const contentStart = markup.indexOf('<div id="root"');
     const head = markup.slice(0, contentStart).replace(/<(title|link|meta)(?=[\s>])/g, '<$1 data-prerendered-head=""');
+    const jsonLd = schemas.map((item) => `<script data-seo-schema type="application/ld+json">${serializeStructuredData(item)}</script>`).join('\n');
     const content = markup.slice(contentStart);
     const html = template
       .replace('<html lang="fr">', `<html lang="${language}">`)
-      .replace('</head>', () => `${head}\n  </head>`)
+      .replace('</head>', () => `${head}\n${jsonLd}\n  </head>`)
       .replace('<div id="root"></div>', () => content);
     const pageFile = resolve(outputDirectory, path === '/' ? 'index.html' : `${path.slice(1)}.html`);
 

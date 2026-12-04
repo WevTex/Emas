@@ -6,6 +6,7 @@ import { localAreas } from '../data/localServiceAreas';
 import { localServiceProfiles } from '../data/localServiceProfiles';
 import { publicPages } from '../routes';
 import { toAbsoluteUrl } from '../seo/site';
+import { contactLinks } from '../utils/contactLinks';
 import logo from '../assets/logo.webp';
 import logoSmall from '../assets/logo-sm.webp';
 import ChatAssistant from './ChatAssistant';
@@ -20,6 +21,7 @@ function SiteShell() {
     && Object.hasOwn(localServiceProfiles, serviceSlug) && localAreas.some(({ slug }) => slug === areaSlug);
   const isPublicPage = publicPages.some((page) => page.path === path)
     || detailedServices.some((service) => `/services/${service.slug}` === path)
+    || (section === 'zones' && !areaSlug && localAreas.some(({ slug }) => slug === serviceSlug))
     || isLocalServicePage;
   const shareUrl = isPublicPage ? encodeURIComponent(toAbsoluteUrl(path)) : '';
   const [openMenuPath, setOpenMenuPath] = useState(null);
@@ -30,6 +32,8 @@ function SiteShell() {
   const phoneRaw = content.phone || '';
   const phoneDigits = phoneRaw.replace(/[^\d+]/g, '');
   const whatsappDigits = phoneRaw.replace(/\D/g, '');
+  const mobileContact = contactLinks(phoneRaw);
+  const hasInlineQuote = path === '/' || path === '/devis-gratuit';
   const activeBookPhone = quickBookData?.phone || content.phone || '';
   const activeBookEmail = quickBookData?.email || content.email || '';
   const activeBookAddress = quickBookData?.address || '';
@@ -48,6 +52,7 @@ function SiteShell() {
     { to: '/services-entreprises', label: 'Nettoyage pour entreprises' },
     { to: '/fleet', label: 'Équipes et zones d’intervention' },
     { to: '/gallery', label: 'Photos des interventions' },
+    { to: '/devis-gratuit', label: 'Devis gratuit' },
     { to: '/contact', label: 'Coordonnées et devis' }
   ];
 
@@ -91,7 +96,7 @@ function SiteShell() {
   }, []);
 
   return (
-    <div className="cmpf-site" lang="fr">
+    <div className={hasInlineQuote ? 'cmpf-site has-inline-quote' : 'cmpf-site'} lang="fr">
       <header className="top-bar py-2">
         <div className="container d-flex justify-content-between align-items-center flex-wrap gap-2">
           <span><i className="bi bi-telephone me-2" />{phones.join(' | ')}</span>
@@ -122,9 +127,9 @@ function SiteShell() {
               <li className="nav-item"><NavLink className="nav-link" to="/zones" onClick={() => setOpenMenuPath(null)}>Zones</NavLink></li>
               <li className="nav-item"><NavLink className="nav-link" to="/gallery" onClick={() => setOpenMenuPath(null)}>Galerie</NavLink></li>
             </ul>
-            <NavLink className="nav-contact-cta ms-lg-3 mt-3 mt-lg-0" to="/contact" onClick={() => setOpenMenuPath(null)}>
-              <i className="bi bi-telephone-fill" />
-              <span>Contact</span>
+            <NavLink className="nav-contact-cta ms-lg-3 mt-3 mt-lg-0" to="/devis-gratuit" onClick={() => setOpenMenuPath(null)}>
+              <i className="bi bi-clipboard-check" aria-hidden="true" />
+              <span>Devis gratuit</span>
             </NavLink>
           </div>
         </div>
@@ -204,6 +209,11 @@ function SiteShell() {
           <i className="bi bi-telephone-fill" />
         </a>
       </div>
+
+      <nav className="mobile-contact-bar" aria-label="Contact rapide">
+        <a href={mobileContact.telephone}><i className="bi bi-telephone-fill" aria-hidden="true" /> Appeler maintenant</a>
+        <a href={mobileContact.whatsapp('Bonjour EMAS, je souhaite un devis de nettoyage. Voici mon quartier et le service souhaité : ')}><i className="bi bi-whatsapp" aria-hidden="true" /> Devis WhatsApp</a>
+      </nav>
 
       <QuoteModal
         isOpen={showQuickBook}

@@ -1,14 +1,31 @@
-import { useEffect } from 'react';
+import { useContext, useEffect } from 'react';
 import { SITE_NAME, toAbsoluteUrl } from '../seo/site';
+import { serializeStructuredData, StructuredDataContext } from '../seo/structuredData';
 
-function Seo({ title, description, path = '/', image, type = 'website', keywords, noindex = false, structuredData = [], language = 'fr', alternates }) {
+function SeoHead({ title, description, path = '/', image, type = 'website', keywords, noindex = false, structuredData = [], language = 'fr', alternates }) {
   const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
   const canonicalUrl = toAbsoluteUrl(path);
   const socialImage = toAbsoluteUrl(image || '/logo.png');
+  const buildSchemas = useContext(StructuredDataContext);
+  const schemaMarkup = noindex ? '[]' : serializeStructuredData(structuredData);
+  if (buildSchemas && !noindex) buildSchemas.push(...structuredData);
 
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
+
+  useEffect(() => {
+    document.head.querySelectorAll('script[data-seo-schema]').forEach((element) => element.remove());
+    const nodes = JSON.parse(schemaMarkup).map((item) => {
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.dataset.seoSchema = '';
+      script.textContent = serializeStructuredData(item);
+      document.head.append(script);
+      return script;
+    });
+    return () => nodes.forEach((node) => node.remove());
+  }, [schemaMarkup]);
 
   return (
     <>
@@ -33,17 +50,10 @@ function Seo({ title, description, path = '/', image, type = 'website', keywords
           <meta name="twitter:title" content={pageTitle} />
           <meta name="twitter:description" content={description} />
           <meta name="twitter:image" content={socialImage} />
-          {structuredData.map((item) => (
-            <script
-              key={item['@id'] || item['@type']}
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, '\\u003c') }}
-            />
-          ))}
         </>
       )}
     </>
   );
 }
 
-export default Seo;
+export default SeoHead;

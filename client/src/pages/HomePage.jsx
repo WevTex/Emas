@@ -1,12 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
 import { optimizedPhoto, resolveMediaPath, responsiveImage } from '../utils/resolveMediaPath';
 import ServiceCardImage from '../components/ServiceCardImage';
+import QuickQuoteForm from '../components/QuickQuoteForm';
 import { getServiceSlug } from '../data/servicesData';
-import { localAreaGroups, localAreas } from '../data/localServiceAreas';
+import { serviceAreaGroups } from '../data/localServiceAreas';
 import { frenchHomeTitle, frenchHomeDescription, homeLocales } from '../data/homeLocales';
 import {
   buildFaqSchema,
@@ -101,45 +102,12 @@ function getStatIcon(label, index) {
 function HomePage() {
   const { content, apiBaseUrl } = useSiteData();
   const [openFaq, setOpenFaq] = useState(0);
-  const phoneDigits = (content.phone || '').replace(/[^\d+]/g, '');
-  const whatsappDigits = (content.phone || '').replace(/\D/g, '');
   const heroImage = content?.hero?.backgroundImage || 'hero.jpeg';
   const resolvedHeroImage = resolveMediaPath(optimizedPhoto(heroImage), apiBaseUrl);
-  const isDefaultHero = resolvedHeroImage.endsWith('/hero.webp') || resolvedHeroImage === 'hero.webp';
-  const mobileHeroImage = isDefaultHero ? resolveMediaPath('hero-mobile.webp') : resolvedHeroImage;
-
-  const heroBackgrounds = useMemo(
-    () => [
-      {
-        src: resolvedHeroImage,
-        alt: isDefaultHero
-          ? 'Nettoyage d’une façade vitrée en hauteur'
-          : 'Illustration des services de nettoyage d’EMAS'
-      },
-      { src: resolveMediaPath('hero-2.webp'), alt: 'Maison contemporaine avec de grandes baies vitrées' },
-      { src: resolveMediaPath('hero-3.webp'), alt: 'Villa avec piscine, terrasse et baies vitrées' },
-      { src: resolveMediaPath('hero-4.webp'), alt: 'Couloir de bureaux avec cloisons vitrées' }
-    ],
-    [resolvedHeroImage, isDefaultHero]
-  );
-  const [heroBgIndex, setHeroBgIndex] = useState(0);
-  const activeHeroImage = heroBackgrounds[heroBgIndex];
-
-  const prevHeroBg = (e) => {
-    if (e) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-    setHeroBgIndex((prev) => (prev - 1 + heroBackgrounds.length) % heroBackgrounds.length);
-  };
-
-  const nextHeroBg = (e) => {
-    if (e) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-    setHeroBgIndex((prev) => (prev + 1) % heroBackgrounds.length);
-  };
+  const isDefaultHero = resolvedHeroImage.endsWith('/hero.webp');
+  const aboutImageAlt = isDefaultHero
+    ? 'Nettoyage d’une façade vitrée en hauteur'
+    : 'Illustration des services de nettoyage d’EMAS';
 
   const openQuickBookPanel = (detail, event) => {
     if (event) {
@@ -161,10 +129,6 @@ function HomePage() {
 
   return (
     <>
-      <link rel="preload" as="image" href={resolvedHeroImage} media={mobileHeroImage === resolvedHeroImage ? undefined : '(min-width: 768px)'} fetchPriority="high" />
-      {mobileHeroImage !== resolvedHeroImage && (
-        <link rel="preload" as="image" href={mobileHeroImage} media="(max-width: 767.98px)" fetchPriority="high" />
-      )}
       <Seo
         title={frenchHomeTitle}
         description={frenchHomeDescription}
@@ -182,84 +146,22 @@ function HomePage() {
           buildFaqSchema(homeFaqs)
         ]}
       />
-      <section className="hero-section">
-        <picture>
-          <source media="(max-width: 767.98px)" srcSet={heroBgIndex === 0 ? mobileHeroImage : activeHeroImage.src} />
-          <img src={activeHeroImage.src} alt={activeHeroImage.alt} className="hero-background" fetchPriority="high" decoding="async" />
-        </picture>
-        <div className="hero-overlay" />
-        
-        {/* Navigation Buttons to switch background images */}
-        <button
-          type="button"
-          className="hero-nav-btn hero-nav-prev"
-          onClick={prevHeroBg}
-          aria-label="Arrière-plan précédent"
-        >
-          <i className="bi bi-chevron-left" />
-        </button>
-        <button
-          type="button"
-          className="hero-nav-btn hero-nav-next"
-          onClick={nextHeroBg}
-          aria-label="Arrière-plan suivant"
-        >
-          <i className="bi bi-chevron-right" />
-        </button>
-
-        <div className="container position-relative">
-          <div className="hero-content">
-            <Link className="btn btn-sm btn-outline-light mb-3" to={homeLocales['ar-MA']} lang="ar-MA" hrefLang="ar-MA">العربية</Link>
-            <h1>{content.hero.title}</h1>
-            <p>{content.hero.subtitle}</p>
-            <div className="hero-urgency-note">
-              <i className="bi bi-stars" />
-              <span>Nettoyage Rapide - Devis et Planning Flexibles</span>
-            </div>
-            <div className="hero-actions-wrap">
-              <a className="hero-action-btn hero-call-btn" href={`tel:${phoneDigits}`}>
-                <i className="bi bi-telephone-fill" />
-                <span>Appeler: 07 25 57 25 50</span>
-              </a>
-              <a className="hero-action-btn hero-wa-btn" href={`https://wa.me/${whatsappDigits}`} target="_blank" rel="noreferrer">
-                <i className="bi bi-whatsapp" />
-                <span>WhatsApp: 07 25 57 25 50</span>
-              </a>
-            </div>
-            <div className="hero-secondary-action d-flex flex-wrap gap-2 justify-content-center">
-              <button
-                type="button"
-                className="btn btn-emergency fw-bold px-4 py-2 rounded-pill shadow-sm"
-                onClick={(e) => openQuickBookPanel({ title: 'Demande de Devis Gratuit' }, e)}
-              >
-                <i className="bi bi-file-earmark-text-fill me-1" /> Demander un Devis Gratuit
-              </button>
-              <Link to="/services" className="btn btn-light">{content.hero.ctaSecondary}</Link>
-            </div>
+      <main>
+      <section className="local-silo-hero">
+        <div className="container local-silo-hero-grid">
+          <div>
+            <Link className="silo-language" to={homeLocales['ar-MA']} lang="ar-MA" hrefLang="ar-MA">العربية</Link>
+            <h1>Société de nettoyage professionnel à Casablanca</h1>
+            <p className="lead">Besoin d’une intervention rapide ? EMAS nettoie les logements, bureaux et chantiers à Casablanca et dans les zones desservies.</p>
+            <ul className="silo-trust">
+              <li>Devis gratuit</li>
+              <li>Particuliers et entreprises</li>
+              <li>Passage ponctuel ou régulier</li>
+            </ul>
+            <Link to="/services" className="silo-text-link">Voir les prestations de nettoyage <span aria-hidden="true">→</span></Link>
           </div>
+          <QuickQuoteForm />
         </div>
-
-        {/* Hero Background Indicator Dots */}
-        <div className="hero-bg-indicator">
-          <div className="hero-bg-dots">
-            {heroBackgrounds.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                className={`hero-bg-dot ${i === heroBgIndex ? 'active' : ''}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setHeroBgIndex(i);
-                }}
-                aria-label={`Aller à l'arrière-plan ${i + 1}`}
-              />
-            ))}
-          </div>
-          <span>{heroBgIndex + 1}/{heroBackgrounds.length}</span>
-        </div>
-
-        <div className="hero-wave" />
       </section>
 
       <div className="home-creative">
@@ -323,8 +225,10 @@ function HomePage() {
                   src={isDefaultHero ? resolveMediaPath('hero-400w.webp') : resolvedHeroImage}
                   srcSet={isDefaultHero ? `${resolveMediaPath('hero-400w.webp')} 420w, ${resolveMediaPath('hero-mobile.webp')} 768w` : undefined}
                   sizes="(max-width: 991px) 92vw, 450px"
-                  alt={heroBackgrounds[0].alt}
+                  alt={aboutImageAlt}
                   className="about-photo"
+                  width="768"
+                  height="512"
                   loading="lazy"
                   decoding="async"
                 />
@@ -499,7 +403,11 @@ function HomePage() {
       <section className="section reviews-creative-section">
         <div className="container">
           <h2 className="section-title">Témoignages clients</h2>
-          <p className="reviews-subtitle">Avec EMAS Nettoyage, chaque espace retrouve une sensation propre, saine et accueillante.</p>
+          <p className="reviews-subtitle">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=EMAS%20Nettoyage%20Casablanca" target="_blank" rel="noreferrer">
+              Rechercher les avis EMAS sur Google Maps
+            </a>
+          </p>
           {featuredReview && (
             <div className="reviews-studio mt-4">
               <motion.article
@@ -598,23 +506,33 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="home-areas-heading">
+      <section className="section silo-zone-section" aria-labelledby="home-areas-heading">
         <div className="container">
-          <h2 className="section-title" id="home-areas-heading">Zones de nettoyage à Casablanca et aux environs</h2>
-          <p className="text-center">Indiquez votre quartier ou votre commune pour vérifier le créneau et préparer l’intervention.</p>
-          <p className="text-center"><Link to="/zones" className="btn btn-outline-primary rounded-pill fw-semibold">Trouver un service dans ma zone</Link></p>
-          <details className="border rounded-4 p-3 mb-3">
-            <summary className="fw-semibold">Voir les quartiers et les communes</summary>
-            <dl className="row g-3 mt-2 mb-0">
-              {Object.entries(localAreaGroups).map(([group, label]) => (
-                <div className="col-md-6" key={group}>
-                  <dt>{label}</dt>
-                  <dd className="mb-0">{localAreas.filter((area) => area.group === group).map((area) => area.name).join(', ')}</dd>
+          <h2 className="section-title" id="home-areas-heading">Nos zones d’intervention</h2>
+          <p className="text-center">Choisissez une zone pour consulter les prestations et demander un devis.</p>
+          <div className="row g-3 mt-3">
+            {serviceAreaGroups.map(({ label, areas }) => (
+              <div className="col-md-6 col-lg-4" key={label}>
+                <div className="silo-zone-group h-100">
+                  <h3 className="h6 fw-bold">{label}</h3>
+                  <ul className="silo-link-grid">
+                    {areas.map(({ slug, name }) => <li key={slug}><Link to={`/zones/${slug}`}>{name}</Link></li>)}
+                  </ul>
                 </div>
-              ))}
-            </dl>
-          </details>
-          <Link to="/fleet">Consulter les zones d’intervention au Maroc</Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="comparaison-heading">
+        <div className="container">
+          <h2 className="section-title" id="comparaison-heading">Avant et après le nettoyage</h2>
+          <div className="silo-comparison">
+            <div>Avant intervention</div>
+            <div>Après intervention</div>
+          </div>
+          <p className="text-center mt-3">Les comparaisons seront ajoutées avec les photos du même chantier. <Link to="/gallery">Voir la galerie EMAS</Link></p>
         </div>
       </section>
 
@@ -651,6 +569,7 @@ function HomePage() {
         </div>
       </section>
       </div>
+      </main>
     </>
   );
 }

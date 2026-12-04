@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import Seo from '../components/Seo';
 import ServiceAreaLinks, { AreaLinks } from '../components/ServiceAreaLinks';
 import { useSiteData } from '../context/SiteDataContext';
-import { localAreaGroups, localAreas, localServicePath } from '../data/localServiceAreas';
+import { localAreaGroups, localAreaPhrase, localAreas, localServicePath } from '../data/localServiceAreas';
 import { localServicePhotos } from '../data/localServicePhotos';
 import { localAdviceOverrides, localServiceProfiles } from '../data/localServiceProfiles';
 import { detailedServices, getServiceBySlug } from '../data/servicesData';
@@ -11,16 +11,6 @@ import { responsiveImage } from '../utils/resolveMediaPath';
 import NotFoundPage from './NotFoundPage';
 
 const communeGroups = ['ville', 'littoral', 'peripherie'];
-const areaPhrases = {
-  maroc: 'au Maroc',
-  cfc: 'à Casa Finance City (CFC)',
-  'centre-ville': 'au centre-ville de Casablanca',
-  oasis: 'dans le quartier de l’Oasis',
-  oulfa: 'dans le quartier d’Oulfa',
-  'marina-casablanca': 'à la Marina de Casablanca',
-  'technopark-casablanca': 'au Technopark Casablanca'
-};
-
 const photoPath = (file) => file.startsWith('/') ? file : `/services/${file}.webp`;
 
 function LocalServicePage() {
@@ -35,7 +25,7 @@ function LocalServicePage() {
   }
 
   const path = localServicePath(service.slug, area.slug);
-  const areaPhrase = areaPhrases[area.slug] ?? `à ${area.name}`;
+  const areaPhrase = localAreaPhrase(area);
   const name = `${profile.label} ${areaPhrase}`;
   const description = `${profile.searchSummary} ${areaPhrase}. Préparez votre devis EMAS selon l’accès et les surfaces à traiter.`;
   const breadcrumbs = [

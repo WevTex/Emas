@@ -1907,6 +1907,207 @@ body {
   z-index: 1200;
 }
 
+.local-silo-hero {
+  color: #12283b;
+  background: linear-gradient(135deg, #f8fbfc, #eef6f2);
+  padding-block: clamp(2rem, 6vw, 5rem);
+}
+
+.local-silo-hero-grid {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 4rem);
+}
+
+.local-silo-hero h1 {
+  color: #102b43;
+  font-size: clamp(2rem, 5.4vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.08;
+  max-width: 18ch;
+}
+
+.local-silo-hero .lead {
+  max-width: 52ch;
+}
+
+.silo-language,
+.silo-text-link {
+  color: #145b46;
+  font-weight: 650;
+}
+
+.silo-language {
+  display: inline-block;
+  margin-bottom: 0.8rem;
+}
+
+.silo-trust,
+.silo-link-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.silo-trust li,
+.silo-link-grid a {
+  display: inline-block;
+  border: 1px solid #cee0da;
+  border-radius: 0.55rem;
+  background: #fff;
+  color: #154e42;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.9rem;
+}
+
+.silo-link-grid {
+  margin-bottom: 0;
+}
+
+.silo-link-grid a {
+  text-decoration: none;
+}
+
+.silo-link-grid a:focus-visible,
+.silo-link-grid a:hover {
+  background: #ecf6f0;
+  border-color: #429777;
+}
+
+.quick-quote-card,
+.silo-zone-group {
+  background: #fff;
+  border: 1px solid #d8e6e0;
+  border-radius: 1rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+
+.quick-quote-card {
+  box-shadow: 0 12px 36px rgba(14, 50, 54, 0.08);
+}
+
+.quick-quote-card h2 {
+  font-size: 1.35rem;
+  font-weight: 750;
+  color: #102b43;
+}
+
+.quick-quote-step {
+  font-size: 0.9rem;
+  color: #3a675f;
+  margin-bottom: 0.5rem;
+}
+
+.quick-quote-card label {
+  display: block;
+  font-weight: 650;
+  margin-block: 0.65rem 0.25rem;
+}
+
+.quick-quote-card .form-control,
+.quick-quote-card .form-select,
+.quick-quote-card .btn {
+  min-height: 44px;
+}
+
+.btn.quick-quote-submit {
+  background: #14664f;
+  color: #fff;
+  font-weight: 700;
+}
+
+.btn.quick-quote-submit:hover,
+.btn.quick-quote-submit:focus-visible {
+  background: #0b4939;
+  color: #fff;
+}
+
+.silo-zone-section {
+  background: #f6f9f8;
+}
+
+.silo-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.silo-comparison > div {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-height: clamp(6rem, 19vw, 14rem);
+  background: #f5f8f8;
+  border: 1px dashed #a8c0b9;
+  border-radius: 0.75rem;
+  padding: 0.65rem;
+  font-weight: 700;
+  color: #264554;
+}
+
+.mobile-contact-bar {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .local-silo-hero-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .cmpf-site {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .cmpf-site .floating-actions {
+    display: none;
+  }
+
+  .cmpf-site .chat-assistant {
+    bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+
+  .has-inline-quote .chat-assistant {
+    display: none;
+  }
+
+  .mobile-contact-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: fixed;
+    z-index: 1190;
+    inset: auto 0 0;
+    gap: 0.45rem;
+    padding: 0.55rem 0.65rem calc(0.55rem + env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid #d8e6e0;
+  }
+
+  .mobile-contact-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-height: 44px;
+    border-radius: 0.55rem;
+    background: #102b43;
+    color: #fff;
+    font-size: 0.83rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    padding: 0.25rem;
+  }
+
+  .mobile-contact-bar a:last-child {
+    background: #14664f;
+  }
+}
+
 .chat-assistant {
   position: fixed;
   left: 18px;

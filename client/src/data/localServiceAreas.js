@@ -50,6 +50,18 @@ export const localAreas = [
 
 export const localServicePath = (serviceSlug, areaSlug) => `/services/${serviceSlug}/${areaSlug}`;
 
+const areaPhrases = {
+  maroc: 'au Maroc',
+  cfc: 'à Casa Finance City (CFC)',
+  'centre-ville': 'au centre-ville de Casablanca',
+  oasis: 'dans le quartier de l’Oasis',
+  oulfa: 'dans le quartier d’Oulfa',
+  'marina-casablanca': 'à la Marina de Casablanca',
+  'technopark-casablanca': 'au Technopark Casablanca'
+};
+
+export const localAreaPhrase = (area) => areaPhrases[area.slug] ?? `à ${area.name}`;
+
 export const serviceAreaGroups = [
   { label: 'Casablanca et Maroc', areas: localAreas.filter(({ group }) => group === 'ville' || group === 'pays') },
   ...Object.entries(localAreaGroups).map(([group, label]) => ({

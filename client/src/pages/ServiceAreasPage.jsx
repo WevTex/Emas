@@ -37,6 +37,7 @@ export default function ServiceAreasPage() {
                 <div className="col-sm-6 col-lg-4" key={slug}>
                   <details className="border rounded-4 p-3 bg-white" data-area={slug}>
                     <summary className="fw-semibold">{name}</summary>
+                    <Link className="d-inline-block mt-2" to={`/zones/${slug}`}>Toutes les prestations à {name}</Link>
                     <ul className="list-unstyled border-top mt-3 pt-3 mb-0">
                       {services.map((service) => (
                         <li className="mb-2" key={service.slug}>
