@@ -4,6 +4,9 @@ import { getServiceBySlug, detailedServices } from '../data/servicesData';
 import { serviceLocales } from '../data/serviceLocales';
 import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
+import ServiceAreaLinks from '../components/ServiceAreaLinks';
+import { localAreas, localServicePath, serviceAreaGroups } from '../data/localServiceAreas';
+import { localServiceProfiles } from '../data/localServiceProfiles';
 import NotFoundPage from './NotFoundPage';
 import { responsiveImage } from '../utils/resolveMediaPath';
 import {
@@ -35,6 +38,11 @@ function ServiceDetailPage() {
 
   const phoneDigits = (content?.phone || '+212 725 57 25 50').replace(/[^\d+]/g, '');
   const whatsappDigits = (content?.phone || '+212 725 57 25 50').replace(/\D/g, '');
+  const localProfile = localServiceProfiles[service.slug];
+  const quoteAreaGroups = localProfile
+    ? serviceAreaGroups.map(({ label, areas }) => ({ label, names: areas.map(({ name }) => name) }))
+    : service.quoteGuidance.areas;
+  const selectedLocalArea = localProfile && localAreas.find(({ name }) => name === selectedArea);
 
   const openQuickBook = (e) => {
     if (e) {
@@ -43,7 +51,10 @@ function ServiceDetailPage() {
     }
     window.dispatchEvent(
       new CustomEvent('cmpf-open-book-panel', {
-        detail: { service: service.title, area: service.quoteGuidance.areas ? selectedArea : undefined }
+        detail: {
+          service: service.title,
+          area: selectedLocalArea?.group === 'pays' ? 'Maroc (ville et adresse à préciser)' : selectedArea
+        }
       })
     );
   };
@@ -65,7 +76,7 @@ function ServiceDetailPage() {
   return (
     <div className="service-detail-wrapper">
       <Seo
-        title={service.seoTitle}
+        title={localProfile?.label || service.seoTitle}
         description={service.seoDescription}
         path={servicePath}
         keywords={service.seoKeywords || `${service.title}, ${service.title} Casablanca, ${service.title} Maroc, EMAS Nettoyage`}
@@ -245,7 +256,7 @@ function ServiceDetailPage() {
                 <p className="small text-muted mb-4">
                   {service.quoteGuidance.description}
                 </p>
-                {service.quoteGuidance.areas && (
+                {quoteAreaGroups && (
                   <div className="text-start mb-3">
                     <label className="form-label fw-semibold" htmlFor="service-quote-area">Quartier ou commune</label>
                     <select
@@ -255,12 +266,17 @@ function ServiceDetailPage() {
                       onChange={(event) => setSelectedArea(event.target.value)}
                     >
                       <option value="">Autre secteur ou à préciser</option>
-                      {service.quoteGuidance.areas.map(({ label, names }) => (
+                      {quoteAreaGroups.map(({ label, names }) => (
                         <optgroup key={label} label={label}>
                           {names.map((name) => <option key={name} value={name}>{name}</option>)}
                         </optgroup>
                       ))}
                     </select>
+                    {selectedLocalArea && (
+                      <Link className="d-inline-block mt-2 small" to={localServicePath(service.slug, selectedLocalArea.slug)}>
+                        Voir la fiche pour {selectedLocalArea.name}
+                      </Link>
+                    )}
                   </div>
                 )}
                 <button
@@ -427,6 +443,8 @@ function ServiceDetailPage() {
           </div>
         </div>
       </section>
+
+      {localProfile && <ServiceAreaLinks serviceSlug={service.slug} />}
 
       {/* Internal Linking: Other Services */}
       <section className="section py-5" style={{ background: '#f8fafc' }}>

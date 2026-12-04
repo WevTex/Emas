@@ -6,13 +6,18 @@ import { StaticRouter } from 'react-router-dom';
 import App from './App';
 import Seo from './components/Seo';
 import { detailedServices } from './data/servicesData';
+import { localAreas, localServicePath } from './data/localServiceAreas';
+import { localServiceProfiles } from './data/localServiceProfiles';
 import { publicPages } from './routes';
 import { SITE_URL, toAbsoluteUrl } from './seo/site';
 
 const outputDirectory = resolve('dist');
 const publicPaths = [
   ...publicPages.map(({ path }) => path),
-  ...detailedServices.map(({ slug }) => `/services/${slug}`)
+  ...detailedServices.map(({ slug }) => `/services/${slug}`),
+  ...detailedServices
+    .filter(({ slug }) => Object.hasOwn(localServiceProfiles, slug))
+    .flatMap(({ slug }) => localAreas.map((area) => localServicePath(slug, area.slug)))
 ];
 
 const sitemap = [

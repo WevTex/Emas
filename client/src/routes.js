@@ -1,5 +1,7 @@
 import HomePage from './pages/HomePage';
+import ArabicHomePage from './pages/ArabicHomePage';
 import ServicesPage from './pages/ServicesPage';
+import ServiceAreasPage from './pages/ServiceAreasPage';
 import EnterpriseServicesPage from './pages/EnterpriseServicesPage';
 import FleetPage from './pages/FleetPage';
 import GalleryPage from './pages/GalleryPage';
@@ -13,10 +15,13 @@ import ArabicFloorRestorationPage from './pages/ArabicFloorRestorationPage';
 import ArabicOfficeCleaningPage from './pages/ArabicOfficeCleaningPage';
 import ArabicSolarPanelCleaningPage from './pages/ArabicSolarPanelCleaningPage';
 import { serviceLocales } from './data/serviceLocales';
+import { homeLocales } from './data/homeLocales';
 
 export const publicPages = [
-  { path: '/', Component: HomePage },
+  { path: homeLocales['fr-MA'], Component: HomePage },
+  { path: homeLocales['ar-MA'], Component: ArabicHomePage, language: 'ar-MA' },
   { path: '/services', Component: ServicesPage },
+  { path: '/zones', Component: ServiceAreasPage },
   { path: '/services-entreprises', Component: EnterpriseServicesPage },
   { path: '/fleet', Component: FleetPage },
   { path: '/gallery', Component: GalleryPage },

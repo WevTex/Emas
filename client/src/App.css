@@ -2693,6 +2693,61 @@ body {
   overflow: hidden;
 }
 
+.local-service-hero {
+  background: radial-gradient(ellipse at 85% 0%, #145a80, transparent 63%), #073451;
+}
+
+.local-service-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.local-service-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  border-radius: 0.75rem;
+}
+
+.local-service-actions bdi {
+  white-space: nowrap;
+}
+
+.local-service-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  object-fit: cover;
+}
+
+.local-service-photo-hero {
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 18px 36px rgba(5, 22, 38, 0.3);
+}
+
+.local-service-photo-gallery {
+  aspect-ratio: 8 / 5;
+}
+
+@media (max-width: 575px) {
+  .local-service-hero {
+    padding: 26px 0 32px;
+  }
+
+  .local-service-actions .btn {
+    flex-grow: 1;
+  }
+
+  .local-service-actions .btn-light {
+    flex-basis: 100%;
+  }
+}
+
 .service-breadcrumb .breadcrumb {
   background: transparent;
   padding: 0;

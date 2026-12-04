@@ -6,6 +6,8 @@ import Seo from '../components/Seo';
 import { optimizedPhoto, resolveMediaPath, responsiveImage } from '../utils/resolveMediaPath';
 import ServiceCardImage from '../components/ServiceCardImage';
 import { getServiceSlug } from '../data/servicesData';
+import { localAreaGroups, localAreas } from '../data/localServiceAreas';
+import { frenchHomeTitle, frenchHomeDescription, homeLocales } from '../data/homeLocales';
 import {
   buildFaqSchema,
   buildOrganizationSchema,
@@ -14,10 +16,12 @@ import {
 } from '../seo/schemas';
 
 const homeFaqs = [
-  { q: 'EMAS Nettoyage intervient-elle 7j/7 ?', a: 'Oui, nos equipes organisent des interventions rapides selon vos horaires, pour domicile, bureaux, commerces et chantiers.' },
-  { q: 'Quels services de nettoyage proposez-vous ?', a: 'Nettoyage a domicile, bureaux, fin de chantier, vitrerie, tapis, canapes, espaces communs et desinfection.' },
-  { q: 'Intervenez-vous pour les evenements ?', a: 'Oui, nous assurons le nettoyage avant, pendant et apres les evenements, salons, receptions, chantiers et sites professionnels.' },
-  { q: 'Pouvez-vous proposer un contrat regulier ?', a: 'Oui, nous preparons un planning d entretien quotidien, hebdomadaire ou mensuel avec controle qualite.' }
+  { q: 'Combien coûte une prestation de nettoyage à Casablanca ?', a: 'Le tarif dépend du type de nettoyage, de la surface, de son état, de l’accès et de la fréquence souhaitée. Pour comparer les prix, vérifiez que les devis couvrent les mêmes tâches et précisent le matériel, les consommables et les éventuels frais de déplacement.' },
+  { q: 'Comment obtenir un devis de nettoyage ?', a: 'Indiquez votre quartier ou votre commune, le type de local, la surface, les tâches prioritaires et la date souhaitée. Ajoutez des photos si des taches, des résidus de chantier ou des vitrages difficiles d’accès doivent être évalués.' },
+  { q: 'Comment trouver une société de nettoyage près de chez moi ?', a: 'Vérifiez d’abord si le prestataire intervient dans votre quartier ou votre commune. Demandez-lui de détailler les surfaces à traiter, la fréquence, les produits prévus et la personne à contacter pour le suivi.' },
+  { q: 'Puis-je demander un nettoyage urgent à Casablanca ?', a: 'Appelez EMAS avec l’adresse, la nature de l’intervention et l’heure limite. Nous vous indiquons les créneaux disponibles selon votre secteur et le matériel nécessaire.' },
+  { q: 'Proposez-vous un contrat d’entretien pour les entreprises ?', a: 'Nous préparons des contrats de nettoyage pour les bureaux, commerces et parties communes, avec une fréquence par zone. Précisez vos jours d’ouverture, le nombre de locaux et si le passage doit avoir lieu hors des heures de travail.' },
+  { q: 'Intervenez-vous pour les particuliers et les chantiers ?', a: 'Vous pouvez demander un ménage à domicile, un nettoyage en profondeur, un lavage de vitres ou une remise en état après travaux. Pour un chantier, précisez la date de livraison et les surfaces fragiles à protéger.' }
 ];
 
 
@@ -162,18 +166,18 @@ function HomePage() {
         <link rel="preload" as="image" href={mobileHeroImage} media="(max-width: 767.98px)" fetchPriority="high" />
       )}
       <Seo
-        title="Société de nettoyage Casablanca Maroc"
-        description="EMAS Nettoyage intervient à Casablanca, Rabat et partout au Maroc : femme de ménage, entretien de bureaux, nettoyage après travaux, vitres, tapis et canapés."
+        title={frenchHomeTitle}
+        description={frenchHomeDescription}
         path="/"
         image="/hero.webp"
-        keywords="nettoyage maroc, nettoyage casablanca, nettoyage bureaux, grand nettoyage, nettoyage fin de chantier, societe de nettoyage"
+        alternates={homeLocales}
         structuredData={[
           buildOrganizationSchema(content),
           buildWebsiteSchema(),
           buildWebPageSchema({
-            name: 'Accueil EMAS Nettoyage',
+            name: frenchHomeTitle,
             path: '/',
-            description: 'Services de nettoyage professionnel pour particuliers et entreprises au Maroc.'
+            description: frenchHomeDescription
           }),
           buildFaqSchema(homeFaqs)
         ]}
@@ -205,6 +209,7 @@ function HomePage() {
 
         <div className="container position-relative">
           <div className="hero-content">
+            <Link className="btn btn-sm btn-outline-light mb-3" to={homeLocales['ar-MA']} lang="ar-MA" hrefLang="ar-MA">العربية</Link>
             <h1>{content.hero.title}</h1>
             <p>{content.hero.subtitle}</p>
             <div className="hero-urgency-note">
@@ -264,9 +269,9 @@ function HomePage() {
             <span className="badge px-3 py-2 rounded-pill mb-2" style={{ background: '#e1f2ff', color: '#04508d', fontWeight: 700, fontSize: '0.85rem' }}>
               <i className="bi bi-stars me-1" /> NOS PRESTATIONS PROFESSIONNELLES
             </span>
-            <h2 className="section-title">Services de Nettoyage</h2>
+            <h2 className="section-title">Services de nettoyage à Casablanca</h2>
             <p className="section-copy mx-auto" style={{ maxWidth: '680px' }}>
-              Une gamme complete de prestations de nettoyage professionnel adaptees aux particuliers, entreprises, commerces et chantiers avec un standard de qualite rigoureux.
+              Ménage à domicile, entretien de bureaux et commerces, nettoyage industriel et remise en état après travaux. Choisissez un nettoyage ponctuel ou un contrat d’entretien selon votre site.
             </p>
           </div>
 
@@ -306,10 +311,10 @@ function HomePage() {
 
       <section className="section home-about-premium">
         <div className="container">
-          <h2 className="section-title">Qui Sommes-Nous ?</h2>
+          <h2 className="section-title">Votre entreprise de nettoyage et d’entretien</h2>
           <p className="home-about-lead text-center">
-            EMAS Nettoyage est une société de nettoyage au Maroc. Nos équipes interviennent à domicile et en entreprise à Casablanca, Mohammedia, Rabat, Marrakech et Tanger.
-            Consultez nos <Link to="/fleet">zones d’intervention au Maroc</Link> et indiquez votre ville dans votre demande de devis.
+            EMAS Nettoyage accompagne les particuliers, les syndics et les entreprises à Casablanca. Pour un logement, un commerce, un entrepôt ou plusieurs sites, le devis précise les surfaces, les tâches, la fréquence de passage et les conditions d’accès.
+            Pour une demande ailleurs au Maroc, indiquez votre ville afin de confirmer la disponibilité.
           </p>
           <div className="row g-4 mt-2 align-items-stretch">
             <div className="col-lg-5">
@@ -557,7 +562,7 @@ function HomePage() {
 
       <section className="section light-area">
         <div className="container">
-          <h2 className="section-title">Les Questions Frequentes</h2>
+          <h2 className="section-title">Prix, devis et disponibilité du nettoyage</h2>
           <div className="row g-3 mt-2">
             <div className="col-md-6">
               {leftFaqs.map((item, idx) => {
@@ -565,11 +570,11 @@ function HomePage() {
                 const isOpen = openFaq === questionIndex;
                 return (
                   <div className={`faq-item faq-clickable mb-3 ${isOpen ? 'open' : ''}`} key={item.q}>
-                    <button type="button" className="faq-toggle" onClick={() => setOpenFaq(isOpen ? -1 : questionIndex)}>
+                    <button type="button" className="faq-toggle" aria-expanded={isOpen} aria-controls={`home-faq-${questionIndex}`} onClick={() => setOpenFaq(isOpen ? -1 : questionIndex)}>
                       <span>{item.q}</span>
                       <i className={`bi ${isOpen ? 'bi-dash-lg' : 'bi-plus-lg'}`} />
                     </button>
-                    {isOpen && <p className="faq-answer">{item.a}</p>}
+                    <p className="faq-answer" id={`home-faq-${questionIndex}`} hidden={!isOpen}>{item.a}</p>
                   </div>
                 );
               })}
@@ -580,16 +585,36 @@ function HomePage() {
                 const isOpen = openFaq === questionIndex;
                 return (
                   <div className={`faq-item faq-clickable mb-3 ${isOpen ? 'open' : ''}`} key={item.q}>
-                    <button type="button" className="faq-toggle" onClick={() => setOpenFaq(isOpen ? -1 : questionIndex)}>
+                    <button type="button" className="faq-toggle" aria-expanded={isOpen} aria-controls={`home-faq-${questionIndex}`} onClick={() => setOpenFaq(isOpen ? -1 : questionIndex)}>
                       <span>{item.q}</span>
                       <i className={`bi ${isOpen ? 'bi-dash-lg' : 'bi-plus-lg'}`} />
                     </button>
-                    {isOpen && <p className="faq-answer">{item.a}</p>}
+                    <p className="faq-answer" id={`home-faq-${questionIndex}`} hidden={!isOpen}>{item.a}</p>
                   </div>
                 );
               })}
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="home-areas-heading">
+        <div className="container">
+          <h2 className="section-title" id="home-areas-heading">Zones de nettoyage à Casablanca et aux environs</h2>
+          <p className="text-center">Indiquez votre quartier ou votre commune pour vérifier le créneau et préparer l’intervention.</p>
+          <p className="text-center"><Link to="/zones" className="btn btn-outline-primary rounded-pill fw-semibold">Trouver un service dans ma zone</Link></p>
+          <details className="border rounded-4 p-3 mb-3">
+            <summary className="fw-semibold">Voir les quartiers et les communes</summary>
+            <dl className="row g-3 mt-2 mb-0">
+              {Object.entries(localAreaGroups).map(([group, label]) => (
+                <div className="col-md-6" key={group}>
+                  <dt>{label}</dt>
+                  <dd className="mb-0">{localAreas.filter((area) => area.group === group).map((area) => area.name).join(', ')}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+          <Link to="/fleet">Consulter les zones d’intervention au Maroc</Link>
         </div>
       </section>
 
@@ -606,8 +631,8 @@ function HomePage() {
 
       <section className="section cta-band">
         <div className="container text-center">
-          <h2>Besoin d un nettoyage rapide ?</h2>
-          <p className="mb-4">EMAS Nettoyage intervient pour domicile, bureaux, chantiers, vitres et desinfection.</p>
+          <h2>Contacter EMAS Nettoyage à Casablanca</h2>
+          <p className="mb-4">Demandez un devis pour votre logement, vos bureaux ou votre chantier.</p>
           <Link
             to="/contact"
             className="btn btn-emergency"

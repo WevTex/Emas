@@ -24,8 +24,9 @@ export const buildWebsiteSchema = () => ({
   '@id': `${SITE_URL}#website`,
   url: toAbsoluteUrl(),
   name: SITE_NAME,
+  alternateName: 'EMAS',
   publisher: { '@id': `${SITE_URL}#organization` },
-  inLanguage: 'fr-MA'
+  inLanguage: ['fr-MA', 'ar-MA']
 });
 
 export const buildWebPageSchema = ({ name, path = '/', description, language = 'fr-MA' }) => ({
@@ -50,7 +51,7 @@ export const buildBreadcrumbSchema = (items) => ({
   }))
 });
 
-export const buildServiceSchema = ({ name, description, path = '/', image, serviceType }) => ({
+export const buildServiceSchema = ({ name, description, path = '/', image, serviceType, servedAreas = areaServed }) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
   '@id': `${toAbsoluteUrl(path)}#service`,
@@ -65,7 +66,7 @@ export const buildServiceSchema = ({ name, description, path = '/', image, servi
     name: SITE_NAME,
     url: toAbsoluteUrl()
   },
-  areaServed
+  areaServed: servedAreas
 });
 
 export const buildFaqSchema = (faqs) => ({

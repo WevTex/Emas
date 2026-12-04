@@ -2,6 +2,8 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useSiteData } from '../context/SiteDataContext';
 import { detailedServices } from '../data/servicesData';
+import { localAreas } from '../data/localServiceAreas';
+import { localServiceProfiles } from '../data/localServiceProfiles';
 import { publicPages } from '../routes';
 import { toAbsoluteUrl } from '../seo/site';
 import logo from '../assets/logo.webp';
@@ -13,8 +15,12 @@ function SiteShell() {
   const { content } = useSiteData();
   const location = useLocation();
   const path = location.pathname.replace(/\/+$/, '').toLowerCase() || '/';
+  const [, section, serviceSlug, areaSlug, extraSegment] = path.split('/');
+  const isLocalServicePage = section === 'services' && areaSlug && !extraSegment
+    && Object.hasOwn(localServiceProfiles, serviceSlug) && localAreas.some(({ slug }) => slug === areaSlug);
   const isPublicPage = publicPages.some((page) => page.path === path)
-    || detailedServices.some((service) => `/services/${service.slug}` === path);
+    || detailedServices.some((service) => `/services/${service.slug}` === path)
+    || isLocalServicePage;
   const shareUrl = isPublicPage ? encodeURIComponent(toAbsoluteUrl(path)) : '';
   const [openMenuPath, setOpenMenuPath] = useState(null);
   const menuOpen = openMenuPath === location.pathname;
@@ -38,6 +44,7 @@ function SiteShell() {
   const quickLinks = [
     { to: '/', label: 'Accueil EMAS' },
     { to: '/services', label: 'Catalogue des prestations' },
+    { to: '/zones', label: 'Quartiers et communes' },
     { to: '/services-entreprises', label: 'Nettoyage pour entreprises' },
     { to: '/fleet', label: 'Équipes et zones d’intervention' },
     { to: '/gallery', label: 'Photos des interventions' },
@@ -112,6 +119,7 @@ function SiteShell() {
               <li className="nav-item"><NavLink className="nav-link" to="/" onClick={() => setOpenMenuPath(null)}>Accueil</NavLink></li>
               <li className="nav-item"><NavLink className="nav-link" to="/services" onClick={() => setOpenMenuPath(null)}>Services</NavLink></li>
               <li className="nav-item"><NavLink className="nav-link" to="/services-entreprises" onClick={() => setOpenMenuPath(null)}>Services aux Entreprises</NavLink></li>
+              <li className="nav-item"><NavLink className="nav-link" to="/zones" onClick={() => setOpenMenuPath(null)}>Zones</NavLink></li>
               <li className="nav-item"><NavLink className="nav-link" to="/gallery" onClick={() => setOpenMenuPath(null)}>Galerie</NavLink></li>
             </ul>
             <NavLink className="nav-contact-cta ms-lg-3 mt-3 mt-lg-0" to="/contact" onClick={() => setOpenMenuPath(null)}>

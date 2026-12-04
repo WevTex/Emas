@@ -1,0 +1,56 @@
+import { Link } from 'react-router-dom';
+import Seo from '../components/Seo';
+import { localServicePath, serviceAreaGroups } from '../data/localServiceAreas';
+import { localServiceProfiles } from '../data/localServiceProfiles';
+import { detailedServices } from '../data/servicesData';
+import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schemas';
+
+const path = '/zones';
+const title = 'Zones d’intervention du nettoyage à Casablanca et au Maroc';
+const description = 'Choisissez un quartier de Casablanca, une commune voisine ou le Maroc, puis consultez les services de nettoyage EMAS pour cette zone.';
+const services = detailedServices.filter(({ slug }) => Object.hasOwn(localServiceProfiles, slug));
+
+export default function ServiceAreasPage() {
+  return (
+    <main>
+      <Seo
+        title={title}
+        description={description}
+        path={path}
+        structuredData={[
+          buildWebPageSchema({ name: title, description, path }),
+          buildBreadcrumbSchema([{ name: 'Accueil', path: '/' }, { name: 'Zones d’intervention', path }])
+        ]}
+      />
+      <section className="inner-hero">
+        <div className="container">
+          <h1>Zones d’intervention</h1>
+          <p>Choisissez votre quartier ou votre commune pour voir les prestations et demander un devis.</p>
+        </div>
+      </section>
+      <div className="container py-4 py-lg-5">
+        {serviceAreaGroups.map(({ label, areas }) => (
+          <section className="mb-4 mb-lg-5" key={label}>
+            <h2 className="h4 fw-bold text-primary mb-3">{label}</h2>
+            <div className="row g-2 g-lg-3 align-items-start">
+              {areas.map(({ slug, name }) => (
+                <div className="col-sm-6 col-lg-4" key={slug}>
+                  <details className="border rounded-4 p-3 bg-white" data-area={slug}>
+                    <summary className="fw-semibold">{name}</summary>
+                    <ul className="list-unstyled border-top mt-3 pt-3 mb-0">
+                      {services.map((service) => (
+                        <li className="mb-2" key={service.slug}>
+                          <Link to={localServicePath(service.slug, slug)}>{localServiceProfiles[service.slug].label}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </main>
+  );
+}

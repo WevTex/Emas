@@ -72,9 +72,9 @@ const defaultSiteContent = {
   phones: ['+212 725 57 25 50'],
   email: 'noureddinema03@gmail.com',
   hero: {
-    title: 'Société de nettoyage au Maroc',
+    title: 'Société de nettoyage à Casablanca',
     subtitle:
-      'EMAS Nettoyage intervient dans les maisons, bureaux, commerces, chantiers et sites professionnels avec des équipes fiables et du matériel adapté.',
+      'EMAS assure le nettoyage professionnel des logements, bureaux, commerces et chantiers à Casablanca et dans les environs. Demandez un devis pour un passage ponctuel ou un entretien régulier.',
     ctaPrimary: 'Demander un Devis',
     ctaSecondary: 'Voir Tous Les Services',
     backgroundImage: '/hero.jpeg'

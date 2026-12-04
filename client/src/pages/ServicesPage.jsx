@@ -42,6 +42,7 @@ function ServicesPage() {
         <div className="container">
           <h1>Services de nettoyage professionnel au Maroc</h1>
           <p>Des prestations propres, rapides et structurees pour domicile, entreprise, chantier et evenement.</p>
+          <Link to="/zones" className="btn btn-outline-light fw-semibold">Choisir mon quartier ou ma commune</Link>
         </div>
       </section>
 
