@@ -12,7 +12,7 @@ export const enterpriseServiceDetails = [
     badge: 'Commerces et espaces de vente',
     icon: 'bi-shop',
     seoTitle: 'Nettoyage de commerces et magasins au Maroc',
-    seoDescription: 'EMAS organise le nettoyage de magasins, boutiques et showrooms au Maroc. Entretien des vitrines, sols, comptoirs et espaces d’accueil.',
+    seoDescription: 'Nettoyage de magasins, boutiques et showrooms à Casablanca et au Maroc. EMAS entretient vitrines, sols, comptoirs et espaces d’accueil. Demandez un devis.',
     quoteGuidance: {
       title: 'Devis d’entretien pour une boutique ou un showroom',
       description: 'Précisez la surface de vente, les horaires d’ouverture et la fréquence de passage. Pour le lavage des vitrines, indiquez aussi leur nombre, leurs dimensions et leur accessibilité.'
@@ -38,7 +38,7 @@ export const enterpriseServiceDetails = [
     badge: 'Industrie et logistique',
     icon: 'bi-gear-wide-connected',
     seoTitle: 'Nettoyage industriel et entrepôts Maroc',
-    seoDescription: 'Nettoyage de dépôts, entrepôts et locaux industriels au Maroc. EMAS adapte le devis aux sols, zones de stockage et consignes de votre site.',
+    seoDescription: 'Nettoyage de dépôts, entrepôts et locaux industriels à Casablanca et au Maroc. Devis EMAS selon les sols, les zones de stockage et les consignes du site.',
     quoteGuidance: {
       title: 'Devis de nettoyage d’entrepôt ou de dépôt',
       description: 'Indiquez les surfaces à traiter, l’état des sols industriels et les créneaux possibles. Précisez si le décapage des sols, les zones de stockage ou les vestiaires sont inclus.'

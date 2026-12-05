@@ -4,6 +4,7 @@ import { localAreaPhrase, localAreas, localServicePath } from '../data/localServ
 import { detailedServices } from '../data/servicesData';
 import { localServiceProfiles } from '../data/localServiceProfiles';
 import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schemas';
+import { buildLocalDescription } from '../seo/localDescription';
 import NotFoundPage from './NotFoundPage';
 
 export default function ZoneOverviewPage() {
@@ -14,7 +15,7 @@ export default function ZoneOverviewPage() {
   const path = `/zones/${area.slug}`;
   const phrase = localAreaPhrase(area);
   const title = `Société de nettoyage ${phrase} – Devis gratuit`;
-  const description = `Vitres, bureaux, logements et fin de chantier ${phrase}. Choisissez votre prestation et demandez un devis gratuit à EMAS.`;
+  const description = buildLocalDescription('Nettoyage de vitres, bureaux et logements, et remise en état après travaux', phrase);
   const nearby = localAreas.filter((other) => other !== area && other.group === area.group);
 
   return (

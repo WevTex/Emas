@@ -13,6 +13,8 @@ import { SITE_URL, toAbsoluteUrl } from './seo/site';
 import { serializeStructuredData, StructuredDataContext } from './seo/structuredData';
 
 const outputDirectory = resolve('dist');
+const publicDirectory = resolve('public');
+const lastModified = '2026-12-05';
 const publicPaths = [
   ...publicPages.map(({ path }) => path),
   ...localAreas.map(({ slug }) => `/zones/${slug}`),
@@ -22,15 +24,32 @@ const publicPaths = [
     .flatMap(({ slug }) => localAreas.map((area) => localServicePath(slug, area.slug)))
 ];
 
+function sitemapPriority(path) {
+  if (path === '/') return '1.0';
+  if (['/ar', '/services', '/services-entreprises', '/zones'].includes(path) || path.startsWith('/zones/')) return '0.9';
+  if (path.startsWith('/services/') || path.startsWith('/ar/services/')) return '0.8';
+  return '0.7';
+}
+
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...publicPaths.map((path) => `  <url><loc>${toAbsoluteUrl(path)}</loc></url>`),
-  '</urlset>'
+  ...publicPaths.map((path) => [
+    '  <url>',
+    `    <loc>${toAbsoluteUrl(path).replaceAll('&', '&amp;')}</loc>`,
+    `    <lastmod>${lastModified}</lastmod>`,
+    `    <priority>${sitemapPriority(path)}</priority>`,
+    '  </url>'
+  ].join('\n')),
+  '</urlset>',
+  ''
 ].join('\n');
 
-await writeFile(resolve(outputDirectory, 'sitemap.xml'), `${sitemap}\n`);
-await writeFile(resolve(outputDirectory, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+const robots = `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+await Promise.all([publicDirectory, outputDirectory].flatMap((directory) => [
+  writeFile(resolve(directory, 'sitemap.xml'), sitemap),
+  writeFile(resolve(directory, 'robots.txt'), robots)
+]));
 
 // The GitHub Pages mirror navigates with hash URLs and shares the production canonicals.
 if (!process.env.GITHUB_ACTIONS || process.env.VERCEL) {

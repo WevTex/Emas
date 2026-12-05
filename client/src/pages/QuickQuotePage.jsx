@@ -5,7 +5,7 @@ import { localAreas } from '../data/localServiceAreas';
 import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schemas';
 
 const title = 'Devis gratuit de nettoyage à Casablanca';
-const description = 'Demandez un devis EMAS selon le service, la surface et votre quartier à Casablanca ou aux environs.';
+const description = 'Demandez un devis gratuit pour votre nettoyage à Casablanca et aux environs. Indiquez la prestation, votre quartier et la surface à nettoyer.';
 const path = '/devis-gratuit';
 
 export default function QuickQuotePage() {

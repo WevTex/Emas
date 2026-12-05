@@ -32,7 +32,7 @@ function FleetPage() {
       />
       <section className="inner-hero inner-hero-fleet">
         <div className="container">
-          <h1>Équipes, matériel et zones d’intervention</h1>
+          <h1>Équipes, matériel de nettoyage et zones d’intervention</h1>
           <p>Agents formes, superviseurs, machines et produits adaptes pour des interventions propres et fiables.</p>
         </div>
       </section>

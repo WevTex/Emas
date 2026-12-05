@@ -37,7 +37,7 @@ function GalleryPage() {
       />
       <section className="inner-hero inner-hero-gallery">
         <div className="container">
-          <h1>Galerie et Interventions</h1>
+          <h1>Galerie des interventions de nettoyage EMAS</h1>
           <p>Exemples de prestations de nettoyage, d’entretien, de remise en état et de désinfection assurées par EMAS.</p>
         </div>
       </section>

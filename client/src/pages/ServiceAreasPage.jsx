@@ -7,7 +7,7 @@ import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schemas';
 
 const path = '/zones';
 const title = 'Zones d’intervention du nettoyage à Casablanca et au Maroc';
-const description = 'Choisissez un quartier de Casablanca, une commune voisine ou le Maroc, puis consultez les services de nettoyage EMAS pour cette zone.';
+const description = 'Trouvez les services de nettoyage EMAS dans votre quartier de Casablanca ou votre commune. Comparez les prestations locales et demandez un devis.';
 const services = detailedServices.filter(({ slug }) => Object.hasOwn(localServiceProfiles, slug));
 
 export default function ServiceAreasPage() {
@@ -24,7 +24,7 @@ export default function ServiceAreasPage() {
       />
       <section className="inner-hero">
         <div className="container">
-          <h1>Zones d’intervention</h1>
+          <h1>Zones d’intervention de nettoyage</h1>
           <p>Choisissez votre quartier ou votre commune pour voir les prestations et demander un devis.</p>
         </div>
       </section>

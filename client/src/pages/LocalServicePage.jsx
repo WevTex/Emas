@@ -7,6 +7,7 @@ import { localServicePhotos } from '../data/localServicePhotos';
 import { localAdviceOverrides, localServiceProfiles } from '../data/localServiceProfiles';
 import { detailedServices, getServiceBySlug } from '../data/servicesData';
 import { buildBreadcrumbSchema, buildServiceSchema, buildWebPageSchema } from '../seo/schemas';
+import { buildLocalDescription } from '../seo/localDescription';
 import { responsiveImage } from '../utils/resolveMediaPath';
 import NotFoundPage from './NotFoundPage';
 
@@ -27,7 +28,7 @@ function LocalServicePage() {
   const path = localServicePath(service.slug, area.slug);
   const areaPhrase = localAreaPhrase(area);
   const name = `${profile.label} ${areaPhrase}`;
-  const description = `${profile.searchSummary} ${areaPhrase}. Préparez votre devis EMAS selon l’accès et les surfaces à traiter.`;
+  const description = buildLocalDescription(profile.searchSummary, areaPhrase);
   const breadcrumbs = [
     { name: 'Accueil', path: '/' },
     { name: 'Services', path: '/services' },

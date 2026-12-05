@@ -571,7 +571,7 @@ export const detailedServices = [
     badge: 'Ménage ponctuel ou régulier',
     icon: 'bi-house-heart-fill',
     seoTitle: 'Femme de ménage à domicile à Casablanca',
-    seoDescription: 'Besoin d’une femme de ménage à Casablanca ? EMAS organise le ménage ponctuel ou régulier de votre maison, villa ou appartement. Demandez un devis selon vos besoins.',
+    seoDescription: 'Trouvez une femme de ménage à Casablanca avec EMAS. Entretien ponctuel ou régulier pour votre maison, villa ou appartement. Demandez votre devis.',
     quoteGuidance: {
       title: 'Prix et devis pour une femme de ménage à Casablanca',
       description: 'Pour connaître le tarif d’un passage de quelques heures ou à la journée, indiquez votre secteur, le nombre de pièces, les tâches et la fréquence souhaitée. EMAS confirme le prix et la disponibilité selon la demande.',

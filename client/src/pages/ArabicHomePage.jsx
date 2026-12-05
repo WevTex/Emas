@@ -8,7 +8,7 @@ import { buildFaqSchema, buildWebPageSchema } from '../seo/schemas';
 const language = 'ar-MA';
 const path = homeLocales[language];
 const title = 'شركة تنظيف بالدار البيضاء';
-const description = 'إيماس شركة نظافة بالدار البيضاء وضواحيها. تنظيف المنازل والمكاتب والمحلات والزجاج وبعد الأشغال. اطلب عرض سعر حسب المساحة والحي.';
+const description = 'إيماس شركة نظافة بالدار البيضاء وضواحيها. تنظيف المنازل والمكاتب والمحلات والزجاج وبعد الأشغال. اطلب عرض سعر حسب المساحة والحي عبر الهاتف أو واتساب.';
 
 const services = [
   ['femme-de-menage', 'عاملة نظافة منزلية', 'تنظيف الشقق والفيلات بزيارة واحدة أو بشكل منتظم حسب حاجتك.'],
