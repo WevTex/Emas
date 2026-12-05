@@ -5,6 +5,10 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#04508d" />
+    <title data-prerendered-head>Société de nettoyage à Casablanca et au Maroc | EMAS Nettoyage</title>
+    <meta data-prerendered-head name="description" content="EMAS, entreprise de nettoyage à Casablanca et environs. Ménage à domicile, entretien de bureaux, vitres et fin de chantier. Demandez votre devis." />
+    <link data-home-preload rel="preload" as="image" href="%BASE_URL%hero-mobile.webp" media="(max-width: 767.98px)" fetchpriority="high" />
+    <link data-home-preload rel="preload" as="image" href="%BASE_URL%hero.webp" media="(min-width: 768px)" fetchpriority="high" />
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
     <link rel="icon" type="image/png" sizes="96x96" href="/emas-tab-logo.png" />
     <link rel="apple-touch-icon" href="/logo.png" />
@@ -33,7 +37,16 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- app-fallback -->
+      <main>
+        <h1>Société de nettoyage à Casablanca</h1>
+        <p>EMAS Nettoyage intervient à domicile et en entreprise pour l’entretien des bureaux, le nettoyage des vitres et la remise en état après travaux.</p>
+        <a href="https://emas.ma/services">Voir les services</a>
+        <a href="https://emas.ma/devis-gratuit">Demander un devis gratuit</a>
+      </main>
+      <!-- /app-fallback -->
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

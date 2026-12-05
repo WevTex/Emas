@@ -182,8 +182,9 @@ function ServiceDetailPage() {
                     {...responsiveImage(service.images[activeImgIndex] || service.images[0], '', '(max-width: 991px) 92vw, 460px')}
                     alt={`${service.title} - Photo ${activeImgIndex + 1}`}
                     className="service-detail-main-img"
+                    loading="eager"
                     fetchPriority="high"
-                    decoding="async"
+                    decoding="sync"
                   />
                   <div className="service-detail-badge-count">
                     {activeImgIndex + 1} / {service.images.length} Photos

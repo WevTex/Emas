@@ -161,10 +161,6 @@ function HomePage() {
 
   return (
     <>
-      <link rel="preload" as="image" href={resolvedHeroImage} media={mobileHeroImage === resolvedHeroImage ? undefined : '(min-width: 768px)'} fetchPriority="high" />
-      {mobileHeroImage !== resolvedHeroImage && (
-        <link rel="preload" as="image" href={mobileHeroImage} media="(max-width: 767.98px)" fetchPriority="high" />
-      )}
       <Seo
         title={frenchHomeTitle}
         description={frenchHomeDescription}
@@ -186,7 +182,7 @@ function HomePage() {
       <section className="hero-section">
         <picture>
           <source media="(max-width: 767.98px)" srcSet={heroBgIndex === 0 ? mobileHeroImage : activeHeroImage.src} />
-          <img src={activeHeroImage.src} alt={activeHeroImage.alt} className="hero-background" fetchPriority="high" decoding="async" />
+          <img src={activeHeroImage.src} alt={activeHeroImage.alt} className="hero-background" loading="eager" decoding="sync" fetchPriority="high" />
         </picture>
         <div className="hero-overlay" />
 

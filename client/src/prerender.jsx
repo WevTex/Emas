@@ -51,34 +51,42 @@ await Promise.all([publicDirectory, outputDirectory].flatMap((directory) => [
   writeFile(resolve(directory, 'robots.txt'), robots)
 ]));
 
-// The GitHub Pages mirror navigates with hash URLs and shares the production canonicals.
-if (!process.env.GITHUB_ACTIONS || process.env.VERCEL) {
-  const template = await readFile(resolve(outputDirectory, 'index.html'), 'utf8');
+// The hash-routed mirror serves the semantic fallback with relative asset URLs.
+const renderPaths = process.env.GITHUB_ACTIONS && !process.env.VERCEL
+  ? []
+  : [...publicPaths, '/admin', '/404'];
+const template = (await readFile(resolve(outputDirectory, 'index.html'), 'utf8'))
+  .replace(/<title\b[^>]*data-prerendered-head[^>]*>[^<]*<\/title>/, '')
+  .replace(/<meta\b[^>]*data-prerendered-head[^>]*>/, '');
+const fallbackRoot = /<div id="root">\s*<!-- app-fallback -->[\s\S]*?<!-- \/app-fallback -->\s*<\/div>/;
+if (!fallbackRoot.test(template)) throw new Error('Missing app fallback in index.html');
 
-  for (const path of [...publicPaths, '/admin', '/404']) {
-    const language = publicPages.find((page) => page.path === path)?.language || 'fr';
-    const schemas = [];
-    const markup = renderToString(
-      <StructuredDataContext.Provider value={schemas}>
-        {path === '/admin' && <Seo title="Connexion Admin" description="Connexion admin EMAS." noindex />}
-        <div id="root" data-prerendered={path}>
-          {path !== '/admin' && <App router={StaticRouter} location={path} />}
-        </div>
-      </StructuredDataContext.Provider>
-    );
-    const contentStart = markup.indexOf('<div id="root"');
-    const head = markup.slice(0, contentStart).replace(/<(title|link|meta)(?=[\s>])/g, '<$1 data-prerendered-head=""');
-    const jsonLd = schemas.map((item) => `<script data-seo-schema type="application/ld+json">${serializeStructuredData(item)}</script>`).join('\n');
-    const content = markup.slice(contentStart);
-    const html = template
-      .replace('<html lang="fr">', `<html lang="${language}">`)
-      .replace('</head>', () => `${head}\n${jsonLd}\n  </head>`)
-      .replace('<div id="root"></div>', () => content);
-    const pageFile = resolve(outputDirectory, path === '/' ? 'index.html' : `${path.slice(1)}.html`);
+for (const path of renderPaths) {
+  const language = publicPages.find((page) => page.path === path)?.language || 'fr';
+  const schemas = [];
+  const markup = renderToString(
+    <StructuredDataContext.Provider value={schemas}>
+      {path === '/admin' && <Seo title="Connexion Admin" description="Connexion admin EMAS." noindex />}
+      <div id="root" data-prerendered={path}>
+        {path !== '/admin' && <App router={StaticRouter} location={path} />}
+      </div>
+    </StructuredDataContext.Provider>
+  );
+  const contentStart = markup.indexOf('<div id="root"');
+  const head = markup.slice(0, contentStart).replace(/<(title|link|meta)(?=[\s>])/g, '<$1 data-prerendered-head=""');
+  const jsonLd = schemas.map((item) => `<script data-seo-schema type="application/ld+json">${serializeStructuredData(item)}</script>`).join('\n');
+  const content = markup.slice(contentStart);
+  const pageTemplate = path === '/' ? template : template.replace(/<link\b[^>]*\bdata-home-preload\b[^>]*>/g, '');
+  const html = pageTemplate
+    .replace('<html lang="fr">', `<html lang="${language}">`)
+    .replace('</head>', () => `${head}\n${jsonLd}\n  </head>`)
+    .replace(fallbackRoot, () => content);
+  const pageFile = resolve(outputDirectory, path === '/' ? 'index.html' : `${path.slice(1)}.html`);
 
-    await mkdir(dirname(pageFile), { recursive: true });
-    await writeFile(pageFile, html);
-  }
+  await mkdir(dirname(pageFile), { recursive: true });
+  await writeFile(pageFile, html);
+}
 
-  console.log(`Prerendered ${publicPaths.length} public pages for ${SITE_URL}.`);
+if (renderPaths.length) {
+  console.log(`Prerendered ${renderPaths.length} pages for ${SITE_URL}.`);
 }

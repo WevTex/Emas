@@ -123,8 +123,9 @@ function LocalServicePage() {
                 alt={heroAlt}
                 width="600"
                 height="450"
+                loading="eager"
                 fetchPriority="high"
-                decoding="async"
+                decoding="sync"
               />
             </div>
           </div>

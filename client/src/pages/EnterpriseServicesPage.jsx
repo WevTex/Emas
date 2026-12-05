@@ -254,8 +254,9 @@ function EnterpriseServicesPage() {
                 <div className="service-detail-img-container" style={{ height: '360px' }}>
                   <img
                     {...responsiveImage('/services/bureaux-1.webp', '', '(max-width: 991px) 92vw, 460px')}
+                    loading="eager"
                     fetchPriority="high"
-                    decoding="async"
+                    decoding="sync"
                     alt="Nettoyage bureaux et sièges d'entreprises"
                     className="service-detail-main-img"
                   />
