@@ -4,12 +4,12 @@ import { localAreas, serviceAreaGroups } from '../data/localServiceAreas';
 import { detailedServices } from '../data/servicesData';
 import { contactLinks } from '../utils/contactLinks';
 
-export default function QuickQuoteForm({ initialArea = '' }) {
+export default function QuickQuoteForm({ initialArea = '', initialService = '' }) {
   const { content, apiBaseUrl } = useSiteData();
   const prefix = useId();
   const phoneField = useRef(null);
   const submitting = useRef(false);
-  const [service, setService] = useState('');
+  const [service, setService] = useState(initialService);
   const [area, setArea] = useState(initialArea);
   const [surface, setSurface] = useState('');
   const [phone, setPhone] = useState('');

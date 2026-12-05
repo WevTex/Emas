@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
+import { Breadcrumbs, QuoteActions } from '../components/LocalPageSections';
 import ServiceCardImage from '../components/ServiceCardImage';
-import { buildBreadcrumbSchema, buildFaqSchema, buildWebPageSchema } from '../seo/schemas';
+import { buildBreadcrumbSchema, buildFaqSchema, buildOrganizationSchema, buildWebPageSchema } from '../seo/schemas';
 import { getServiceSlug } from '../data/servicesData';
 import { responsiveImage } from '../utils/resolveMediaPath';
 
@@ -12,6 +13,7 @@ const faqs = [
   { q: 'Pouvez-vous assurer un contrat regulier ?', a: 'Oui, nous mettons en place un planning d entretien pour bureaux, syndics, commerces et residences.' },
   { q: 'Apportez-vous le materiel et les produits ?', a: 'Oui, nos equipes peuvent venir avec les produits, machines et accessoires adaptes au type de surface.' }
 ];
+const breadcrumbs = [{ name: 'Accueil', path: '/' }, { name: 'Services', path: '/services' }];
 
 function ServicesPage() {
   const { content } = useSiteData();
@@ -25,24 +27,24 @@ function ServicesPage() {
         image={content.hero.backgroundImage}
         keywords="femme de ménage, service nettoyage, nettoyage domicile, nettoyage bureaux, nettoyage fin de chantier, vitres, tapis, canapes, desinfection"
         structuredData={[
+          buildOrganizationSchema(content),
           buildWebPageSchema({
             name: 'Services EMAS Nettoyage',
             path: '/services',
             description: 'Catalogue complet des services EMAS Nettoyage.'
           }),
-          buildBreadcrumbSchema([
-            { name: 'Accueil', path: '/' },
-            { name: 'Services', path: '/services' }
-          ]),
+          buildBreadcrumbSchema(breadcrumbs),
           buildFaqSchema(faqs)
         ]}
       />
 
       <section className="inner-hero">
         <div className="container">
+          <Breadcrumbs items={breadcrumbs} />
           <h1>Services de nettoyage professionnel au Maroc</h1>
           <p>Des prestations propres, rapides et structurees pour domicile, entreprise, chantier et evenement.</p>
           <Link to="/zones" className="btn btn-outline-light fw-semibold">Choisir mon quartier ou ma commune</Link>
+          <div className="mt-3"><QuoteActions dark /></div>
         </div>
       </section>
 

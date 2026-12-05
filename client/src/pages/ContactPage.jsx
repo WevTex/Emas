@@ -152,7 +152,7 @@ function ContactPage() {
             Contactez EMAS Nettoyage & Demandez Votre Devis
           </h1>
           <p className="service-hero-desc mb-0">
-            Une question, une estimation de tarif ou une urgence de nettoyage ? 
+            Une question, une demande de devis ou une urgence de nettoyage ?
             Remplissez notre formulaire ou joignez-nous directement par téléphone et WhatsApp.
           </p>
         </div>

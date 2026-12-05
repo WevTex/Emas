@@ -17,11 +17,12 @@ const app = (
 );
 
 const { hostname, pathname, hash, search } = window.location;
-const activePath = isGitHubPages(hostname) ? hash.slice(1).split('?')[0] : pathname;
+const [activePath, query] = isGitHubPages(hostname) ? hash.slice(1).split('?') : [pathname, search];
 const normalizedPath = activePath.replace(/\/+$/, '') || '/';
-const hasPrefilledZone = normalizedPath === '/devis-gratuit' && new URLSearchParams(search).has('zone');
+const quoteParams = new URLSearchParams(query);
+const hasPrefilledQuote = normalizedPath === '/devis-gratuit' && (quoteParams.has('zone') || quoteParams.has('service'));
 
-if (root.hasChildNodes() && root.dataset.prerendered === normalizedPath && !hasPrefilledZone) {
+if (root.hasChildNodes() && root.dataset.prerendered === normalizedPath && !hasPrefilledQuote) {
   ReactDOM.hydrateRoot(root, app);
 } else {
   // Deep links and query-prefilled forms can differ from the static HTML.

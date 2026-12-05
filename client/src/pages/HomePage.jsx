@@ -16,7 +16,7 @@ import {
 } from '../seo/schemas';
 
 const homeFaqs = [
-  { q: 'Combien coûte une prestation de nettoyage à Casablanca ?', a: 'Le tarif dépend du type de nettoyage, de la surface, de son état, de l’accès et de la fréquence souhaitée. Pour comparer les prix, vérifiez que les devis couvrent les mêmes tâches et précisent le matériel, les consommables et les éventuels frais de déplacement.' },
+  { q: 'Que faut-il indiquer pour un devis de nettoyage à Casablanca ?', a: 'Indiquez le type de nettoyage, la surface, son état, l’accès et la fréquence souhaitée. Ajoutez si possible quelques photos et précisez les pièces ou les tâches prioritaires.' },
   { q: 'Comment obtenir un devis de nettoyage ?', a: 'Indiquez votre quartier ou votre commune, le type de local, la surface, les tâches prioritaires et la date souhaitée. Ajoutez des photos si des taches, des résidus de chantier ou des vitrages difficiles d’accès doivent être évalués.' },
   { q: 'Comment trouver une société de nettoyage près de chez moi ?', a: 'Vérifiez d’abord si le prestataire intervient dans votre quartier ou votre commune. Demandez-lui de détailler les surfaces à traiter, la fréquence, les produits prévus et la personne à contacter pour le suivi.' },
   { q: 'Puis-je demander un nettoyage urgent à Casablanca ?', a: 'Appelez EMAS avec l’adresse, la nature de l’intervention et l’heure limite. Nous vous indiquons les créneaux disponibles selon votre secteur et le matériel nécessaire.' },
@@ -300,7 +300,7 @@ function HomePage() {
           <div className="text-center mt-5">
             <Link to="/services" className="btn btn-emergency btn-lg px-5 py-3 shadow-sm rounded-pill fw-bold">
               <i className="bi bi-grid-fill me-2" />
-              Découvrir Tous Nos Services & Tarifs
+              Découvrir tous nos services
             </Link>
           </div>
         </div>
@@ -565,7 +565,7 @@ function HomePage() {
 
       <section className="section light-area">
         <div className="container">
-          <h2 className="section-title">Prix, devis et disponibilité du nettoyage</h2>
+          <h2 className="section-title">Devis et disponibilité du nettoyage</h2>
           <div className="row g-3 mt-2">
             <div className="col-md-6">
               {leftFaqs.map((item, idx) => {

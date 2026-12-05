@@ -2,31 +2,31 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getServiceBySlug, detailedServices } from '../data/servicesData';
 import { serviceLocales } from '../data/serviceLocales';
-import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
+import { Breadcrumbs, InterventionSteps, LocalFaq, QuoteActions } from '../components/LocalPageSections';
 import ServiceAreaLinks from '../components/ServiceAreaLinks';
 import { localAreas, localServicePath, serviceAreaGroups } from '../data/localServiceAreas';
 import { localServiceProfiles } from '../data/localServiceProfiles';
+import { serviceEditorial } from '../data/serviceEditorial';
 import NotFoundPage from './NotFoundPage';
 import { responsiveImage } from '../utils/resolveMediaPath';
+import { contactLinks, QUOTE_PHONE, quoteMessage } from '../utils/contactLinks';
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
+  buildOrganizationSchema,
   buildServiceSchema,
   buildWebPageSchema
 } from '../seo/schemas';
 
 function ServiceDetailPage() {
   const { slug } = useParams();
-  const { content } = useSiteData();
   const [activeImgIndex, setActiveImgIndex] = useState(0);
-  const [openFaq, setOpenFaq] = useState(0);
   const [selectedArea, setSelectedArea] = useState('');
 
   useEffect(() => {
     window.scrollTo(0, 0);
     setActiveImgIndex(0);
-    setOpenFaq(0);
     setSelectedArea('');
   }, [slug]);
 
@@ -36,9 +36,11 @@ function ServiceDetailPage() {
     return <NotFoundPage />;
   }
 
-  const phoneDigits = (content?.phone || '+212 725 57 25 50').replace(/[^\d+]/g, '');
-  const whatsappDigits = (content?.phone || '+212 725 57 25 50').replace(/\D/g, '');
   const localProfile = localServiceProfiles[service.slug];
+  const serviceLabel = localProfile?.label ?? service.title;
+  const editorial = serviceEditorial[slug];
+  const { whatsapp } = contactLinks(QUOTE_PHONE);
+  const whatsappUrl = whatsapp(quoteMessage(undefined, serviceLabel));
   const quoteAreaGroups = localProfile
     ? serviceAreaGroups.map(({ label, areas }) => ({ label, names: areas.map(({ name }) => name) }))
     : service.quoteGuidance.areas;
@@ -64,6 +66,20 @@ function ServiceDetailPage() {
     : detailedServices.filter((item) => item.slug !== service.slug);
   const servicePath = `/services/${service.slug}`;
   const alternates = serviceLocales[service.slug];
+  const breadcrumbs = [
+    { name: 'Accueil', path: '/' },
+    { name: 'Casablanca', path: '/zones/casablanca' },
+    { name: serviceLabel, path: servicePath }
+  ];
+  const faqs = [{
+    q: `Un créneau rapide est-il possible à Casablanca pour « ${serviceLabel} » ?`,
+    a: `Appelez avec l’adresse, les horaires et l’échéance. Pour préparer cette prestation, indiquez aussi les éléments suivants : ${localProfile.quote[0].toLocaleLowerCase('fr')}. EMAS vérifie les accès, le matériel et le premier créneau disponible.`
+  }, ...service.faqs.slice(0, 3), ...(editorial?.faq ? [editorial.faq] : [])];
+  const steps = service.process.slice(0, 3).map((step, index) =>
+    index === 2 && service.process.length > 3
+      ? { ...step, desc: `${step.desc} ${service.process[3].desc}` }
+      : step
+  );
 
   const prevImage = () => {
     setActiveImgIndex((prev) => (prev - 1 + service.images.length) % service.images.length);
@@ -74,7 +90,7 @@ function ServiceDetailPage() {
   };
 
   return (
-    <div className="service-detail-wrapper">
+    <main className="service-detail-wrapper">
       <Seo
         title={localProfile?.label || service.seoTitle}
         description={service.seoDescription}
@@ -83,16 +99,13 @@ function ServiceDetailPage() {
         alternates={alternates}
         image={service.images[0]}
         structuredData={[
+          buildOrganizationSchema(),
           buildWebPageSchema({
             name: service.title,
             path: `/services/${service.slug}`,
             description: service.seoDescription
           }),
-          buildBreadcrumbSchema([
-            { name: 'Accueil', path: '/' },
-            { name: 'Services', path: '/services' },
-            { name: service.title, path: `/services/${service.slug}` }
-          ]),
+          buildBreadcrumbSchema(breadcrumbs),
           buildServiceSchema({
             name: service.title,
             description: service.seoDescription,
@@ -100,27 +113,14 @@ function ServiceDetailPage() {
             image: service.images[0],
             serviceType: service.title
           }),
-          buildFaqSchema(service.faqs)
+          buildFaqSchema(faqs)
         ]}
       />
 
       {/* Hero Header */}
       <section className="service-detail-hero">
         <div className="container">
-          {/* Breadcrumb */}
-          <nav aria-label="breadcrumb" className="service-breadcrumb mb-3">
-            <ol className="breadcrumb mb-0">
-              <li className="breadcrumb-item">
-                <Link to="/"><i className="bi bi-house-door-fill me-1" aria-hidden="true" /> Page d’accueil</Link>
-              </li>
-              <li className="breadcrumb-item">
-                <Link to="/services">Prestations de nettoyage</Link>
-              </li>
-              <li className="breadcrumb-item active" aria-current="page">
-                {service.title}
-              </li>
-            </ol>
-          </nav>
+          <Breadcrumbs items={breadcrumbs} />
           {alternates && (
             <Link className="btn btn-sm btn-outline-primary mb-3" to={alternates['ar-MA']} lang="ar-MA" hrefLang="ar-MA">
               العربية
@@ -133,7 +133,7 @@ function ServiceDetailPage() {
                 <i className={`bi ${service.icon} me-1`} /> {service.badge}
               </span>
               <h1 className="service-hero-title mb-3">{service.heroTitle}</h1>
-              <p className="service-hero-desc mb-4">{service.shortDescription}</p>
+              <p className="service-hero-desc mb-4" data-editorial="intro">{service.shortDescription}</p>
 
               {/* Action buttons */}
               <div className="service-hero-actions d-flex flex-wrap gap-2 mb-4">
@@ -145,22 +145,7 @@ function ServiceDetailPage() {
                   <i className="bi bi-file-earmark-text-fill me-2" />
                   Demander un Devis Gratuit
                 </button>
-                <a
-                  href={`tel:${phoneDigits}`}
-                  className="btn btn-outline-light btn-lg px-4 py-3 fw-bold rounded-pill"
-                >
-                  <i className="bi bi-telephone-fill me-2 text-primary" />
-                  07 25 57 25 50
-                </a>
-                <a
-                  href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent(`Bonjour, je souhaite un devis pour votre service de ${service.title}.`)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-success btn-lg px-4 py-3 fw-bold rounded-pill"
-                >
-                  <i className="bi bi-whatsapp me-2" />
-                  WhatsApp Direct
-                </a>
+                <QuoteActions service={serviceLabel} dark />
               </div>
 
               {/* Key Highlights */}
@@ -238,11 +223,11 @@ function ServiceDetailPage() {
                 EXCELLENCE & SAVOIR-FAIRE
               </span>
               <h2 className="section-title text-start mb-3">En Savoir Plus sur Notre Prestation de {service.title}</h2>
-              <div className="service-long-description">
+              <div className="service-long-description" data-editorial="services">
                 <p className="lead" style={{ color: '#2d3748', lineHeight: 1.8 }}>
                   {service.detailedOverview}
                 </p>
-                {service.overviewSections?.map(({ title, text }) => (
+                {[...(service.overviewSections ?? []), ...(editorial?.sections ?? [])].map(({ title, text }) => (
                   <div key={title} className="mt-4">
                     <h3 className="h5 fw-bold">{title}</h3>
                     <p>{text}</p>
@@ -254,7 +239,7 @@ function ServiceDetailPage() {
               <div className="service-quote-box p-4 rounded-4 shadow-sm text-center" style={{ background: 'linear-gradient(135deg, #f0f9ff 0%, #e6f4fe 100%)', border: '1.5px solid #bae3ff' }}>
                 <i className="bi bi-file-earmark-text text-primary" style={{ fontSize: '3rem' }} />
                 <h3 className="h4 fw-bold mt-2 mb-2" style={{ color: '#04508d' }}>{service.quoteGuidance.title}</h3>
-                <p className="small text-muted mb-4">
+                <p className="small text-muted mb-4" data-editorial="quote">
                   {service.quoteGuidance.description}
                 </p>
                 {quoteAreaGroups && (
@@ -294,16 +279,13 @@ function ServiceDetailPage() {
       </section>
 
       {/* Checklist - Ce que comprend notre prestation */}
-      <section className="section py-5" style={{ background: '#f8fafc' }}>
+      <section className="section py-5" style={{ background: '#f8fafc' }} data-editorial="checklist">
         <div className="container">
           <div className="text-center mb-5">
             <span className="badge px-3 py-2 rounded-pill mb-2" style={{ background: '#e1f2ff', color: '#04508d', fontWeight: 700 }}>
               DÉTAILS DES OPÉRATIONS
             </span>
             <h2 className="section-title">Ce Que Comprend Notre Prestation</h2>
-            <p className="section-copy mx-auto" style={{ maxWidth: '650px' }}>
-              Une prise en charge méthodique et complète pour un résultat irréprochable jusque dans les moindres recoins.
-            </p>
           </div>
 
           <div className="row g-4">
@@ -325,7 +307,7 @@ function ServiceDetailPage() {
       </section>
 
       {/* Equipment used */}
-      <section className="section bg-white py-5" hidden={service.equipment.length === 0}>
+      <section className="section bg-white py-5" data-editorial="standards">
         <div className="container">
           <div className="text-center mb-5">
             <span className="badge px-3 py-2 rounded-pill mb-2" style={{ background: '#e1f2ff', color: '#04508d', fontWeight: 700 }}>
@@ -333,7 +315,7 @@ function ServiceDetailPage() {
             </span>
             <h2 className="section-title">Nos Équipements & Matériel Dédié</h2>
             <p className="section-copy mx-auto" style={{ maxWidth: '650px' }}>
-              Nous investissons dans des machines de pointe pour assurer une efficacité maximale et préserver vos installations.
+              {editorial?.standards ?? 'Nous choisissons le matériel selon le support et les contraintes du site. Un essai localisé aide à protéger les finitions fragiles, à doser les produits et à limiter l’eau utilisée. Signalez les traitements déjà appliqués, les consignes du fabricant et les zones qui doivent rester ouvertes pendant le nettoyage.'}
             </p>
           </div>
 
@@ -353,74 +335,15 @@ function ServiceDetailPage() {
         </div>
       </section>
 
-      {/* Process 4 Steps */}
-      <section className="section py-5" style={{ background: '#f8fafc' }}>
-        <div className="container">
-          <div className="text-center mb-5">
-            <span className="badge px-3 py-2 rounded-pill mb-2" style={{ background: '#e1f2ff', color: '#04508d', fontWeight: 700 }}>
-              MÉTHODOLOGIE ÉPROUVÉE
-            </span>
-            <h2 className="section-title">Notre Processus d'Intervention en 4 Étapes</h2>
-            <p className="section-copy mx-auto" style={{ maxWidth: '650px' }}>
-              Une organisation claire de votre première prise de contact jusqu'à la validation finale.
-            </p>
-          </div>
-
-          <div className="row g-4">
-            {service.process.map((p, idx) => (
-              <div className="col-md-6 col-lg-3" key={idx}>
-                <div className="service-process-card h-100">
-                  <div className="process-step-num">{p.step}</div>
-                  <h3 className="h5 fw-bold mb-2">{p.title}</h3>
-                  <p className="small text-muted mb-0">{p.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Accordion */}
-      <section className="section bg-white py-5">
-        <div className="container" style={{ maxWidth: '850px' }}>
-          <div className="text-center mb-5">
-            <span className="badge px-3 py-2 rounded-pill mb-2" style={{ background: '#e1f2ff', color: '#04508d', fontWeight: 700 }}>
-              RÉPONSES À VOS QUESTIONS
-            </span>
-            <h2 className="section-title">Foire Aux Questions : {service.title}</h2>
-          </div>
-
-          <div className="accordion service-faq-accordion" id="serviceFaqAccordion">
-            {service.faqs.map((faq, idx) => (
-              <div className="accordion-item mb-3 border rounded-3 overflow-hidden shadow-sm" key={idx}>
-                <h3 className="accordion-header">
-                  <button
-                    className={`accordion-button fw-bold ${openFaq === idx ? '' : 'collapsed'}`}
-                    type="button"
-                    onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
-                    style={{ background: openFaq === idx ? '#f0f9ff' : '#ffffff', color: '#04508d' }}
-                  >
-                    <i className="bi bi-question-circle me-2 text-primary" />
-                    {faq.q}
-                  </button>
-                </h3>
-                <div className={`accordion-collapse collapse ${openFaq === idx ? 'show' : ''}`}>
-                  <div className="accordion-body text-secondary" style={{ lineHeight: 1.7 }}>
-                    {faq.a}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <InterventionSteps title="Notre intervention en trois étapes" steps={steps} />
+      <LocalFaq title={`Questions sur la prestation « ${serviceLabel} »`} items={faqs} />
 
       {/* CTA Box */}
       <section className="section cta-band text-center text-white py-5">
         <div className="container">
           <h2 className="fw-bold mb-3">Besoin d'un devis rapide pour {service.title} ?</h2>
           <p className="lead mb-4 mx-auto" style={{ maxWidth: '650px' }}>
-            Contactez EMAS Nettoyage dès maintenant. Nous vous répondons en moins d'une heure avec une estimation claire et sans engagement.
+            Contactez EMAS Nettoyage avec votre adresse et l’échéance souhaitée pour vérifier les créneaux et recevoir un devis sans engagement.
           </p>
           <div className="d-flex flex-wrap justify-content-center gap-3">
             <button
@@ -433,7 +356,7 @@ function ServiceDetailPage() {
               Réserver / Demander un Devis
             </button>
             <a
-              href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent(`Bonjour, je souhaite un devis pour ${service.title}.`)}`}
+              href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
               className="btn btn-success btn-lg px-4 py-3 fw-bold rounded-pill shadow"
@@ -493,7 +416,7 @@ function ServiceDetailPage() {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
 

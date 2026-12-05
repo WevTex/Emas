@@ -1,14 +1,16 @@
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
+import { Breadcrumbs, QuoteActions } from '../components/LocalPageSections';
 import { localServicePath, serviceAreaGroups } from '../data/localServiceAreas';
 import { localServiceProfiles } from '../data/localServiceProfiles';
 import { detailedServices } from '../data/servicesData';
-import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schemas';
+import { buildBreadcrumbSchema, buildOrganizationSchema, buildWebPageSchema } from '../seo/schemas';
 
 const path = '/zones';
 const title = 'Zones d’intervention du nettoyage à Casablanca et au Maroc';
 const description = 'Trouvez les services de nettoyage EMAS dans votre quartier de Casablanca ou votre commune. Comparez les prestations locales et demandez un devis.';
 const services = detailedServices.filter(({ slug }) => Object.hasOwn(localServiceProfiles, slug));
+const breadcrumbs = [{ name: 'Accueil', path: '/' }, { name: 'Zones d’intervention', path }];
 
 export default function ServiceAreasPage() {
   return (
@@ -18,14 +20,17 @@ export default function ServiceAreasPage() {
         description={description}
         path={path}
         structuredData={[
+          buildOrganizationSchema(),
           buildWebPageSchema({ name: title, description, path }),
-          buildBreadcrumbSchema([{ name: 'Accueil', path: '/' }, { name: 'Zones d’intervention', path }])
+          buildBreadcrumbSchema(breadcrumbs)
         ]}
       />
       <section className="inner-hero">
         <div className="container">
+          <Breadcrumbs items={breadcrumbs} />
           <h1>Zones d’intervention de nettoyage</h1>
           <p>Choisissez votre quartier ou votre commune pour voir les prestations et demander un devis.</p>
+          <QuoteActions dark />
         </div>
       </section>
       <div className="container py-4 py-lg-5">

@@ -1,5 +1,6 @@
 import { SITE_NAME, SITE_URL, toAbsoluteUrl } from './site';
 import { localAreas } from '../data/localServiceAreas';
+import { QUOTE_PHONE } from '../utils/contactLinks';
 
 const areaServed = localAreas.map(({ name, group }) => ({
   '@type': group === 'pays' ? 'Country' : 'Place',
@@ -8,13 +9,13 @@ const areaServed = localAreas.map(({ name, group }) => ({
 
 export const buildOrganizationSchema = (content) => ({
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
   '@id': `${SITE_URL}#organization`,
   name: content?.company || SITE_NAME,
   url: toAbsoluteUrl(),
   logo: toAbsoluteUrl('/logo.png'),
   image: toAbsoluteUrl(content?.hero?.backgroundImage || '/logo.png'),
-  telephone: content?.phone || '+212 725 57 25 50',
+  telephone: QUOTE_PHONE,
   email: content?.email || 'noureddinema03@gmail.com',
   areaServed
 });

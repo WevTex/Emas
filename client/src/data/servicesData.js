@@ -10,7 +10,7 @@ export const detailedServices = [
     seoTitle: 'Nettoyage de vitres et façades Casablanca',
     seoDescription: 'Lavage de vitrines de magasin, façades vitrées et vitres à domicile à Casablanca. Faites chiffrer un passage ou un contrat d’entretien avec EMAS.',
     quoteGuidance: {
-      title: 'Prix et devis de nettoyage de vitres à Casablanca',
+      title: 'Devis gratuit de nettoyage de vitres à Casablanca',
       description: 'Le devis dépend de la surface vitrée, de la hauteur, de l’accès aux deux faces et de la fréquence. Indiquez si le lavage doit inclure les rails ou les encadrements.',
       areas: [
         {
@@ -91,8 +91,8 @@ export const detailedServices = [
     seoTitle: 'Nettoyage canapé et tapis à Casablanca',
     seoDescription: 'Lavage de canapés, salons marocains, tapis, moquettes et matelas à Casablanca. Intervention à domicile selon le textile. Demandez un devis à EMAS.',
     quoteGuidance: {
-      title: 'Prix du nettoyage de canapé, tapis ou moquette à Casablanca',
-      description: 'Indiquez le nombre de places du canapé, les dimensions du matelas ou la surface du tapis ou de la moquette en m². Le tarif dépend aussi du revêtement, des taches et de l’accès.',
+      title: 'Devis de nettoyage de canapé, tapis ou moquette à Casablanca',
+      description: 'Indiquez le nombre de places du canapé, les dimensions du matelas ou la surface du tapis ou de la moquette en m². Précisez la matière, les taches et l’accès pour choisir le traitement.',
       areas: [
         {
           label: 'Casablanca',
@@ -173,8 +173,8 @@ export const detailedServices = [
     seoTitle: 'Grand ménage maison et villa Casablanca',
     seoDescription: 'Nettoyage en profondeur de maisons, appartements et villas à Casablanca. Grand ménage avant emménagement, après déménagement ou en fin de bail. Devis EMAS.',
     quoteGuidance: {
-      title: 'Prix et devis de grand ménage à Casablanca',
-      description: 'Le tarif dépend de la superficie, de l’état du logement et des tâches prévues. Indiquez si le logement est vide ou meublé, les pièces à nettoyer et les éventuels balcons, terrasses, vitres ou appareils à inclure.',
+      title: 'Devis gratuit de grand ménage à Casablanca',
+      description: 'Décrivez la superficie, l’état du logement et les tâches prévues. Indiquez si le logement est vide ou meublé, les pièces à nettoyer et les éventuels balcons, terrasses, vitres ou appareils à inclure.',
       areas: [
         {
           label: 'Casablanca',
@@ -251,8 +251,8 @@ export const detailedServices = [
     seoTitle: 'Nettoyage de fin de chantier à Casablanca',
     seoDescription: 'Remise en état après construction ou rénovation à Casablanca. Dépoussiérage, nettoyage des sols et des vitres, traitement des résidus. Devis EMAS.',
     quoteGuidance: {
-      title: 'Prix et devis de nettoyage après travaux à Casablanca',
-      description: 'Indiquez la surface en m², les revêtements, la quantité de résidus, les conditions d’accès et la date de livraison. Le tarif dépend aussi des tâches à prévoir, comme le décapage ou le lavage des vitres.',
+      title: 'Devis gratuit de nettoyage après travaux à Casablanca',
+      description: 'Indiquez la surface en m², les revêtements, la quantité de résidus, les conditions d’accès et la date de livraison. Indiquez les tâches à prévoir, comme le décapage ou le lavage des vitres.',
       areas: [
         {
           label: 'Casablanca',
@@ -334,8 +334,8 @@ export const detailedServices = [
     seoTitle: 'Cristallisation du marbre à Casablanca',
     seoDescription: 'Ponçage, polissage et cristallisation du marbre à Casablanca. Décapage, lustrage et entretien des sols selon le revêtement. Demandez un devis au m².',
     quoteGuidance: {
-      title: 'Prix au m² du ponçage et de la cristallisation du marbre',
-      description: 'Indiquez la surface en m² ou le nombre de marches, la matière du sol et l’état des rayures ou des taches. Le tarif dépend du traitement retenu, de l’accès et de la finition souhaitée.',
+      title: 'Devis de ponçage et de cristallisation du marbre',
+      description: 'Indiquez la surface en m² ou le nombre de marches, la matière du sol et l’état des rayures ou des taches. Précisez les accès et la finition souhaitée pour préparer le traitement.',
       areas: [
         {
           label: 'Casablanca',
@@ -415,8 +415,8 @@ export const detailedServices = [
     seoTitle: 'Nettoyage de bureaux et locaux à Casablanca',
     seoDescription: 'Nettoyage de bureaux, open spaces et locaux professionnels à Casablanca. Devis pour des passages ponctuels ou un contrat d’entretien régulier.',
     quoteGuidance: {
-      title: 'Prix et devis de nettoyage de bureaux à Casablanca',
-      description: 'Le tarif dépend de la surface en m², du nombre de postes et de sanitaires, des tâches, des horaires et de la fréquence. Précisez si vous souhaitez un passage ponctuel ou un contrat d’entretien.',
+      title: 'Devis gratuit de nettoyage de bureaux à Casablanca',
+      description: 'Indiquez la surface en m², le nombre de postes et de sanitaires, les tâches, les horaires et la fréquence. Précisez si vous souhaitez un passage ponctuel ou un contrat d’entretien.',
       areas: [
         {
           label: 'Casablanca',
@@ -498,7 +498,7 @@ export const detailedServices = [
     seoTitle: 'Nettoyage de panneaux solaires à Casablanca',
     seoDescription: 'Lavage de panneaux photovoltaïques à l’eau déminéralisée à Casablanca. Devis pour villas, toitures professionnelles, fermes et parcs solaires.',
     quoteGuidance: {
-      title: 'Prix et devis de nettoyage de panneaux solaires à Casablanca',
+      title: 'Devis gratuit de nettoyage de panneaux solaires à Casablanca',
       description: 'Indiquez le nombre de panneaux ou la surface en m², le type d’installation, la hauteur et les conditions d’accès. Pour un contrat de lavage, précisez la fréquence souhaitée.',
       areas: [
         {
@@ -573,8 +573,8 @@ export const detailedServices = [
     seoTitle: 'Femme de ménage à domicile à Casablanca',
     seoDescription: 'Trouvez une femme de ménage à Casablanca avec EMAS. Entretien ponctuel ou régulier pour votre maison, villa ou appartement. Demandez votre devis.',
     quoteGuidance: {
-      title: 'Prix et devis pour une femme de ménage à Casablanca',
-      description: 'Pour connaître le tarif d’un passage de quelques heures ou à la journée, indiquez votre secteur, le nombre de pièces, les tâches et la fréquence souhaitée. EMAS confirme le prix et la disponibilité selon la demande.',
+      title: 'Devis gratuit pour une femme de ménage à Casablanca',
+      description: 'Pour un passage de quelques heures ou à la journée, indiquez votre secteur, le nombre de pièces, les tâches et la fréquence souhaitée. EMAS confirme la disponibilité selon la demande.',
       areas: [
         {
           label: 'Casablanca',
@@ -616,7 +616,7 @@ export const detailedServices = [
       { step: '03', title: 'Confirmez le créneau', desc: 'EMAS organise le passage de votre femme de ménage au créneau convenu.' }
     ],
     faqs: [
-      { q: 'Puis-je demander une femme de ménage à l’heure ou à la journée ?', a: 'Indiquez la durée souhaitée et le travail à prévoir. EMAS vous confirme les créneaux et le prix du passage au devis.' },
+      { q: 'Puis-je demander une femme de ménage à l’heure ou à la journée ?', a: 'Indiquez la durée souhaitée et le travail à prévoir. EMAS vous confirme les créneaux possibles et les tâches convenues.' },
       { q: 'Puis-je préciser les pièces à nettoyer ?', a: 'Oui. Indiquez les pièces et les tâches prioritaires dans votre demande de devis afin de définir la prestation avec notre équipe.' },
       { q: 'Quelle différence entre le ménage régulier et le grand ménage ?', a: 'Une femme de ménage peut assurer l’entretien courant de la maison ou de l’appartement. Un grand ménage est adapté à une remise en propre plus complète, par exemple lors d’un déménagement.' },
       { q: 'Comment demander un devis au Maârif, à Anfa ou à Bouskoura ?', a: 'Sélectionnez votre quartier ou commune dans le formulaire et indiquez votre adresse, le type de logement et la fréquence souhaitée. EMAS confirme la disponibilité pour votre adresse.' }

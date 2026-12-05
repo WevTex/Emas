@@ -2,11 +2,11 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useSiteData } from '../context/SiteDataContext';
 import { detailedServices } from '../data/servicesData';
-import { localAreas } from '../data/localServiceAreas';
+import { localAreaPhrase, localAreas } from '../data/localServiceAreas';
 import { localServiceProfiles } from '../data/localServiceProfiles';
 import { publicPages } from '../routes';
 import { toAbsoluteUrl } from '../seo/site';
-import { contactLinks } from '../utils/contactLinks';
+import { contactLinks, QUOTE_PHONE, quoteMessage } from '../utils/contactLinks';
 import logo from '../assets/logo.webp';
 import logoSmall from '../assets/logo-sm.webp';
 import ChatAssistant from './ChatAssistant';
@@ -30,9 +30,13 @@ function SiteShell() {
   const [quickBookData, setQuickBookData] = useState(null);
   const phones = Array.isArray(content.phones) && content.phones.length ? content.phones : [content.phone];
   const phoneRaw = content.phone || '';
-  const phoneDigits = phoneRaw.replace(/[^\d+]/g, '');
   const whatsappDigits = phoneRaw.replace(/\D/g, '');
-  const mobileContact = contactLinks(phoneRaw);
+  const activeArea = localAreas.find(({ slug }) => slug === (section === 'zones' ? serviceSlug : isLocalServicePage ? areaSlug : null));
+  const serviceLabel = section === 'services' ? localServiceProfiles[serviceSlug]?.label
+    : path === '/services-entreprises' ? 'Nettoyage pour entreprises'
+      : section === 'ar' && serviceSlug === 'services' ? localServiceProfiles[areaSlug]?.label : undefined;
+  const mobileContact = contactLinks(QUOTE_PHONE);
+  const contextualMessage = quoteMessage(activeArea ? localAreaPhrase(activeArea) : undefined, serviceLabel);
   const hasInlineQuote = path === '/devis-gratuit';
   const activeBookPhone = quickBookData?.phone || content.phone || '';
   const activeBookEmail = quickBookData?.email || content.email || '';
@@ -204,17 +208,17 @@ function SiteShell() {
       </footer>
 
       <div className="floating-actions">
-        <a className="floating-btn whatsapp-btn" href={`https://wa.me/${whatsappDigits}`} target="_blank" rel="noreferrer" aria-label="WhatsApp" title="WhatsApp">
+        <a className="floating-btn whatsapp-btn" href={mobileContact.whatsapp(contextualMessage)} target="_blank" rel="noreferrer" aria-label="WhatsApp" title="WhatsApp">
           <i className="bi bi-whatsapp" />
         </a>
-        <a className="floating-btn call-btn" href={`tel:${phoneDigits}`} aria-label="Appeler" title="Appeler">
+        <a className="floating-btn call-btn" href={mobileContact.telephone} aria-label="Appeler" title="Appeler">
           <i className="bi bi-telephone-fill" />
         </a>
       </div>
 
       <nav className="mobile-contact-bar" aria-label="Contact rapide">
         <a href={mobileContact.telephone}><i className="bi bi-telephone-fill" aria-hidden="true" /> Appeler maintenant</a>
-        <a href={mobileContact.whatsapp('Bonjour EMAS, je souhaite un devis de nettoyage. Voici mon quartier et le service souhaité : ')}><i className="bi bi-whatsapp" aria-hidden="true" /> Devis WhatsApp</a>
+        <a href={mobileContact.whatsapp(contextualMessage)}><i className="bi bi-whatsapp" aria-hidden="true" /> Devis WhatsApp</a>
       </nav>
 
       <QuoteModal

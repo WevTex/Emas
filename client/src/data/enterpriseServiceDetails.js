@@ -8,7 +8,7 @@ export const enterpriseServiceDetails = [
   {
     slug: 'nettoyage-de-commerces',
     title: 'Nettoyage de commerces',
-    heroTitle: 'Nettoyage de magasins, boutiques et showrooms',
+    heroTitle: 'Nettoyage de magasins, boutiques et showrooms à Casablanca',
     badge: 'Commerces et espaces de vente',
     icon: 'bi-shop',
     seoTitle: 'Nettoyage de commerces et magasins au Maroc',
@@ -34,7 +34,7 @@ export const enterpriseServiceDetails = [
   {
     slug: 'nettoyage-industriel',
     title: 'Nettoyage industriel',
-    heroTitle: 'Nettoyage industriel pour dépôts et entrepôts',
+    heroTitle: 'Nettoyage industriel de dépôts et d’entrepôts à Casablanca',
     badge: 'Industrie et logistique',
     icon: 'bi-gear-wide-connected',
     seoTitle: 'Nettoyage industriel et entrepôts Maroc',
@@ -60,7 +60,7 @@ export const enterpriseServiceDetails = [
   {
     slug: 'nettoyage-parties-communes',
     title: 'Nettoyage de parties communes',
-    heroTitle: 'Nettoyage d’immeubles et de parties communes',
+    heroTitle: 'Nettoyage d’immeubles et de parties communes à Casablanca',
     badge: 'Syndics et copropriétés',
     icon: 'bi-door-open-fill',
     seoTitle: 'Nettoyage immeubles et copropriétés',
@@ -86,7 +86,7 @@ export const enterpriseServiceDetails = [
   {
     slug: 'nettoyage-evenementiel',
     title: 'Nettoyage événementiel',
-    heroTitle: 'Nettoyage événementiel avant, pendant et après',
+    heroTitle: 'Nettoyage événementiel à Casablanca avant, pendant et après la réception',
     badge: 'Salons, séminaires et réceptions',
     icon: 'bi-calendar2-check',
     seoTitle: 'Nettoyage événementiel Casablanca Maroc',

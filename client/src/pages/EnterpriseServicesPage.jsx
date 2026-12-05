@@ -1,11 +1,12 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
+import { Breadcrumbs, InterventionSteps, LocalFaq, QuoteActions } from '../components/LocalPageSections';
+import { contactLinks, QUOTE_PHONE, quoteMessage } from '../utils/contactLinks';
 import { responsiveImage } from '../utils/resolveMediaPath';
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
+  buildOrganizationSchema,
   buildServiceSchema,
   buildWebPageSchema
 } from '../seo/schemas';
@@ -97,35 +98,30 @@ const b2bSectors = [
   }
 ];
 
+const breadcrumbs = [{ name: 'Accueil', path: '/' }, { name: 'Casablanca', path: '/zones/casablanca' }, { name: 'Nettoyage pour entreprises', path: '/services-entreprises' }];
 const b2bFaqs = [
+  { q: 'Quel est le premier créneau disponible pour une entreprise à Casablanca ?', a: 'Donnez l’adresse, les horaires d’ouverture et les zones prioritaires. EMAS vérifie si le matériel et une équipe sont disponibles au créneau souhaité.' },
+  { q: 'Comment préparer un devis d’entretien de bureaux à Casablanca ?', a: 'Indiquez les étages, le nombre de postes et les zones communes. Pour un entretien régulier, joignez les fréquences souhaitées et les conditions d’accès.' },
+  { q: 'Peut-on inclure les consommables dans un contrat à Casablanca ?', a: 'Indiquez les consommables, les équipements et les fréquences à prévoir. Le devis peut préciser la fourniture et le réapprovisionnement convenus avec le responsable du site.' },
+  { q: 'Le nettoyage peut-il se faire sur un site occupé à Casablanca ?', a: 'Précisez les pièces qui doivent rester accessibles et les horaires où les surfaces sont dégagées. Le nettoyage peut alors être planifié par secteur selon les contraintes du site.' }
+];
+const steps = [
   {
-    q: 'Comment se passe la mise en place d’un contrat d’entretien régulier ?',
-    a: 'Nous effectuons d’abord une visite gratuite sur site pour évaluer vos locaux, votre surface et vos besoins. Nous vous soumettons sous 24h un cahier des charges détaillé avec devis transparent. Une fois validé, nous assignons des agents fixes et un superviseur dédié.'
+    title: "Repérage du site",
+    desc: "Transmettez la surface, les revêtements, les horaires et les consignes d’accès. Une visite peut être organisée pour recenser les installations et préciser les besoins."
   },
   {
-    q: 'Quels sont vos créneaux horaires d’intervention dans les bureaux ?',
-    a: 'Nous intervenons selon vos contraintes : tôt le matin (avant 8h00), en soirée (après 18h00) ou en journée continue avec du matériel silencieux pour ne jamais perturber vos collaborateurs.'
+    title: "Devis et planning",
+    desc: "EMAS prépare le devis, les fréquences et le calendrier. Les zones de stockage, les voies de passage et les créneaux d’occupation sont vérifiés avant le démarrage."
   },
   {
-    q: 'Fournissez-vous également les consommables sanitaires ?',
-    a: 'Oui, nous proposons une formule clé en main incluant la fourniture, la livraison et le réapprovisionnement de papier toilette, essuie-mains, savon liquide antibactérien, sacs poubelles et désodorisants.'
-  },
-  {
-    q: 'Vos agents sont-ils assurés et déclarés ?',
-    a: 'Absolument. 100% de notre personnel est déclaré à la CNSS, couvert par une assurance responsabilité civile professionnelle et soumis à une charte stricte de confidentialité relative à vos documents et activités.'
-  },
-  {
-    q: 'Pouvons-nous tester vos services sans engagement ?',
-    a: 'Oui, nous proposons une période probatoire d’un mois sans engagement de longue durée, afin de vous permettre de constater par vous-même la rigueur et la qualité de notre travail.'
+    title: "Mise en place et suivi",
+    desc: "L’équipe prépare le matériel compatible avec vos sols et vos contraintes. Un contrôle avec le référent permet de vérifier les tâches réalisées et d’ajuster les passages suivants."
   }
 ];
 
 function EnterpriseServicesPage() {
-  const { content } = useSiteData();
-  const [openFaq, setOpenFaq] = useState(0);
-
-  const phoneDigits = (content?.phone || '+212 725 57 25 50').replace(/[^\d+]/g, '');
-  const whatsappDigits = (content?.phone || '+212 725 57 25 50').replace(/\D/g, '');
+  const whatsappUrl = contactLinks(QUOTE_PHONE).whatsapp(quoteMessage(undefined, 'Nettoyage pour entreprises'));
 
   const openB2bQuote = (e) => {
     if (e) {
@@ -144,7 +140,7 @@ function EnterpriseServicesPage() {
   };
 
   return (
-    <div className="b2b-services-wrapper">
+    <main className="b2b-services-wrapper">
       <Seo
         title="Nettoyage pour entreprises au Maroc"
         description="Confiez l’entretien de vos bureaux, commerces, entrepôts ou parties communes à EMAS. Découvrez nos prestations pour entreprises et demandez un devis."
@@ -152,15 +148,13 @@ function EnterpriseServicesPage() {
         image="/services/bureaux-1.png"
         keywords="nettoyage entreprise maroc, nettoyage bureaux casablanca, entretien locaux professionnels, societe nettoyage entreprise, contrat nettoyage b2b"
         structuredData={[
+          buildOrganizationSchema(),
           buildWebPageSchema({
             name: 'Services aux Entreprises EMAS Nettoyage',
             path: '/services-entreprises',
             description: 'Nettoyage et entretien professionnel pour entreprises, bureaux et locaux au Maroc.'
           }),
-          buildBreadcrumbSchema([
-            { name: 'Accueil', path: '/' },
-            { name: 'Services aux Entreprises', path: '/services-entreprises' }
-          ]),
+          buildBreadcrumbSchema(breadcrumbs),
           buildServiceSchema({
             name: 'Services de Nettoyage aux Entreprises',
             description: 'Contrats réguliers et ponctuels de nettoyage de locaux professionnels au Maroc.',
@@ -175,17 +169,7 @@ function EnterpriseServicesPage() {
       {/* Hero Header B2B */}
       <section className="service-detail-hero">
         <div className="container">
-          {/* Breadcrumb */}
-          <nav aria-label="breadcrumb" className="service-breadcrumb mb-3">
-            <ol className="breadcrumb mb-0">
-              <li className="breadcrumb-item">
-                <Link to="/"><i className="bi bi-house-door-fill me-1" /> Page d'accueil</Link>
-              </li>
-              <li className="breadcrumb-item active" aria-current="page">
-                Services aux Entreprises
-              </li>
-            </ol>
-          </nav>
+          <Breadcrumbs items={breadcrumbs} />
 
           <div className="row align-items-center g-4">
             <div className="col-lg-7">
@@ -209,22 +193,7 @@ function EnterpriseServicesPage() {
                   <i className="bi bi-file-earmark-text-fill me-2" />
                   Demander un Devis Entreprise
                 </button>
-                <a
-                  href={`tel:${phoneDigits}`}
-                  className="btn btn-outline-light btn-lg px-4 py-3 fw-bold rounded-pill"
-                >
-                  <i className="bi bi-telephone-fill me-2 text-primary" />
-                  07 25 57 25 50
-                </a>
-                <a
-                  href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent('Bonjour, je souhaite un devis pour le nettoyage de nos locaux professionnels.')}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-success btn-lg px-4 py-3 fw-bold rounded-pill"
-                >
-                  <i className="bi bi-whatsapp me-2" />
-                  WhatsApp B2B Direct
-                </a>
+                <QuoteActions service="Nettoyage pour entreprises" dark />
               </div>
 
               {/* Trust Indicators */}
@@ -409,9 +378,9 @@ function EnterpriseServicesPage() {
                   <i className="bi bi-receipt" />
                 </div>
                 <div>
-                  <h3 className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Facturation B2B Claire</h3>
+                  <h3 className="h5 fw-bold mb-2" style={{ color: '#04508d' }}>Suivi du contrat d’entretien</h3>
                   <p className="small text-muted mb-0">
-                    Facture mensuelle unique détaillée, tarifs compétitifs sans coûts cachés et possibilité d'ajuster les prestations selon vos effectifs.
+                    Suivi des tâches convenues et possibilité d’ajuster les passages selon les espaces utilisés et les horaires de vos équipes.
                   </p>
                 </div>
               </div>
@@ -434,101 +403,14 @@ function EnterpriseServicesPage() {
         </div>
       </section>
 
-      {/* 4 Steps B2B Process */}
-      <section className="section py-5" style={{ background: '#f8fafc' }}>
-        <div className="container">
-          <div className="text-center mb-5">
-            <span className="badge px-3 py-2 rounded-pill mb-2" style={{ background: '#e1f2ff', color: '#04508d', fontWeight: 700 }}>
-              MISE EN SERVICE RAPIDE
-            </span>
-            <h2 className="section-title">Comment Démarrer avec EMAS Nettoyage ?</h2>
-            <p className="section-copy mx-auto" style={{ maxWidth: '650px' }}>
-              Une intégration fluide en 4 étapes simples sans perturber vos journées de travail.
-            </p>
-          </div>
+      <InterventionSteps title="Mettre en place un entretien en trois étapes" steps={steps} />
+      <LocalFaq title="Vos questions sur le nettoyage pour entreprises à Casablanca" items={b2bFaqs} />
 
-          <div className="row g-4">
-            <div className="col-md-6 col-lg-3">
-              <div className="service-process-card h-100">
-                <div className="process-step-num">01</div>
-                <h3 className="h5 fw-bold mb-2">Audit Gratuit Sur Site</h3>
-                <p className="small text-muted mb-0">
-                  Visite de vos espaces pour mesurer les surfaces, recenser les matériaux fragiles et définir la fréquence idéale.
-                </p>
-              </div>
-            </div>
-            <div className="col-md-6 col-lg-3">
-              <div className="service-process-card h-100">
-                <div className="process-step-num">02</div>
-                <h3 className="h5 fw-bold mb-2">Cahier des Charges & Devis</h3>
-                <p className="small text-muted mb-0">
-                  Élaboration d'une proposition sur-mesure sous 24h avec planning d'intervention et tarification claire.
-                </p>
-              </div>
-            </div>
-            <div className="col-md-6 col-lg-3">
-              <div className="service-process-card h-100">
-                <div className="process-step-num">03</div>
-                <h3 className="h5 fw-bold mb-2">Affectation & Démarrage</h3>
-                <p className="small text-muted mb-0">
-                  Mise en place d'agents formés à vos consignes de sécurité avec dotation complète en machines et produits agréés.
-                </p>
-              </div>
-            </div>
-            <div className="col-md-6 col-lg-3">
-              <div className="service-process-card h-100">
-                <div className="process-step-num">04</div>
-                <h3 className="h5 fw-bold mb-2">Supervision & Reporting</h3>
-                <p className="small text-muted mb-0">
-                  Audits qualité réguliers avec votre responsable RH ou Facility Manager pour maintenir un standard d'excellence constant.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* B2B FAQ */}
-      <section className="section bg-white py-5">
-        <div className="container" style={{ maxWidth: '850px' }}>
-          <div className="text-center mb-5">
-            <span className="badge px-3 py-2 rounded-pill mb-2" style={{ background: '#e1f2ff', color: '#04508d', fontWeight: 700 }}>
-              FAQ PROFESSIONNELS
-            </span>
-            <h2 className="section-title">Questions Fréquentes des Entreprises</h2>
-          </div>
-
-          <div className="accordion service-faq-accordion" id="b2bFaqAccordion">
-            {b2bFaqs.map((faq, idx) => (
-              <div className="accordion-item mb-3 border rounded-3 overflow-hidden shadow-sm" key={idx}>
-                <h3 className="accordion-header">
-                  <button
-                    className={`accordion-button fw-bold ${openFaq === idx ? '' : 'collapsed'}`}
-                    type="button"
-                    onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
-                    style={{ background: openFaq === idx ? '#f0f9ff' : '#ffffff', color: '#04508d' }}
-                  >
-                    <i className="bi bi-question-circle me-2 text-primary" />
-                    {faq.q}
-                  </button>
-                </h3>
-                <div className={`accordion-collapse collapse ${openFaq === idx ? 'show' : ''}`}>
-                  <div className="accordion-body text-secondary" style={{ lineHeight: 1.7 }}>
-                    {faq.a}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Big CTA Band */}
       <section className="section cta-band text-center text-white py-5">
         <div className="container">
           <h2 className="fw-bold mb-3">Besoin d'un devis ou d'un audit gratuit pour votre entreprise ?</h2>
           <p className="lead mb-4 mx-auto" style={{ maxWidth: '680px' }}>
-            Recevez une proposition personnalisée et chiffrée sous 24 heures. Nos équipes interviennent partout à Casablanca, Rabat et au Maroc.
+            Envoyez l’adresse de vos locaux, vos horaires et vos besoins. EMAS vérifie les créneaux à Casablanca et dans les secteurs desservis avant de préparer votre devis.
           </p>
           <div className="d-flex flex-wrap justify-content-center gap-3">
             <button
@@ -541,7 +423,7 @@ function EnterpriseServicesPage() {
               Demander Mon Devis Entreprise Gratuit
             </button>
             <a
-              href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent('Bonjour, je souhaite un devis pour le nettoyage de notre entreprise.')}`}
+              href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
               className="btn btn-success btn-lg px-4 py-3 fw-bold rounded-pill shadow"
@@ -552,7 +434,7 @@ function EnterpriseServicesPage() {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
 

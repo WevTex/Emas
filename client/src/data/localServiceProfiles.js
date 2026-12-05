@@ -2,7 +2,7 @@ export const localServiceProfiles = {
   'nettoyage-de-vitres': {
     label: 'Nettoyage de vitres',
     searchSummary: 'Vitrines, fenêtres, baies et façades vitrées',
-    intro: 'Indiquez les vitrages à laver et précisez si le nettoyage concerne une face ou les deux. Les encadrements, rails, vérandas et garde-corps peuvent être chiffrés séparément pour clarifier la prestation.',
+    intro: 'Indiquez les vitrages à laver et précisez si le nettoyage concerne une face ou les deux. Les encadrements, rails, vérandas et garde-corps peuvent être indiqués séparément pour clarifier la prestation.',
     quote: ['Nombre ou dimensions des vitrages, avec photos prises depuis un point sûr', 'Hauteur, accès à la face extérieure et points d’eau disponibles', 'Vitrage courant, traces de chantier ou dépôts incrustés'],
     advice: {
       national: 'Pour plusieurs vitrines ou bâtiments au Maroc, préparez un inventaire par adresse avec le nombre de vitrages, les hauteurs et les horaires. Distinguez les surfaces exposées aux embruns ou à la poussière et les façades qui exigent un accès spécifique.',

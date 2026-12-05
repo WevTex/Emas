@@ -1,9 +1,11 @@
 import { Link, useParams } from 'react-router-dom';
 import Seo from '../components/Seo';
+import { Breadcrumbs, InterventionSteps, LocalFaq, NearbyZones, QuoteActions } from '../components/LocalPageSections';
 import { localAreaPhrase, localAreas, localServicePath } from '../data/localServiceAreas';
 import { detailedServices } from '../data/servicesData';
 import { localServiceProfiles } from '../data/localServiceProfiles';
-import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schemas';
+import { describeZone, zoneBreadcrumbs, zoneFaqs } from '../data/zoneEditorial';
+import { buildBreadcrumbSchema, buildFaqSchema, buildOrganizationSchema, buildWebPageSchema } from '../seo/schemas';
 import { buildLocalDescription } from '../seo/localDescription';
 import NotFoundPage from './NotFoundPage';
 
@@ -16,40 +18,59 @@ export default function ZoneOverviewPage() {
   const phrase = localAreaPhrase(area);
   const title = `Société de nettoyage ${phrase} – Devis gratuit`;
   const description = buildLocalDescription('Nettoyage de vitres, bureaux et logements, et remise en état après travaux', phrase);
-  const nearby = localAreas.filter((other) => other !== area && other.group === area.group);
+  const details = describeZone(area);
+  const breadcrumbs = zoneBreadcrumbs(area);
+  const faqs = zoneFaqs(area, details);
+  const services = detailedServices.filter(({ slug }) => Object.hasOwn(localServiceProfiles, slug));
+  const steps = [
+    { title: 'Décrire la demande', desc: `Indiquez le bâtiment, la surface et la date à laquelle les lieux doivent être prêts. ${details.planning}` },
+    { title: 'Préparer les accès et nettoyer', desc: `${area.access} L’équipe valide ensuite les protections, l’ordre de passage et le matériel à utiliser.` },
+    { title: 'Contrôler et restituer les lieux', desc: details.review }
+  ];
 
   return (
     <main>
       <Seo title={title} path={path} description={description} structuredData={[
+        buildOrganizationSchema(),
         buildWebPageSchema({ name: title, path, description }),
-        buildBreadcrumbSchema([
-          { name: 'Accueil', path: '/' }, { name: 'Zones', path: '/zones' }, { name: area.name, path }
-        ])
+        buildBreadcrumbSchema(breadcrumbs),
+        buildFaqSchema(faqs)
       ]} />
       <section className="local-silo-hero">
         <div className="container">
-          <Link to="/zones">Toutes les zones</Link>
+          <Breadcrumbs items={breadcrumbs} light />
           <h1 className="mt-3">{title}</h1>
-          <p className="lead">{area.access}</p>
-          <Link className="btn quick-quote-submit" to={`/devis-gratuit?zone=${area.slug}`}>Demander un devis gratuit</Link>
+          <p className="lead" data-editorial="intro">{details.intro}</p>
+          <QuoteActions areaPhrase={phrase} />
+          <Link className="d-inline-block mt-3" to={`/devis-gratuit?zone=${area.slug}`}>Accéder au formulaire de devis</Link>
         </div>
       </section>
-      <section className="container py-5">
-        <h2 className="h3">Services de nettoyage {phrase}</h2>
+      <section className="container py-5" data-editorial="services">
+        <h2 className="h3 fw-bold text-primary">Nos services disponibles {phrase}</h2>
+        <p>{details.priorities}</p>
+        <p>{details.services}</p>
         <ul className="silo-link-grid">
-          {detailedServices.filter(({ slug }) => Object.hasOwn(localServiceProfiles, slug)).map(({ slug, title: serviceTitle }) => (
+          {services.map(({ slug, title: serviceTitle }) => (
             <li key={slug}><Link to={localServicePath(slug, area.slug)}>{serviceTitle}</Link></li>
           ))}
         </ul>
-        {nearby.length > 0 && (
-          <>
-            <h2 className="h4 mt-4">Autres secteurs à proximité</h2>
-            <ul className="silo-link-grid">
-              {nearby.map(({ slug, name }) => <li key={slug}><Link to={`/zones/${slug}`}>{name}</Link></li>)}
-            </ul>
-          </>
-        )}
       </section>
+      <section className="section py-5 bg-light" data-editorial="standards">
+        <div className="container">
+          <h2 className="h3 fw-bold text-primary">Matériel professionnel et entretien raisonné {phrase}</h2>
+          <p>Le matériel est choisi selon le revêtement et l’encrassement. La microfibre facilite l’entretien courant avec peu de produit. Un sol dur compatible peut être traité à la monobrosse, tandis que l’injection-extraction est réservée aux textiles qui supportent le nettoyage humide. Pour certains vitrages extérieurs, l’eau pure permet de laver sans détergent. Sur une finition fragile, l’équipe commence par un essai sur une petite zone.</p>
+          <p className="mb-0">Signalez les surfaces cirées, les traitements antérieurs et les consignes du fabricant. Les passages humides sont à baliser. Dans un local occupé, indiquez quelles zones doivent rester en service.</p>
+        </div>
+      </section>
+      {details.scenario && (
+        <section className="container py-5" data-editorial="scenario">
+          <h2 className="h3 fw-bold text-primary">Exemple de préparation {phrase}</h2>
+          <p className="mb-0">{details.scenario}</p>
+        </section>
+      )}
+      <InterventionSteps title={`Une intervention en trois étapes ${phrase}`} steps={steps} />
+      <LocalFaq title={`Vos questions sur le nettoyage ${phrase}`} items={faqs} />
+      <NearbyZones title={area.group === 'pays' ? 'Casablanca et les secteurs desservis' : undefined} areas={details.nearby} />
     </main>
   );
 }
