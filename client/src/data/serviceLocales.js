@@ -1,4 +1,6 @@
+import { CAR_WASH_AR_PATH, CAR_WASH_PATH, CAR_WASH_SLUG } from './carWashService.js';
 export const serviceLocales = {
+  [CAR_WASH_SLUG]: { 'fr-MA': CAR_WASH_PATH, 'ar-MA': CAR_WASH_AR_PATH, 'x-default': CAR_WASH_PATH },
   'nettoyage-de-vitres': {
     'fr-MA': '/services/nettoyage-de-vitres',
     'ar-MA': '/ar/services/nettoyage-de-vitres'

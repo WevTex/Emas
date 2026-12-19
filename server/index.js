@@ -5,16 +5,40 @@ const fs = require('fs');
 const path = require('path');
 const multer = require('multer');
 const nodemailer = require('nodemailer');
-const { randomUUID } = require('crypto');
+const { createHash, createHmac, randomUUID, timingSafeEqual } = require('crypto');
 
 dotenv.config();
+
+const {
+  SITE_URL,
+  INDEXNOW_KEY,
+  buildDynamicSitemapXml,
+  extractUrlsFromSitemapXml,
+  normalizeBlogPost,
+  optimizeAndSaveImage,
+  renderBlogPostSsrHtml,
+  saveUploadedVideo,
+  submitIndexNowUrls
+} = require('./blogCms');
+const {
+  isSupabaseConfigured,
+  listSupabasePosts,
+  getSupabasePostByIdOrSlug,
+  createSupabasePost,
+  updateSupabasePost,
+  deleteSupabasePost,
+  uploadMediaToSupabase
+} = require('./supabaseStorage');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'admin@cmpf.ma').trim().toLowerCase();
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'contact@emas.ma').trim().toLowerCase();
+const LEGACY_ADMIN_EMAILS = new Set([ADMIN_EMAIL, 'contact@emas.ma', 'admin@cmpf.ma']);
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'EMAS@2026';
 const ADMIN_TOKEN_TTL_HOURS = Number(process.env.ADMIN_TOKEN_TTL_HOURS || 12);
+const ADMIN_SECRET = process.env.ADMIN_SECRET
+  || createHash('sha256').update(`${ADMIN_PASSWORD}:${ADMIN_EMAIL}:emas-cms-token-v1`).digest('hex');
 const OPENAI_API_KEY = String(process.env.OPENAI_API_KEY || '').trim();
 const OPENAI_MODEL = String(process.env.OPENAI_MODEL || 'gpt-4o-mini').trim();
 
@@ -25,37 +49,13 @@ const isVercel = Boolean(process.env.VERCEL);
 const INITIAL_DATA_DIR = path.join(__dirname, 'data');
 const DATA_DIR = isVercel ? path.join('/tmp', 'emas_data') : INITIAL_DATA_DIR;
 const UPLOAD_DIR = isVercel ? path.join('/tmp', 'emas_uploads') : path.join(__dirname, 'uploads');
-const BLOG_FILE = path.join(DATA_DIR, 'blog-posts.json');
+const CLIENT_DIST_DIR = path.resolve(__dirname, '../client/dist');
+const CLIENT_PUBLIC_DIR = path.resolve(__dirname, '../client/public');
+const PUBLIC_UPLOADS_DIR = isVercel ? '' : path.join(CLIENT_PUBLIC_DIR, 'uploads');
+const DIST_UPLOADS_DIR = isVercel ? '' : path.join(CLIENT_DIST_DIR, 'uploads');
 const SITE_CONTENT_FILE = path.join(DATA_DIR, 'site-content.json');
 const CONTACT_MESSAGES_FILE = path.join(DATA_DIR, 'contact-messages.json');
 
-
-const defaultBlogPosts = [
-  {
-    id: randomUUID(),
-    title: 'Comment Preparer un Grand Nettoyage a Domicile ?',
-    excerpt: 'Les bons gestes avant l arrivee de l equipe de nettoyage.',
-    content: 'Ranger les objets fragiles, signaler les zones prioritaires et preparer l acces aux pieces permet a l equipe de travailler plus vite et d obtenir un resultat plus propre.',
-    image: '/3.jpeg',
-    category: 'Domicile',
-    author: 'Equipe EMAS Nettoyage',
-    published: true,
-    createdAt: '2026-02-12T10:00:00.000Z',
-    updatedAt: '2026-02-12T10:00:00.000Z'
-  },
-  {
-    id: randomUUID(),
-    title: 'Nettoyage de Bureaux: Comment Organiser un Planning Efficace',
-    excerpt: 'Frequence, horaires et priorites pour garder des locaux propres.',
-    content: 'Un planning clair, des passages reguliers et une liste de zones sensibles ameliorent l hygiene des bureaux et le confort des equipes au quotidien.',
-    image: '/6.jpeg',
-    category: 'Professionnel',
-    author: 'Equipe EMAS Nettoyage',
-    published: true,
-    createdAt: '2026-02-10T10:00:00.000Z',
-    updatedAt: '2026-02-10T10:00:00.000Z'
-  }
-];
 
 const homeHousekeepingService = {
   slug: 'femme-de-menage',
@@ -70,7 +70,7 @@ const defaultSiteContent = {
   company: 'EMAS Nettoyage',
   phone: '+212 725 57 25 50',
   phones: ['+212 725 57 25 50'],
-  email: 'noureddinema03@gmail.com',
+  email: 'contact@emas.ma',
   hero: {
     title: 'Société de nettoyage à Casablanca',
     subtitle:
@@ -264,16 +264,6 @@ const writeJsonFile = (filePath, payload) => {
   }
 };
 
-const readBlogPosts = () => {
-  const posts = readJsonFile(BLOG_FILE, defaultBlogPosts);
-  if (!Array.isArray(posts)) return [];
-  return posts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-};
-
-const saveBlogPosts = (posts) => {
-  writeJsonFile(BLOG_FILE, Array.isArray(posts) ? posts : []);
-};
-
 const readSiteContent = () => {
   const payload = readJsonFile(SITE_CONTENT_FILE, defaultSiteContent);
   if (!payload || typeof payload !== 'object') {
@@ -320,24 +310,37 @@ const computeContactStats = (messages) => {
   return { total, unread, read, archived, today, week };
 };
 
-const adminSessions = new Map();
+const revokedTokens = new Set();
 
-const cleanupExpiredSessions = () => {
-  const now = Date.now();
-  for (const [token, session] of adminSessions.entries()) {
-    if (!session?.expiresAt || session.expiresAt <= now) {
-      adminSessions.delete(token);
-    }
-  }
-};
+const signAdminPayload = (payloadEncoded) => (
+  createHmac('sha256', ADMIN_SECRET).update(payloadEncoded).digest('base64url')
+);
 
-const createAdminSession = () => {
-  cleanupExpiredSessions();
-  const token = `${randomUUID()}-${randomUUID()}`;
+const createAdminSession = (email = ADMIN_EMAIL) => {
   const issuedAt = Date.now();
   const expiresAt = issuedAt + ADMIN_TOKEN_TTL_HOURS * 60 * 60 * 1000;
-  adminSessions.set(token, { email: ADMIN_EMAIL, issuedAt, expiresAt });
-  return { token, expiresAt };
+  const payloadEncoded = Buffer.from(JSON.stringify({ email, issuedAt, expiresAt, jti: randomUUID() }), 'utf8').toString('base64url');
+  const signature = signAdminPayload(payloadEncoded);
+  return { token: `${payloadEncoded}.${signature}`, expiresAt };
+};
+
+const verifyAdminToken = (token) => {
+  if (!token || revokedTokens.has(token)) return null;
+  const [payloadEncoded, signature] = String(token).split('.');
+  if (!payloadEncoded || !signature) return null;
+  const expectedSig = signAdminPayload(payloadEncoded);
+  const sigBuf = Buffer.from(signature, 'utf8');
+  const expectedBuf = Buffer.from(expectedSig, 'utf8');
+  if (sigBuf.length !== expectedBuf.length || !timingSafeEqual(sigBuf, expectedBuf)) {
+    return null;
+  }
+  try {
+    const payload = JSON.parse(Buffer.from(payloadEncoded, 'base64url').toString('utf8'));
+    if (!payload?.expiresAt || payload.expiresAt <= Date.now()) return null;
+    return payload;
+  } catch {
+    return null;
+  }
 };
 
 const extractBearerToken = (req) => {
@@ -347,15 +350,13 @@ const extractBearerToken = (req) => {
 };
 
 const requireAdminAuth = (req, res, next) => {
-  cleanupExpiredSessions();
   const token = extractBearerToken(req);
   if (!token) {
     return res.status(401).json({ success: false, message: 'Admin authentication required.' });
   }
 
-  const session = adminSessions.get(token);
-  if (!session || session.expiresAt <= Date.now()) {
-    adminSessions.delete(token);
+  const session = verifyAdminToken(token);
+  if (!session) {
     return res.status(401).json({ success: false, message: 'Session expired. Please login again.' });
   }
 
@@ -365,21 +366,30 @@ const requireAdminAuth = (req, res, next) => {
 
 ensureDir(UPLOAD_DIR);
 app.use('/uploads', express.static(UPLOAD_DIR));
+if (PUBLIC_UPLOADS_DIR) {
+  app.use('/uploads', express.static(PUBLIC_UPLOADS_DIR));
+}
 
-const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, UPLOAD_DIR),
-  filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname || '').toLowerCase() || '.jpg';
-    cb(null, `${Date.now()}-${randomUUID()}${ext}`);
+const memoryStorage = multer.memoryStorage();
+
+const uploadImage = multer({
+  storage: memoryStorage,
+  limits: { fileSize: 12 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    if (!file.mimetype || !file.mimetype.startsWith('image/')) {
+      cb(new Error('Seuls les fichiers image sont autorisés.'));
+      return;
+    }
+    cb(null, true);
   }
 });
 
-const upload = multer({
-  storage,
-  limits: { fileSize: 8 * 1024 * 1024 },
+const uploadVideo = multer({
+  storage: memoryStorage,
+  limits: { fileSize: 50 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
-    if (!file.mimetype || !file.mimetype.startsWith('image/')) {
-      cb(new Error('Only image files are allowed'));
+    if (!['video/mp4', 'video/webm'].includes(file.mimetype)) {
+      cb(new Error('Formats vidéo autorisés : MP4 et WebM uniquement.'));
       return;
     }
     cb(null, true);
@@ -387,32 +397,36 @@ const upload = multer({
 });
 
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, service: 'EMAS Assistance API' });
+  res.json({
+    ok: true,
+    service: 'EMAS Assistance API',
+    blogStorage: isSupabaseConfigured() ? 'supabase' : 'unavailable'
+  });
 });
 
 app.post('/api/admin/login', (req, res) => {
-  const email = String(req.body?.email || '').trim().toLowerCase();
+  const email = String(req.body?.email || ADMIN_EMAIL).trim().toLowerCase();
   const password = String(req.body?.password || '');
 
-  if (!email || !password) {
-    return res.status(400).json({ success: false, message: 'Email and password are required.' });
+  if (!password) {
+    return res.status(400).json({ success: false, message: 'Mot de passe requis.' });
   }
 
-  if (email !== ADMIN_EMAIL || password !== ADMIN_PASSWORD) {
+  if (!LEGACY_ADMIN_EMAILS.has(email) || password !== ADMIN_PASSWORD) {
     return res.status(401).json({ success: false, message: 'Email ou mot de passe incorrect.' });
   }
 
-  const session = createAdminSession();
+  const session = createAdminSession(email);
   return res.json({
     success: true,
     token: session.token,
     expiresAt: session.expiresAt,
-    email: ADMIN_EMAIL
+    email
   });
 });
 
 app.post('/api/admin/logout', requireAdminAuth, (req, res) => {
-  adminSessions.delete(req.admin.token);
+  revokedTokens.add(req.admin.token);
   return res.json({ success: true });
 });
 
@@ -448,7 +462,7 @@ app.put('/api/site-content', requireAdminAuth, (req, res) => {
 });
 
 async function sendEmailNotification(contactEntry) {
-  const targetEmail = process.env.NOTIFICATION_EMAIL || 'noureddinema03@gmail.com';
+  const targetEmail = process.env.NOTIFICATION_EMAIL || 'contact@emas.ma';
   const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
   const smtpPort = Number(process.env.SMTP_PORT || 587);
   const smtpUser = process.env.SMTP_USER || process.env.GMAIL_USER;
@@ -744,100 +758,228 @@ app.post('/api/assistant/chat', async (req, res) => {
   }
 });
 
-app.get('/api/posts', (req, res) => {
-  const includeDrafts = req.query.includeDrafts === 'true';
-  const posts = readBlogPosts();
-  const filtered = includeDrafts ? posts : posts.filter((post) => post.published !== false);
-  res.json(filtered);
+const requireDraftAccess = (req, res, next) => {
+  if (req.query.includeDrafts === 'true') return requireAdminAuth(req, res, next);
+  return next();
+};
+
+app.get('/api/posts', requireDraftAccess, async (req, res) => {
+  try {
+    const posts = await listSupabasePosts({ includeDrafts: req.query.includeDrafts === 'true' });
+    return res.json(posts);
+  } catch (error) {
+    console.error('Blog list unavailable:', error.message);
+    return res.status(503).json({ success: false, message: 'Blog temporairement indisponible.' });
+  }
 });
 
-app.get('/api/posts/:id', (req, res) => {
-  const { id } = req.params;
-  const includeDrafts = req.query.includeDrafts === 'true';
-  const posts = readBlogPosts();
-  const post = posts.find((item) => item.id === id);
-
-  if (!post) {
-    return res.status(404).json({ success: false, message: 'Post introuvable.' });
+app.get('/api/posts/:idOrSlug', requireDraftAccess, async (req, res) => {
+  try {
+    const post = await getSupabasePostByIdOrSlug(req.params.idOrSlug, { includeDrafts: req.query.includeDrafts === 'true' });
+    if (!post) return res.status(404).json({ success: false, message: 'Post introuvable.' });
+    return res.json(post);
+  } catch (error) {
+    console.error('Blog article unavailable:', error.message);
+    return res.status(503).json({ success: false, message: 'Article temporairement indisponible.' });
   }
-
-  if (!includeDrafts && post.published === false) {
-    return res.status(404).json({ success: false, message: 'Post introuvable.' });
-  }
-
-  return res.json(post);
 });
 
-app.post('/api/posts', requireAdminAuth, (req, res) => {
-  const { title, excerpt, content, image, category, author, published } = req.body || {};
-  if (!title || !excerpt || !content) {
-    return res.status(400).json({ success: false, message: 'title, excerpt et content sont obligatoires.' });
+app.post('/api/posts', requireAdminAuth, async (req, res) => {
+  try {
+    const body = req.body || {};
+    if (!body.title || !body.content) {
+      return res.status(400).json({ success: false, message: 'Le Grand Titre (H1) et le contenu sont obligatoires.' });
+    }
+    if (body.image && !String(body.imageAlt || '').trim()) {
+      return res.status(400).json({ success: false, message: 'Le texte alternatif (alt) est obligatoire pour l’image de couverture.' });
+    }
+
+    const existingPosts = await listSupabasePosts({ includeDrafts: true });
+    const prepared = normalizeBlogPost(body, existingPosts, null);
+
+    const savedPost = await createSupabasePost(prepared);
+
+    let indexNow = null;
+    if (savedPost.published !== false && body.skipIndexNow !== true) {
+      try {
+        indexNow = await submitIndexNowUrls([`${SITE_URL}/blog/${savedPost.slug}`], { timeoutMs: 3500 });
+      } catch {
+        indexNow = { ok: false, skipped: true };
+      }
+    }
+    return res.status(201).json({ ...savedPost, indexNow });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message || 'Erreur création article.' });
   }
-
-  const now = new Date().toISOString();
-  const post = {
-    id: randomUUID(),
-    title: String(title).trim(),
-    excerpt: String(excerpt).trim(),
-    content: String(content).trim(),
-    image: image ? String(image).trim() : '/5.jpeg',
-    category: category ? String(category).trim() : 'Generale',
-    author: author ? String(author).trim() : 'Equipe EMAS',
-    published: published !== false,
-    createdAt: now,
-    updatedAt: now
-  };
-
-  const posts = readBlogPosts();
-  posts.unshift(post);
-  saveBlogPosts(posts);
-  return res.status(201).json(post);
 });
 
-app.put('/api/posts/:id', requireAdminAuth, (req, res) => {
-  const { id } = req.params;
-  const posts = readBlogPosts();
-  const index = posts.findIndex((post) => post.id === id);
-  if (index === -1) {
-    return res.status(404).json({ success: false, message: 'Post introuvable.' });
+app.put('/api/posts/:id', requireAdminAuth, async (req, res) => {
+  try {
+    const { id } = req.params;
+    const body = req.body || {};
+    if (body.image && body.imageAlt !== undefined && !String(body.imageAlt || '').trim()) {
+      return res.status(400).json({ success: false, message: 'Le texte alternatif (alt) est obligatoire pour l’image de couverture.' });
+    }
+
+    const existing = await getSupabasePostByIdOrSlug(id, { includeDrafts: true });
+    if (!existing) return res.status(404).json({ success: false, message: 'Post introuvable.' });
+    const existingList = await listSupabasePosts({ includeDrafts: true });
+    const normalized = normalizeBlogPost(body, existingList, existing);
+    const updated = await updateSupabasePost(id, normalized);
+
+    let indexNow = null;
+    if (updated.published !== false && body.skipIndexNow !== true) {
+      try {
+        indexNow = await submitIndexNowUrls([`${SITE_URL}/blog/${updated.slug}`], { timeoutMs: 3500 });
+      } catch {
+        indexNow = { ok: false, skipped: true };
+      }
+    }
+    return res.json({ ...updated, indexNow });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message || 'Erreur mise à jour article.' });
   }
-
-  const current = posts[index];
-  const updated = {
-    ...current,
-    title: req.body?.title ? String(req.body.title).trim() : current.title,
-    excerpt: req.body?.excerpt ? String(req.body.excerpt).trim() : current.excerpt,
-    content: req.body?.content ? String(req.body.content).trim() : current.content,
-    image: req.body?.image ? String(req.body.image).trim() : current.image,
-    category: req.body?.category ? String(req.body.category).trim() : current.category,
-    author: req.body?.author ? String(req.body.author).trim() : current.author,
-    published: typeof req.body?.published === 'boolean' ? req.body.published : current.published,
-    updatedAt: new Date().toISOString()
-  };
-
-  posts[index] = updated;
-  saveBlogPosts(posts);
-  return res.json(updated);
 });
 
-app.delete('/api/posts/:id', requireAdminAuth, (req, res) => {
-  const { id } = req.params;
-  const posts = readBlogPosts();
-  const next = posts.filter((post) => post.id !== id);
-  if (next.length === posts.length) {
-    return res.status(404).json({ success: false, message: 'Post introuvable.' });
+app.delete('/api/posts/:id', requireAdminAuth, async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!(await deleteSupabasePost(id))) {
+      return res.status(404).json({ success: false, message: 'Post introuvable.' });
+    }
+
+    return res.json({ success: true });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message || 'Erreur suppression article.' });
   }
-  saveBlogPosts(next);
-  return res.json({ success: true });
 });
 
-app.post('/api/uploads/image', requireAdminAuth, upload.single('image'), (req, res) => {
-  if (!req.file) {
-    return res.status(400).json({ success: false, message: 'Image file is required.' });
+app.post('/api/uploads/image', requireAdminAuth, uploadImage.single('image'), async (req, res, next) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'Image file is required.' });
+    }
+    const slugHint = String(req.body?.slug || req.query?.slug || req.body?.title || '').trim();
+    const remoteUploader = isSupabaseConfigured() ? uploadMediaToSupabase : null;
+    const result = await optimizeAndSaveImage(
+      req.file,
+      slugHint,
+      [UPLOAD_DIR, PUBLIC_UPLOADS_DIR, DIST_UPLOADS_DIR],
+      remoteUploader
+    );
+    return res.status(201).json({ success: true, ...result });
+  } catch (error) {
+    return next(error);
   }
-  const publicUrl = `/uploads/${req.file.filename}`;
-  return res.status(201).json({ success: true, url: publicUrl, filename: req.file.filename });
 });
+
+app.post('/api/uploads/video', requireAdminAuth, uploadVideo.single('video'), async (req, res, next) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'Video file (MP4 ou WebM) is required.' });
+    }
+    const slugHint = String(req.body?.slug || req.query?.slug || '').trim();
+    const remoteUploader = isSupabaseConfigured() ? uploadMediaToSupabase : null;
+    const result = await saveUploadedVideo(
+      req.file,
+      slugHint,
+      [UPLOAD_DIR, PUBLIC_UPLOADS_DIR, DIST_UPLOADS_DIR],
+      remoteUploader
+    );
+    return res.status(201).json({ success: true, ...result });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+const buildCurrentSitemapPayload = async () => {
+  const candidates = [
+    path.join(CLIENT_DIST_DIR, 'sitemap.xml'),
+    path.join(CLIENT_PUBLIC_DIR, 'sitemap.xml')
+  ];
+  const baseSitemapPath = candidates.find((p) => fs.existsSync(p));
+  const baseXml = baseSitemapPath ? fs.readFileSync(baseSitemapPath, 'utf8') : '';
+  const posts = await listSupabasePosts({ includeDrafts: false });
+  const xml = buildDynamicSitemapXml(baseXml, posts);
+  return { xml, urls: extractUrlsFromSitemapXml(xml) };
+};
+
+const sendDynamicSitemap = async (_req, res) => {
+  try {
+    const { xml } = await buildCurrentSitemapPayload();
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=600');
+    return res.status(200).send(xml);
+  } catch {
+    res.setHeader('Retry-After', '300');
+    return res.status(503).send('Sitemap temporairement indisponible.');
+  }
+};
+
+app.get(`/${INDEXNOW_KEY}.txt`, (_req, res) => {
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  return res.status(200).send(INDEXNOW_KEY);
+});
+
+app.post('/api/indexnow', requireAdminAuth, async (req, res) => {
+  try {
+    const requestedUrls = Array.isArray(req.body?.urls) && req.body.urls.length ? req.body.urls : null;
+    const urls = requestedUrls || (await buildCurrentSitemapPayload()).urls;
+    const result = await submitIndexNowUrls(urls);
+    return res.status(result.ok ? 200 : 502).json({
+      success: result.ok,
+      ...result
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error?.message || 'Erreur lors de la soumission IndexNow.'
+    });
+  }
+});
+
+app.get('/sitemap.xml', sendDynamicSitemap);
+app.get('/api/sitemap.xml', sendDynamicSitemap);
+
+const sendBlogSsr = async (req, res) => {
+  const slug = String(req.params.slug || req.query.__ssrBlog || '').trim().toLowerCase();
+  let post;
+  try {
+    post = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ? await getSupabasePostByIdOrSlug(slug) : null;
+  } catch (error) {
+    console.error('Blog SSR unavailable:', error.message);
+    return res.status(503).set('Retry-After', '300').send('Article temporairement indisponible.');
+  }
+  if (!post || post.slug !== slug) {
+    const notFoundFile = path.join(CLIENT_DIST_DIR, '404.html');
+    if (fs.existsSync(notFoundFile)) return res.status(404).sendFile(notFoundFile);
+    return res.status(404).send('Article introuvable.');
+  }
+
+  const templatePath = path.join(CLIENT_DIST_DIR, '.vite', 'blog-shell.html');
+  if (!fs.existsSync(templatePath)) {
+    return res.status(503).set('Retry-After', '300').send('Article temporairement indisponible.');
+  }
+  const templateHtml = fs.readFileSync(templatePath, 'utf8');
+
+  const ssrHtml = renderBlogPostSsrHtml({
+    templateHtml,
+    post,
+    siteContent: readSiteContent()
+  });
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  return res.send(ssrHtml);
+};
+
+app.get('/api/index', (req, res, next) => {
+  if (req.query.__route === 'sitemap') return sendDynamicSitemap(req, res);
+  if (req.query.__ssrBlog) return sendBlogSsr(req, res);
+  return next();
+});
+
+app.get('/api/ssr/blog/:slug', sendBlogSsr);
+app.get('/blog/:slug', sendBlogSsr);
 
 app.get('/api/admin/messages', requireAdminAuth, (req, res) => {
   const status = String(req.query.status || 'all').toLowerCase();
@@ -888,8 +1030,8 @@ app.delete('/api/admin/messages/:id', requireAdminAuth, (req, res) => {
   return res.json({ success: true });
 });
 
-app.get('/api/admin/overview', requireAdminAuth, (_req, res) => {
-  const posts = readBlogPosts();
+app.get('/api/admin/overview', requireAdminAuth, async (_req, res) => {
+  const posts = await listSupabasePosts({ includeDrafts: true });
   const siteContent = readSiteContent();
   const messages = readContactMessages();
   const messageStats = computeContactStats(messages);

@@ -1,16 +1,21 @@
+import { CAR_WASH_PATH } from '../data/carWashService';
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getServiceBySlug, detailedServices } from '../data/servicesData';
 import { serviceLocales } from '../data/serviceLocales';
 import Seo from '../components/Seo';
+import { guideCatalog, guidePath } from '../data/guideCatalog';
+import IndicativePricingTable from '../components/IndicativePricingTable';
 import { Breadcrumbs, InterventionSteps, LocalFaq, QuoteActions } from '../components/LocalPageSections';
 import ServiceAreaLinks from '../components/ServiceAreaLinks';
 import { localAreas, localServicePath, serviceAreaGroups } from '../data/localServiceAreas';
 import { localServiceProfiles } from '../data/localServiceProfiles';
 import { serviceEditorial } from '../data/serviceEditorial';
 import NotFoundPage from './NotFoundPage';
-import { responsiveImage } from '../utils/resolveMediaPath';
-import { contactLinks, QUOTE_PHONE, quoteMessage } from '../utils/contactLinks';
+import { optimizedPhoto, responsiveImage } from '../utils/resolveMediaPath';
+import { quoteRates } from '../data/quoteEstimates';
+import { optimizeServiceSeoTitle } from '../seo/localDescription';
+import { contactLinks, QUOTE_PHONE, quoteMessage, trackConversion } from '../utils/contactLinks';
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -19,15 +24,12 @@ import {
   buildWebPageSchema
 } from '../seo/schemas';
 
-function ServiceDetailPage() {
-  const { slug } = useParams();
+function ServiceDetailContent({ slug }) {
   const [activeImgIndex, setActiveImgIndex] = useState(0);
   const [selectedArea, setSelectedArea] = useState('');
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    setActiveImgIndex(0);
-    setSelectedArea('');
   }, [slug]);
 
   const service = getServiceBySlug(slug);
@@ -92,12 +94,12 @@ function ServiceDetailPage() {
   return (
     <main className="service-detail-wrapper">
       <Seo
-        title={localProfile?.label || service.seoTitle}
+        title={optimizeServiceSeoTitle(localProfile?.label || service.seoTitle, quoteRates[service.slug]?.minimum, true)}
         description={service.seoDescription}
         path={servicePath}
         keywords={service.seoKeywords || `${service.title}, ${service.title} Casablanca, ${service.title} Maroc, EMAS Nettoyage`}
         alternates={alternates}
-        image={service.images[0]}
+        image={optimizedPhoto(service.images[0])}
         structuredData={[
           buildOrganizationSchema(),
           buildWebPageSchema({
@@ -110,8 +112,9 @@ function ServiceDetailPage() {
             name: service.title,
             description: service.seoDescription,
             path: `/services/${service.slug}`,
-            image: service.images[0],
-            serviceType: service.title
+            image: optimizedPhoto(service.images[0]),
+            serviceType: service.title,
+            serviceSlug: service.slug
           }),
           buildFaqSchema(faqs)
         ]}
@@ -167,6 +170,8 @@ function ServiceDetailPage() {
                     {...responsiveImage(service.images[activeImgIndex] || service.images[0], '', '(max-width: 991px) 92vw, 460px')}
                     alt={`${service.title} - Photo ${activeImgIndex + 1}`}
                     className="service-detail-main-img"
+                    width="800"
+                    height="600"
                     loading="eager"
                     fetchPriority="high"
                     decoding="sync"
@@ -204,7 +209,7 @@ function ServiceDetailPage() {
                       onClick={() => setActiveImgIndex(i)}
                       aria-label={`Afficher la photo ${i + 1}`}
                     >
-                      <img src={responsiveImage(img).src} alt={`${service.title} – aperçu ${i + 1}`} loading="lazy" decoding="async" />
+                      <img src={responsiveImage(img).src} alt={`${service.title} – aperçu ${i + 1}`} width="80" height="60" loading="lazy" decoding="async" />
                     </button>
                   ))}
                 </div>
@@ -215,6 +220,16 @@ function ServiceDetailPage() {
       </section>
 
       {/* Detailed Overview */}
+      {['canapes-tapis-moquettes', 'nettoyage-de-bureaux'].includes(service.slug) && (
+        <aside className="container pt-4">
+          <Link to={CAR_WASH_PATH}>
+            {service.slug === 'canapes-tapis-moquettes'
+              ? 'Découvrir le pressing auto à domicile par injection-extraction'
+              : 'Organiser le lavage de voitures et de flottes sur votre parking'}
+          </Link>
+        </aside>
+      )}
+
       <section className="section bg-white py-5">
         <div className="container">
           <div className="row g-4 align-items-center">
@@ -336,7 +351,14 @@ function ServiceDetailPage() {
       </section>
 
       <InterventionSteps title="Notre intervention en trois étapes" steps={steps} />
+      <IndicativePricingTable heading={`Quels sont les tarifs indicatifs pour « ${serviceLabel} » à Casablanca ?`} services={[service]} individual />
       <LocalFaq title={`Questions sur la prestation « ${serviceLabel} »`} items={faqs} />
+      {guideCatalog.filter((guide) => guide.service === service.slug).map((guide) => (
+        <section className="container pb-4" key={guide.slug}>
+          <h2 className="h5 fw-bold text-primary">Pour préparer votre demande</h2>
+          <Link to={guidePath(guide.slug)}>{guide.title}</Link>
+        </section>
+      ))}
 
       {/* CTA Box */}
       <section className="section cta-band text-center text-white py-5">
@@ -360,6 +382,7 @@ function ServiceDetailPage() {
               target="_blank"
               rel="noreferrer"
               className="btn btn-success btn-lg px-4 py-3 fw-bold rounded-pill shadow"
+              onClick={() => trackConversion('whatsapp_service_detail')}
             >
               <i className="bi bi-whatsapp me-2" />
               WhatsApp Direct: 07 25 57 25 50
@@ -393,6 +416,8 @@ function ServiceDetailPage() {
                     <img
                       {...responsiveImage(item.images[0], '', '(max-width: 767px) 92vw, 380px')}
                       alt={item.title}
+                      width="400"
+                      height="300"
                       loading="lazy"
                       decoding="async"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -418,6 +443,11 @@ function ServiceDetailPage() {
       </section>
     </main>
   );
+}
+
+function ServiceDetailPage() {
+  const { slug } = useParams();
+  return <ServiceDetailContent key={slug} slug={slug} />;
 }
 
 export default ServiceDetailPage;

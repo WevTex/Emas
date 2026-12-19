@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { contactLinks, QUOTE_PHONE, quoteMessage } from '../utils/contactLinks';
+import { contactLinks, QUOTE_PHONE, quoteMessage, trackConversion } from '../utils/contactLinks';
 
 export function Breadcrumbs({ items, light = false, label = 'Fil d’Ariane' }) {
   return (
@@ -18,10 +18,20 @@ export function QuoteActions({ areaPhrase, service, dark = false }) {
   const { telephone, whatsapp } = contactLinks(QUOTE_PHONE);
   return (
     <div className="local-service-actions">
-      <a className={dark ? 'btn btn-outline-light fw-semibold' : 'btn btn-primary fw-semibold'} href={telephone}>
+      <a
+        className={dark ? 'btn btn-outline-light fw-semibold' : 'btn btn-primary fw-semibold'}
+        href={telephone}
+        onClick={() => trackConversion('call_quote_actions')}
+      >
         <i className="bi bi-telephone-fill me-2" aria-hidden="true" />Appeler pour un devis gratuit · <bdi>07 25 57 25 50</bdi>
       </a>
-      <a className="btn btn-success fw-semibold" href={whatsapp(quoteMessage(areaPhrase, service))} target="_blank" rel="noreferrer">
+      <a
+        className="btn btn-success fw-semibold"
+        href={whatsapp(quoteMessage(areaPhrase, service))}
+        target="_blank"
+        rel="noreferrer"
+        onClick={() => trackConversion('whatsapp_quote_actions')}
+      >
         <i className="bi bi-whatsapp me-2" aria-hidden="true" />Devis gratuit sur WhatsApp
       </a>
     </div>

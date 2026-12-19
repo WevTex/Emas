@@ -1,11 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
+import IndicativePricingTable from '../components/IndicativePricingTable';
+import ChantiersSection from '../components/ChantiersSection';
 import { optimizedPhoto, resolveMediaPath, responsiveImage } from '../utils/resolveMediaPath';
+import { trackConversion } from '../utils/contactLinks';
 import ServiceCardImage from '../components/ServiceCardImage';
-import { getServiceSlug } from '../data/servicesData';
+import { getServiceBySlug, getServiceSlug } from '../data/servicesData';
+import { guideCatalog, guidePath } from '../data/guideCatalog';
+import { specializedServiceCatalog } from '../data/specializedServiceCatalog';
 import { serviceAreaGroups } from '../data/localServiceAreas';
 import { frenchHomeTitle, frenchHomeDescription, homeLocales } from '../data/homeLocales';
 import {
@@ -25,66 +29,6 @@ const homeFaqs = [
 ];
 
 
-function AnimatedStatValue({ value }) {
-  const valueRef = useRef(null);
-  const isInView = useInView(valueRef, { once: true, amount: 0.2 });
-  const [displayValue, setDisplayValue] = useState(value);
-  const [isRunning, setIsRunning] = useState(false);
-
-  useEffect(() => {
-    if (!value || typeof value !== 'string') return;
-    const match = value.match(/(\d+(?:[.,]\d+)?)/);
-    if (!isInView || !match) {
-      return;
-    }
-
-    const numericRaw = match[0].replace(/,/g, '');
-    const target = Number(numericRaw);
-    if (Number.isNaN(target)) {
-      return;
-    }
-
-    const hasDecimal = numericRaw.includes('.');
-    const decimals = hasDecimal ? numericRaw.split('.')[1].length : 0;
-    const prefix = value.slice(0, match.index);
-    const suffix = value.slice((match.index ?? 0) + match[0].length);
-    const duration = 1900;
-    let rafId;
-
-    const formatNumber = (num) => {
-      const fixed = decimals > 0 ? num.toFixed(decimals) : Math.round(num);
-      return new Intl.NumberFormat('fr-FR', {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals
-      }).format(Number(fixed));
-    };
-
-    setIsRunning(true);
-    const start = performance.now();
-    const tick = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - (1 - progress) ** 3;
-      const current = target * eased;
-      setDisplayValue(`${prefix}${formatNumber(current)}${suffix}`);
-      if (progress < 1) {
-        rafId = window.requestAnimationFrame(tick);
-      } else {
-        setDisplayValue(value);
-        setIsRunning(false);
-      }
-    };
-
-    rafId = window.requestAnimationFrame(tick);
-    return () => {
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-      }
-    };
-  }, [isInView, value]);
-
-  return <span ref={valueRef} className={isRunning ? 'count-pop' : ''}>{displayValue}</span>;
-}
-
 function getStatIcon(label, index) {
   const text = label.toLowerCase();
   if (text.includes('espace') || text.includes('nettoy')) return 'bi bi-stars';
@@ -100,10 +44,9 @@ function getStatIcon(label, index) {
 
 function HomePage() {
   const { content, apiBaseUrl } = useSiteData();
-  const [openFaq, setOpenFaq] = useState(0);
   const phoneDigits = (content.phone || '').replace(/[^\d+]/g, '');
   const whatsappDigits = (content.phone || '').replace(/\D/g, '');
-  const heroImage = content?.hero?.backgroundImage || 'hero.jpeg';
+  const heroImage = content?.hero?.backgroundImage || 'hero.webp';
   const resolvedHeroImage = resolveMediaPath(optimizedPhoto(heroImage), apiBaseUrl);
   const isDefaultHero = resolvedHeroImage.endsWith('/hero.webp') || resolvedHeroImage === 'hero.webp';
   const mobileHeroImage = isDefaultHero ? resolveMediaPath('hero-mobile.webp') : resolvedHeroImage;
@@ -182,7 +125,7 @@ function HomePage() {
       <section className="hero-section">
         <picture>
           <source media="(max-width: 767.98px)" srcSet={heroBgIndex === 0 ? mobileHeroImage : activeHeroImage.src} />
-          <img src={activeHeroImage.src} alt={activeHeroImage.alt} className="hero-background" loading="eager" decoding="sync" fetchPriority="high" />
+          <img src={activeHeroImage.src} alt={activeHeroImage.alt} className="hero-background" width="1600" height="901" loading="eager" decoding="sync" fetchPriority="high" />
         </picture>
         <div className="hero-overlay" />
 
@@ -214,11 +157,11 @@ function HomePage() {
               <span>Nettoyage Rapide - Devis et Planning Flexibles</span>
             </div>
             <div className="hero-actions-wrap">
-              <a className="hero-action-btn hero-call-btn" href={`tel:${phoneDigits}`}>
+              <a className="hero-action-btn hero-call-btn" href={`tel:${phoneDigits}`} onClick={() => trackConversion('call_hero')}>
                 <i className="bi bi-telephone-fill" />
                 <span>Appeler: 07 25 57 25 50</span>
               </a>
-              <a className="hero-action-btn hero-wa-btn" href={`https://wa.me/${whatsappDigits}`} target="_blank" rel="noreferrer">
+              <a className="hero-action-btn hero-wa-btn" href={`https://wa.me/${whatsappDigits}`} target="_blank" rel="noreferrer" onClick={() => trackConversion('whatsapp_hero')}>
                 <i className="bi bi-whatsapp" />
                 <span>WhatsApp: 07 25 57 25 50</span>
               </a>
@@ -306,6 +249,13 @@ function HomePage() {
         </div>
       </section>
 
+      <IndicativePricingTable heading="Quels sont les tarifs indicatifs du nettoyage à Casablanca ?" services={[
+        getServiceBySlug('grand-menage'),
+        getServiceBySlug('nettoyage-fin-de-chantier'),
+        getServiceBySlug('nettoyage-de-bureaux'),
+        ...specializedServiceCatalog
+      ]} />
+
       <section className="section home-about-premium">
         <div className="container">
           <h2 className="section-title">Votre entreprise de nettoyage et d’entretien</h2>
@@ -372,13 +322,8 @@ function HomePage() {
       <section id="ops-section" className="section cmpf-ops-section">
         <div className="container">
           <div className="row g-4 align-items-center">
-            <motion.div
-              className="col-lg-7"
-              initial={{ opacity: 0, x: -34 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.65 }}
-            >
+            <div
+              className="col-lg-7">
               <h2 className="section-title text-start mb-3">Equipe EMAS Nettoyage: Organisation, Qualite et Fiabilite</h2>
               <p className="section-copy mb-3">
                 EMAS Nettoyage planifie chaque passage, prépare les produits adaptés et contrôle le résultat.
@@ -416,20 +361,17 @@ function HomePage() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              className="col-lg-5"
-              initial={{ opacity: 0, x: 34 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.7, delay: 0.08 }}
-            >
+            <div
+              className="col-lg-5">
               <div className="ops-photo-grid">
                 <div className="ops-photo-main">
                   <img
                     {...responsiveImage('7.webp', '', '(max-width: 576px) 92vw, 300px')}
                     alt="Equipe EMAS Nettoyage avec aspirateur professionnel"
+                    width="1200"
+                    height="1600"
                     loading="lazy"
                     decoding="async"
                   />
@@ -438,6 +380,8 @@ function HomePage() {
                   <img
                     {...responsiveImage('1.webp', '', '(max-width: 576px) 45vw, 240px')}
                     alt="Nettoyage soigne d une cuisine"
+                    width="1280"
+                    height="576"
                     loading="lazy"
                     decoding="async"
                   />
@@ -446,6 +390,8 @@ function HomePage() {
                   <img
                     {...responsiveImage('6.webp', '', '(max-width: 576px) 45vw, 240px')}
                     alt="Desinfection professionnelle des surfaces"
+                    width="720"
+                    height="989"
                     loading="lazy"
                     decoding="async"
                   />
@@ -455,7 +401,7 @@ function HomePage() {
                   <strong>7j/7</strong>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -464,31 +410,22 @@ function HomePage() {
         <div className="container">
           <div className="stats-header text-center mb-4">
             <h2 className="section-title text-white mb-2">EMAS Nettoyage en Chiffres</h2>
-            <p className="stats-subtitle mb-0">Des indicateurs qui montrent le volume d interventions, la qualite des equipes et la satisfaction client.</p>
+            <p className="stats-subtitle mb-0">Des indicateurs qui montrent le volume d’interventions, la qualité des équipes et la satisfaction client.</p>
           </div>
           <div className="row g-4">
-            {content.stats.map((item, index) => (
-              (() => {
-                const normalizedLabel = String(item.label || '').toLowerCase();
-                const safeValue = normalizedLabel.includes('service disponible') ? '7j/7' : item.value;
-                return (
-              <motion.div
-                className="col-6 col-lg-3"
-                key={item.label}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ delay: index * 0.08, duration: 0.5 }}
-              >
-                <div className="stat-card text-center h-100">
-                  <div className="stat-icon-badge"><i className={getStatIcon(item.label, index)} /></div>
-                  <div className="stat-value"><AnimatedStatValue value={safeValue} /></div>
-                  <div className="stat-label">{item.label}</div>
+            {content.stats.map((item, index) => {
+              const label = String(item.label || '');
+              const value = label.toLowerCase().includes('service disponible') ? '7j/7' : item.value;
+              return (
+                <div className="col-6 col-lg-3" key={item.label}>
+                  <div className="stat-card text-center h-100">
+                    <div className="stat-icon-badge"><i className={getStatIcon(label, index)} /></div>
+                    <div className="stat-value">{value}</div>
+                    <div className="stat-label">{item.label}</div>
+                  </div>
                 </div>
-              </motion.div>
-                );
-              })()
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -505,13 +442,8 @@ function HomePage() {
           </p>
           {featuredReview && (
             <div className="reviews-studio mt-4">
-              <motion.article
-                className="review-feature-card"
-                initial={{ opacity: 0, y: 26 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.55 }}
-              >
+              <article
+                className="review-feature-card">
                 <div className="review-feature-top">
                   <div className="review-person-pill">
                     <div>
@@ -523,18 +455,13 @@ function HomePage() {
 
                 <p className="review-feature-text">"{featuredReview.text}"</p>
 
-              </motion.article>
+              </article>
 
               <div className="reviews-side-stack">
-                {compactReviews.map((person, index) => (
-                  <motion.article
+                {compactReviews.map((person) => (
+                  <article
                     className="review-note-card"
-                    key={person.name}
-                    initial={{ opacity: 0, x: 28 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.5, delay: 0.08 * index }}
-                  >
+                    key={person.name}>
                     <div className="review-note-top">
                       <div>
                         <h3 className="review-name h6">{person.name}</h3>
@@ -543,21 +470,16 @@ function HomePage() {
                       <i className="bi bi-quote review-note-quote" />
                     </div>
                     <p>"{person.text}"</p>
-                  </motion.article>
+                  </article>
                 ))}
               </div>
 
-              <motion.div
-                className="reviews-quality-strip"
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.45, delay: 0.12 }}
-              >
-                <span><i className="bi bi-stars" /> Proprete</span>
-                <span><i className="bi bi-clock-history" /> Ponctualite</span>
-                <span><i className="bi bi-shield-check" /> Discretion</span>
-              </motion.div>
+              <div
+                className="reviews-quality-strip">
+                <span><i className="bi bi-stars" /> Propreté</span>
+                <span><i className="bi bi-clock-history" /> Ponctualité</span>
+                <span><i className="bi bi-shield-check" /> Discrétion</span>
+              </div>
             </div>
           )}
         </div>
@@ -568,34 +490,20 @@ function HomePage() {
           <h2 className="section-title">Devis et disponibilité du nettoyage</h2>
           <div className="row g-3 mt-2">
             <div className="col-md-6">
-              {leftFaqs.map((item, idx) => {
-                const questionIndex = idx;
-                const isOpen = openFaq === questionIndex;
-                return (
-                  <div className={`faq-item faq-clickable mb-3 ${isOpen ? 'open' : ''}`} key={item.q}>
-                    <button type="button" className="faq-toggle" aria-expanded={isOpen} aria-controls={`home-faq-${questionIndex}`} onClick={() => setOpenFaq(isOpen ? -1 : questionIndex)}>
-                      <span>{item.q}</span>
-                      <i className={`bi ${isOpen ? 'bi-dash-lg' : 'bi-plus-lg'}`} />
-                    </button>
-                    <p className="faq-answer" id={`home-faq-${questionIndex}`} hidden={!isOpen}>{item.a}</p>
-                  </div>
-                );
-              })}
+              {leftFaqs.map((item, idx) => (
+                <details className="faq-item faq-clickable mb-3" key={item.q} open={idx === 0}>
+                  <summary className="faq-toggle"><span>{item.q}</span></summary>
+                  <p className="faq-answer">{item.a}</p>
+                </details>
+              ))}
             </div>
             <div className="col-md-6">
-              {rightFaqs.map((item, idx) => {
-                const questionIndex = idx + leftFaqs.length;
-                const isOpen = openFaq === questionIndex;
-                return (
-                  <div className={`faq-item faq-clickable mb-3 ${isOpen ? 'open' : ''}`} key={item.q}>
-                    <button type="button" className="faq-toggle" aria-expanded={isOpen} aria-controls={`home-faq-${questionIndex}`} onClick={() => setOpenFaq(isOpen ? -1 : questionIndex)}>
-                      <span>{item.q}</span>
-                      <i className={`bi ${isOpen ? 'bi-dash-lg' : 'bi-plus-lg'}`} />
-                    </button>
-                    <p className="faq-answer" id={`home-faq-${questionIndex}`} hidden={!isOpen}>{item.a}</p>
-                  </div>
-                );
-              })}
+              {rightFaqs.map((item) => (
+                <details className="faq-item faq-clickable mb-3" key={item.q}>
+                  <summary className="faq-toggle"><span>{item.q}</span></summary>
+                  <p className="faq-answer">{item.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </div>
@@ -620,20 +528,21 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="comparaison-heading">
-        <div className="container">
-          <h2 className="section-title" id="comparaison-heading">Avant et après le nettoyage</h2>
-          <div className="silo-comparison">
-            <div>Avant intervention</div>
-            <div>Après intervention</div>
-          </div>
-          <p className="text-center mt-3">Les comparaisons seront ajoutées avec les photos du même chantier. <Link to="/gallery">Voir la galerie EMAS</Link></p>
-        </div>
+      <ChantiersSection />
+
+      <section className="container py-5">
+        <h2 className="h3 fw-bold text-primary">Guides pour choisir et préparer votre nettoyage</h2>
+        <ul className="silo-link-grid">
+          {guideCatalog.map(({ slug, title }) => (
+            <li key={slug}><Link to={guidePath(slug)}>{title}</Link></li>
+          ))}
+        </ul>
+        <Link to="/blog">Consulter tous les guides</Link>
       </section>
 
       <section className="section">
         <div className="container">
-          <h2 className="section-title">Nettoyage Evenementiel et Professionnel</h2>
+          <h2 className="section-title">Nettoyage Événementiel et Professionnel</h2>
           <div className="row g-4 mt-2">
             <div className="col-md-4"><div className="partner-card h-100"><h3 className="h5">Congrès et salons</h3><p>Équipe de nettoyage avant ouverture, pendant l’événement et après fermeture.</p></div></div>
             <div className="col-md-4"><div className="partner-card h-100"><h3 className="h5">Événements sportifs et culturels</h3><p>Gestion des déchets, entretien des sanitaires et des zones publiques, et remise en état des lieux.</p></div></div>
@@ -646,19 +555,7 @@ function HomePage() {
         <div className="container text-center">
           <h2>Contacter EMAS Nettoyage à Casablanca</h2>
           <p className="mb-4">Demandez un devis pour votre logement, vos bureaux ou votre chantier.</p>
-          <Link
-            to="/contact"
-            className="btn btn-emergency"
-            onClick={(event) =>
-              openQuickBookPanel(
-                {
-                  title: 'Cellule Devis Nettoyage',
-                  copy: 'Appelez-nous ou ecrivez sur WhatsApp. Nous vous aidons a choisir le service et le planning adaptes.'
-                },
-                event
-              )
-            }
-          >
+          <Link to="/contact" className="btn btn-emergency">
             Demander un Devis
           </Link>
         </div>

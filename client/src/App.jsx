@@ -1,16 +1,15 @@
+import { createElement, lazy, Suspense } from 'react';
 import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { SiteDataContext } from './context/SiteDataContext';
 import { useSiteContent } from './hooks/useSiteContent';
 import SiteShell from './components/SiteShell';
-import ServiceDetailPage from './pages/ServiceDetailPage';
-import LocalServicePage from './pages/LocalServicePage';
-import ZoneOverviewPage from './pages/ZoneOverviewPage';
-import AdminBlogPage from './pages/AdminBlogPage';
 import NotFoundPage from './pages/NotFoundPage';
-import { isGitHubPages, publicPages } from './routes';
+import { isGitHubPages, routedPages } from './routes';
 import './App.css';
 
-function App({ router, location }) {
+const AdminBlogPage = lazy(() => import('./pages/AdminBlogPage'));
+
+function App({ router, location, initialPage }) {
   const siteData = useSiteContent();
   const Router = router || (isGitHubPages(window.location.hostname) ? HashRouter : BrowserRouter);
 
@@ -19,13 +18,36 @@ function App({ router, location }) {
       <Router location={location}>
         <Routes>
           <Route element={<SiteShell />}>
-            {publicPages.map(({ path, Component }) => <Route key={path} path={path} element={<Component />} />)}
-            <Route path="/services/:slug" element={<ServiceDetailPage />} />
-            <Route path="/services/:slug/:areaSlug" element={<LocalServicePage />} />
-            <Route path="/zones/:areaSlug" element={<ZoneOverviewPage />} />
+            {routedPages.map((page) => (
+              <Route key={page.path} path={page.path} element={
+                page.Component ? createElement(page.Component, page.props) : (
+                  <Suspense fallback={<p className="container py-4" role="status">Chargement de la page…</p>}>
+                    {createElement(initialPage?.route.load === page.load ? initialPage.Component : page.Deferred, page.props)}
+                  </Suspense>
+                )
+              } />
+            ))}
             <Route path="/services-entreprises/*" element={<Navigate to="/services-entreprises" replace />} />
-            <Route path="/admin" element={<AdminBlogPage />} />
-            <Route path="/admin/blog" element={<Navigate to="/admin" replace />} />
+            <Route path="/estimation" element={<Navigate to="/contact" replace />} />
+            <Route path="/estimer" element={<Navigate to="/contact" replace />} />
+            <Route path="/simulateur" element={<Navigate to="/contact" replace />} />
+            <Route path="/simulateur-devis" element={<Navigate to="/contact" replace />} />
+            <Route path="/admin" element={
+              <Suspense fallback={<>
+                <meta name="robots" content="noindex, follow" />
+                <p className="container py-4" role="status">Chargement de l’administration…</p>
+              </>}>
+                <AdminBlogPage />
+              </Suspense>
+            } />
+            <Route path="/admin/blog/*" element={
+              <Suspense fallback={<>
+                <meta name="robots" content="noindex, follow" />
+                <p className="container py-4" role="status">Chargement du studio blog…</p>
+              </>}>
+                <AdminBlogPage />
+              </Suspense>
+            } />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

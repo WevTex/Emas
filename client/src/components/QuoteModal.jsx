@@ -2,9 +2,27 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useSiteData } from '../context/SiteDataContext';
 import { serviceOptions } from '../data/serviceOptions';
+import { trackConversion } from '../utils/contactLinks';
 
-function QuoteModal({ isOpen, onClose, initialData }) {
+const arabicServiceOptions = [
+  ['Femme de Ménage à Domicile', 'عاملة نظافة منزلية'],
+  ['Grand Ménage', 'تنظيف عميق للمنازل'],
+  ['Nettoyage de Vitres', 'تنظيف الزجاج والواجهات'],
+  ['Canapés, Tapis et Moquettes', 'تنظيف الكنب والزرابي والموكيت'],
+  ['Nettoyage Fin de Chantier', 'التنظيف بعد البناء والأشغال'],
+  ['Traitement et Cristallisation des Sols', 'جلي الرخام ومعالجة الأرضيات'],
+  ['Nettoyage de Bureaux et Locaux', 'تنظيف المكاتب والشركات'],
+  ['Nettoyage de Panneaux Solaires', 'تنظيف الألواح الشمسية'],
+  ['Nettoyage de Commerces', 'تنظيف المحلات التجارية'],
+  ['Nettoyage Industriel', 'التنظيف الصناعي'],
+  ['Nettoyage Parties Communes / Syndic', 'تنظيف الأجزاء المشتركة والعمارات'],
+  ['Nettoyage Événementiel', 'تنظيف أماكن المناسبات'],
+  ['Autre Prestation / Devis Sur Mesure', 'خدمة أخرى / عرض مخصص']
+];
+
+function QuoteModal({ isOpen, onClose, initialData, language = 'fr' }) {
   const { apiBaseUrl } = useSiteData();
+  const arabic = language === 'ar';
 
   const [formState, setFormState] = useState({
     name: '',
@@ -19,13 +37,12 @@ function QuoteModal({ isOpen, onClose, initialData }) {
   const [isSuccess, setIsSuccess] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
 
-  // Update initial data when modal opens
   useEffect(() => {
     if (isOpen) {
       const selectedService = initialData?.service || 'Grand Ménage';
       const defaultTitle = initialData?.service
-        ? `Demande de Devis - ${initialData.service}`
-        : (initialData?.title || 'Demande de Devis - Nettoyage');
+        ? `${arabic ? 'طلب عرض سعر' : 'Demande de Devis'} - ${initialData.service}`
+        : (initialData?.title || (arabic ? 'طلب عرض سعر مجاني للتنظيف' : 'Demande de Devis - Nettoyage'));
 
       setFormState({
         name: '',
@@ -33,13 +50,13 @@ function QuoteModal({ isOpen, onClose, initialData }) {
         email: '',
         service: selectedService,
         title: defaultTitle,
-        message: initialData?.area ? `Quartier ou commune : ${initialData.area}\n` : ''
+        message: initialData?.area ? `${arabic ? 'الحي أو المدينة' : 'Quartier ou commune'} : ${initialData.area}\n` : ''
       });
       setIsSuccess(false);
       setStatusMessage('');
       setLoading(false);
     }
-  }, [isOpen, initialData]);
+  }, [isOpen, initialData, arabic]);
 
   if (!isOpen) return null;
 
@@ -49,7 +66,7 @@ function QuoteModal({ isOpen, onClose, initialData }) {
       setFormState((prev) => ({
         ...prev,
         service: value,
-        title: `Demande de Devis - ${value}`
+        title: `${arabic ? 'طلب عرض سعر' : 'Demande de Devis'} - ${value}`
       }));
     } else {
       setFormState((prev) => ({ ...prev, [name]: value }));
@@ -62,8 +79,7 @@ function QuoteModal({ isOpen, onClose, initialData }) {
     setStatusMessage('');
 
     try {
-      // 1. Direct email dispatch to noureddinema03@gmail.com via FormSubmit
-      await axios.post('https://formsubmit.co/ajax/noureddinema03@gmail.com', {
+      await axios.post('https://formsubmit.co/ajax/contact@emas.ma', {
         name: formState.name,
         phone: formState.phone,
         email: formState.email,
@@ -77,7 +93,6 @@ function QuoteModal({ isOpen, onClose, initialData }) {
         console.log('FormSubmit notice:', err.message);
       });
 
-      // 2. Local backend notification & database storage
       await axios.post(`${apiBaseUrl}/api/contact`, {
         name: formState.name,
         phone: formState.phone,
@@ -89,7 +104,6 @@ function QuoteModal({ isOpen, onClose, initialData }) {
 
       setIsSuccess(true);
 
-      // Google Ads Conversion tracking event
       if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
         window.gtag('event', 'conversion', {
           send_to: 'AW-18363723978/A8GVCMXEtOQcEMrhwLRE'
@@ -97,20 +111,25 @@ function QuoteModal({ isOpen, onClose, initialData }) {
       }
     } catch (err) {
       console.error(err);
-      setStatusMessage('Une erreur est survenue. Veuillez nous appeler directement au 07 25 57 25 50.');
+      setStatusMessage(
+        arabic
+          ? 'حدث خطأ أثناء الإرسال. يرجى الاتصال بنا مباشرة على 07 25 57 25 50.'
+          : 'Une erreur est survenue. Veuillez nous appeler directement au 07 25 57 25 50.'
+      );
     } finally {
       setLoading(false);
     }
   };
 
   const whatsappMessage = encodeURIComponent(
-    `Bonjour EMAS Nettoyage, j'ai rempli une demande de devis :\nNom: ${formState.name}\nTél: ${formState.phone}\nService: ${formState.service}\nObjet: ${formState.title}`
+    arabic
+      ? `السلام عليكم إيماس للتنظيف، قمت بإرسال طلب عرض سعر:\nالاسم: ${formState.name}\nالهاتف: ${formState.phone}\nالخدمة: ${formState.service}\nالموضوع: ${formState.title}`
+      : `Bonjour EMAS Nettoyage, j'ai rempli une demande de devis :\nNom: ${formState.name}\nTél: ${formState.phone}\nService: ${formState.service}\nObjet: ${formState.title}`
   );
 
   return (
-    <div className="quote-modal-overlay" onClick={onClose}>
+    <div className="quote-modal-overlay" onClick={onClose} lang={arabic ? 'ar-MA' : 'fr'} dir={arabic ? 'rtl' : 'ltr'}>
       <div className="quote-modal-card" onClick={(e) => e.stopPropagation()}>
-        {/* Header */}
         <div className="quote-modal-header">
           <div className="d-flex align-items-center gap-2">
             <span className="quote-modal-icon">
@@ -118,10 +137,10 @@ function QuoteModal({ isOpen, onClose, initialData }) {
             </span>
             <div>
               <h4 className="mb-0 fw-bold" style={{ color: '#04508d' }}>
-                Demander un Devis Gratuit
+                {arabic ? 'طلب عرض سعر مجاني' : 'Demander un Devis Gratuit'}
               </h4>
               <p className="text-muted small mb-0">
-                Estimation rapide, sans engagement et adaptée à vos besoins
+                {arabic ? 'تقدير سريع ومجاني وبدون أي التزام، مكيّف حسب حاجاتكم' : 'Estimation rapide, sans engagement et adaptée à vos besoins'}
               </p>
             </div>
           </div>
@@ -129,23 +148,32 @@ function QuoteModal({ isOpen, onClose, initialData }) {
             type="button"
             className="quote-modal-close"
             onClick={onClose}
-            aria-label="Fermer"
+            aria-label={arabic ? 'إغلاق' : 'Fermer'}
           >
             <i className="bi bi-x-lg" />
           </button>
         </div>
 
-        {/* Content */}
         <div className="quote-modal-body">
           {isSuccess ? (
             <div className="quote-success-box text-center py-4">
               <div className="quote-success-icon mx-auto mb-3">
                 <i className="bi bi-check-circle-fill text-success" />
               </div>
-              <h4 className="fw-bold text-success mb-2">Demande Envoyée avec Succès !</h4>
+              <h4 className="fw-bold text-success mb-2">
+                {arabic ? 'تم إرسال طلبكم بنجاح!' : 'Demande Envoyée avec Succès !'}
+              </h4>
               <p className="text-muted mb-4" style={{ lineHeight: 1.6 }}>
-                Merci <strong>{formState.name}</strong> ! Votre demande de devis a bien été transmise à notre équipe. 
-                Nous vous contacterons dans les plus brefs délais au <strong>{formState.phone}</strong>.
+                {arabic ? (
+                  <>
+                    شكراً <strong>{formState.name}</strong>! تم استلام طلبكم من طرف فريقنا وسنتواصل معكم في أقرب وقت على الرقم <strong dir="ltr">{formState.phone}</strong>.
+                  </>
+                ) : (
+                  <>
+                    Merci <strong>{formState.name}</strong> ! Votre demande de devis a bien été transmise à notre équipe.
+                    Nous vous contacterons dans les plus brefs délais au <strong>{formState.phone}</strong>.
+                  </>
+                )}
               </p>
 
               <div className="d-flex flex-column flex-sm-row justify-content-center gap-2">
@@ -154,16 +182,17 @@ function QuoteModal({ isOpen, onClose, initialData }) {
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn-success fw-bold px-4 py-2 rounded-pill shadow-sm"
+                  onClick={() => trackConversion('whatsapp_quote_modal_success')}
                 >
                   <i className="bi bi-whatsapp me-2" />
-                  Confirmer sur WhatsApp
+                  {arabic ? 'تأكيد عبر واتساب' : 'Confirmer sur WhatsApp'}
                 </a>
                 <button
                   type="button"
                   className="btn btn-outline-secondary px-4 py-2 rounded-pill fw-bold"
                   onClick={onClose}
                 >
-                  Fermer
+                  {arabic ? 'إغلاق' : 'Fermer'}
                 </button>
               </div>
             </div>
@@ -177,11 +206,10 @@ function QuoteModal({ isOpen, onClose, initialData }) {
               )}
 
               <div className="row g-3">
-                {/* 1. Titre de la demande (pre-filled by default) */}
                 <div className="col-12">
                   <label className="form-label fw-bold small text-secondary mb-1">
                     <i className="bi bi-bookmark-fill me-1 text-primary" />
-                    Titre de la Demande
+                    {arabic ? 'عنوان الطلب' : 'Titre de la Demande'}
                   </label>
                   <input
                     type="text"
@@ -190,15 +218,14 @@ function QuoteModal({ isOpen, onClose, initialData }) {
                     onChange={handleChange}
                     required
                     className="form-control"
-                    placeholder="Ex: Demande de Devis - Grand Ménage"
+                    placeholder={arabic ? 'مثال: طلب عرض سعر - تنظيف عميق' : 'Ex: Demande de Devis - Grand Ménage'}
                   />
                 </div>
 
-                {/* 2. Service / Prestation (Select) */}
                 <div className="col-md-12">
                   <label className="form-label fw-bold small text-secondary mb-1">
                     <i className="bi bi-stars me-1 text-primary" />
-                    Service / Prestation Souhaitée
+                    {arabic ? 'الخدمة المطلوبة' : 'Service / Prestation Souhaitée'}
                   </label>
                   <select
                     name="service"
@@ -208,19 +235,16 @@ function QuoteModal({ isOpen, onClose, initialData }) {
                     className="form-select fw-semibold"
                     style={{ color: '#04508d' }}
                   >
-                    {serviceOptions.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
+                    {arabic
+                      ? arabicServiceOptions.map(([val, label]) => <option key={val} value={val}>{label}</option>)
+                      : serviceOptions.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
                   </select>
                 </div>
 
-                {/* 3. Nom Complet */}
                 <div className="col-md-6">
                   <label className="form-label fw-bold small text-secondary mb-1">
                     <i className="bi bi-person-fill me-1 text-primary" />
-                    Nom Complet *
+                    {arabic ? 'الاسم الكامل *' : 'Nom Complet *'}
                   </label>
                   <input
                     type="text"
@@ -229,15 +253,14 @@ function QuoteModal({ isOpen, onClose, initialData }) {
                     onChange={handleChange}
                     required
                     className="form-control"
-                    placeholder="Ex: Mohamed Alami"
+                    placeholder={arabic ? 'مثال: محمد العلمي' : 'Ex: Mohamed Alami'}
                   />
                 </div>
 
-                {/* 4. Téléphone */}
                 <div className="col-md-6">
                   <label className="form-label fw-bold small text-secondary mb-1">
                     <i className="bi bi-telephone-fill me-1 text-primary" />
-                    Numéro de Téléphone *
+                    {arabic ? 'رقم الهاتف *' : 'Numéro de Téléphone *'}
                   </label>
                   <input
                     type="tel"
@@ -246,15 +269,15 @@ function QuoteModal({ isOpen, onClose, initialData }) {
                     onChange={handleChange}
                     required
                     className="form-control"
-                    placeholder="Ex: 07 25 57 25 50"
+                    placeholder="07 25 57 25 50"
+                    dir="ltr"
                   />
                 </div>
 
-                {/* 5. Email */}
                 <div className="col-12">
                   <label className="form-label fw-bold small text-secondary mb-1">
                     <i className="bi bi-envelope-fill me-1 text-primary" />
-                    Adresse Email *
+                    {arabic ? 'البريد الإلكتروني *' : 'Adresse Email *'}
                   </label>
                   <input
                     type="email"
@@ -263,15 +286,15 @@ function QuoteModal({ isOpen, onClose, initialData }) {
                     onChange={handleChange}
                     required
                     className="form-control"
-                    placeholder="Ex: contact@exemple.com"
+                    placeholder="contact@exemple.com"
+                    dir="ltr"
                   />
                 </div>
 
-                {/* 6. Sujet / Message / Détails du besoin */}
                 <div className="col-12">
                   <label className="form-label fw-bold small text-secondary mb-1">
                     <i className="bi bi-chat-text-fill me-1 text-primary" />
-                    Sujet & Détails de Votre Demande *
+                    {arabic ? 'تفاصيل الطلب *' : 'Sujet & Détails de Votre Demande *'}
                   </label>
                   <textarea
                     name="message"
@@ -280,12 +303,13 @@ function QuoteModal({ isOpen, onClose, initialData }) {
                     onChange={handleChange}
                     required
                     className="form-control"
-                    placeholder="Précisez la superficie (m²), ville/adresse, date souhaitée ou toute consigne particulière..."
+                    placeholder={arabic
+                      ? 'اذكر المساحة التقريبية (م²)، الحي أو المدينة، والموعد المفضل...'
+                      : 'Précisez la superficie (m²), ville/adresse, date souhaitée ou toute consigne particulière...'}
                   />
                 </div>
               </div>
 
-              {/* Submit Button */}
               <div className="mt-4 d-flex flex-column gap-2">
                 <button
                   type="submit"
@@ -295,21 +319,21 @@ function QuoteModal({ isOpen, onClose, initialData }) {
                   {loading ? (
                     <span>
                       <span className="spinner-border spinner-border-sm me-2" role="status" />
-                      Envoi en cours...
+                      {arabic ? 'جاري الإرسال...' : 'Envoi en cours...'}
                     </span>
                   ) : (
                     <span>
                       <i className="bi bi-send-fill me-2" />
-                      Envoyer Ma Demande de Devis
+                      {arabic ? 'إرسال طلب عرض السعر' : 'Envoyer Ma Demande de Devis'}
                     </span>
                   )}
                 </button>
 
                 <div className="text-center pt-2">
                   <span className="small text-muted">
-                    Besoin urgent ? Appelez-nous directement au{' '}
-                    <a href="tel:0725572550" className="fw-bold text-primary text-decoration-none">
-                      07 25 57 25 50
+                    {arabic ? 'طلب مستعجل؟ اتصل بنا مباشرة على ' : 'Besoin urgent ? Appelez-nous directement au '}
+                    <a href="tel:0725572550" className="fw-bold text-primary text-decoration-none" onClick={() => trackConversion('call_quote_modal')}>
+                      <bdi dir="ltr">07 25 57 25 50</bdi>
                     </a>
                   </span>
                 </div>

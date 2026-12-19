@@ -1,3 +1,4 @@
+import { CAR_WASH_IMAGE, CAR_WASH_PATH, CAR_WASH_TITLE } from '../data/carWashService';
 import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
@@ -5,7 +6,8 @@ import { Breadcrumbs, QuoteActions } from '../components/LocalPageSections';
 import ServiceCardImage from '../components/ServiceCardImage';
 import { buildBreadcrumbSchema, buildFaqSchema, buildOrganizationSchema, buildWebPageSchema } from '../seo/schemas';
 import { getServiceSlug } from '../data/servicesData';
-import { responsiveImage } from '../utils/resolveMediaPath';
+import { resolveMediaPath, responsiveImage } from '../utils/resolveMediaPath';
+import { specializedServicePath, specializedServiceCatalog } from '../data/specializedServiceCatalog';
 
 const faqs = [
   { q: 'Intervenez-vous 7j/7 ?', a: 'Oui, EMAS Nettoyage organise les passages selon vos contraintes, y compris tot le matin, le soir ou le week-end.' },
@@ -19,7 +21,7 @@ function ServicesPage() {
   const { content } = useSiteData();
 
   return (
-    <>
+    <main>
       <Seo
         title="Nos services de nettoyage au Maroc"
         description="Comparez les prestations EMAS : ménage à domicile, nettoyage de bureaux, fin de chantier, vitres, panneaux solaires, textiles et rénovation des sols."
@@ -84,6 +86,22 @@ function ServicesPage() {
                 </div>
               </div>
             ))}
+            <div className="col-12 col-md-6 col-lg-4">
+              <div className="home-service-card h-100">
+                <div className="home-service-image-wrap">
+                  <img className="home-service-img" src={resolveMediaPath(CAR_WASH_IMAGE)}
+                    alt="Nettoyage d’un siège de voiture en tissu" width="1200" height="800" loading="lazy" decoding="async" />
+                </div>
+                <div className="home-service-body">
+                  <h3 className="m-0">
+                    <Link to={CAR_WASH_PATH} className="home-service-title">
+                      <span>{CAR_WASH_TITLE}</span><i className="bi bi-arrow-right" aria-hidden="true" />
+                    </Link>
+                  </h3>
+                  <p>Lavage intérieur et extérieur sur une place privée autorisée, avec nettoyage des sièges selon le textile.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -99,6 +117,8 @@ function ServicesPage() {
                   loading="lazy"
                   decoding="async"
                   alt="Équipe professionnelle et femmes de ménage EMAS Nettoyage"
+                  width="1000"
+                  height="667"
                   className="showcase-main-photo"
                 />
                 <div className="showcase-float-card">
@@ -113,11 +133,11 @@ function ServicesPage() {
               </div>
               <div className="showcase-sub-gallery">
                 <div className="showcase-sub-img-wrap">
-                  <img {...responsiveImage('/services/bureaux-3.webp', '', '(max-width: 576px) 45vw, 260px')} alt="Agents de nettoyage en intervention entreprise" loading="lazy" decoding="async" />
+                  <img {...responsiveImage('/services/bureaux-3.webp', '', '(max-width: 576px) 45vw, 260px')} alt="Agents de nettoyage en intervention entreprise" width="736" height="981" loading="lazy" decoding="async" />
                   <div className="showcase-sub-caption">Entretien Soigné & Discret</div>
                 </div>
                 <div className="showcase-sub-img-wrap">
-                  <img {...responsiveImage('/services/chantier-1.webp', '', '(max-width: 576px) 45vw, 260px')} alt="Femmes de ménage et équipe fin de chantier" loading="lazy" decoding="async" />
+                  <img {...responsiveImage('/services/chantier-1.webp', '', '(max-width: 576px) 45vw, 260px')} alt="Femmes de ménage et équipe fin de chantier" width="1024" height="935" loading="lazy" decoding="async" />
                   <div className="showcase-sub-caption">Intervention en Équipe</div>
                 </div>
               </div>
@@ -205,7 +225,7 @@ function ServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="equipment-showcase-card">
                 <div className="equipment-card-img-wrap">
-                  <img {...responsiveImage('/services/sols-1.webp', '', '(max-width: 767px) 92vw, 280px')} alt="Monobrosse industrielle lustrage et décapage marbre" loading="lazy" decoding="async" />
+                  <img {...responsiveImage('/services/sols-1.webp', '', '(max-width: 767px) 92vw, 280px')} alt="Monobrosse industrielle lustrage et décapage marbre" width="819" height="1024" loading="lazy" decoding="async" />
                   <span className="equipment-badge-overlay">Sols & Marbre</span>
                 </div>
                 <div className="equipment-card-content">
@@ -220,7 +240,7 @@ function ServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="equipment-showcase-card">
                 <div className="equipment-card-img-wrap">
-                  <img {...responsiveImage('/services/canapes-1.webp', '', '(max-width: 767px) 92vw, 280px')} alt="Injecteur-extracteur nettoyage canapé et tapis" loading="lazy" decoding="async" />
+                  <img {...responsiveImage('/services/canapes-1.webp', '', '(max-width: 767px) 92vw, 280px')} alt="Injecteur-extracteur nettoyage canapé et tapis" width="1024" height="810" loading="lazy" decoding="async" />
                   <span className="equipment-badge-overlay">Textiles & Meubles</span>
                 </div>
                 <div className="equipment-card-content">
@@ -235,7 +255,7 @@ function ServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="equipment-showcase-card">
                 <div className="equipment-card-img-wrap">
-                  <img {...responsiveImage('/services/vitres-1.webp', '', '(max-width: 767px) 92vw, 280px')} alt="Perche télescopique nettoyage vitres en hauteur" loading="lazy" decoding="async" />
+                  <img {...responsiveImage('/services/vitres-1.webp', '', '(max-width: 767px) 92vw, 280px')} alt="Perche télescopique nettoyage vitres en hauteur" width="819" height="1024" loading="lazy" decoding="async" />
                   <span className="equipment-badge-overlay">Vitrerie Haute Précision</span>
                 </div>
                 <div className="equipment-card-content">
@@ -250,7 +270,7 @@ function ServicesPage() {
             <div className="col-md-6 col-lg-3">
               <div className="equipment-showcase-card">
                 <div className="equipment-card-img-wrap">
-                  <img {...responsiveImage('/materiel-pro.webp', '', '(max-width: 767px) 92vw, 280px')} alt="Produits écologiques et aspirateurs HEPA" loading="lazy" decoding="async" />
+                  <img {...responsiveImage('/materiel-pro.webp', '', '(max-width: 767px) 92vw, 280px')} alt="Produits écologiques et aspirateurs HEPA" width="1000" height="1500" loading="lazy" decoding="async" />
                   <span className="equipment-badge-overlay">Hygiène & Santé</span>
                 </div>
                 <div className="equipment-card-content">
@@ -265,16 +285,29 @@ function ServicesPage() {
         </div>
       </section>
 
+      <section className="container py-5" id="services-specialises">
+        <h2 className="h3 fw-bold text-primary">Services de nettoyage spécialisés</h2>
+        <div className="row g-3">
+          {specializedServiceCatalog.map(({ slug, title, intro }) => (
+            <div className="col-md-6" key={slug}>
+              <div className="border rounded-4 p-3 h-100">
+                <h3 className="h5"><Link to={specializedServicePath(slug)}>{title}</Link></h3>
+                <p className="mb-0">{intro}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
       <section className="section light-area">
         <div className="container">
-          <h2 className="section-title">Questions Frequentes</h2>
+          <h2 className="section-title">Questions Fréquentes</h2>
           <div className="row g-3 mt-2">
-            {faqs.map((item) => (
+            {faqs.map((item, idx) => (
               <div className="col-md-6" key={item.q}>
-                <div className="faq-item h-100">
-                  <h3 className="h6">{item.q}</h3>
-                  <p>{item.a}</p>
-                </div>
+                <details className="faq-item faq-clickable h-100" open={idx === 0}>
+                  <summary className="faq-toggle"><span>{item.q}</span></summary>
+                  <p className="faq-answer">{item.a}</p>
+                </details>
               </div>
             ))}
           </div>
@@ -283,14 +316,14 @@ function ServicesPage() {
 
       <section className="section cta-band">
         <div className="container text-center">
-          <h2>Besoin d un service specifique ?</h2>
-          <p className="mb-4">Notre equipe vous oriente rapidement vers la prestation de nettoyage la plus adaptee.</p>
-          <Link to="/contact" className="btn btn-emergency" onClick={(event) => { event.preventDefault(); window.dispatchEvent(new Event('cmpf-open-book-panel')); }}>
+          <h2>Besoin d’un service spécifique ?</h2>
+          <p className="mb-4">Notre équipe vous oriente rapidement vers la prestation de nettoyage la plus adaptée.</p>
+          <Link to="/contact" className="btn btn-emergency">
             Demander un Devis
           </Link>
         </div>
       </section>
-    </>
+    </main>
   );
 }
 

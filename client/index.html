@@ -10,6 +10,10 @@
     <link data-home-preload rel="preload" as="image" href="%BASE_URL%hero-mobile.webp" media="(max-width: 767.98px)" fetchpriority="high" />
     <link data-home-preload rel="preload" as="image" href="%BASE_URL%hero.webp" media="(min-width: 768px)" fetchpriority="high" />
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" /></noscript>
     <link rel="icon" type="image/png" sizes="96x96" href="/emas-tab-logo.png" />
     <link rel="apple-touch-icon" href="/logo.png" />
     <noscript><style>#root [style*="opacity:0"] { opacity: 1 !important; transform: none !important; }</style></noscript>
@@ -21,18 +25,17 @@
       gtag('js', new Date());
       gtag('config', 'AW-18363723978');
       function gtag_report_conversion(url) {
-        var callback = function () {
-          if (typeof(url) != 'undefined') {
-            window.location = url;
-          }
-        };
         if (typeof gtag === 'function') {
           gtag('event', 'conversion', {
             'send_to': 'AW-18363723978/A8GVCMXEtOQcEMrhwLRE',
-            'event_callback': callback
+            'event_callback': function () {
+              if (typeof url !== 'undefined' && url) {
+                window.location = url;
+              }
+            }
           });
         }
-        return false;
+        return !url;
       }
     </script>
   </head>

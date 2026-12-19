@@ -3,9 +3,17 @@
   "framework": null,
   "buildCommand": "npm run vercel-build",
   "outputDirectory": "client/dist",
+  "functions": {
+    "api/index.js": { "includeFiles": "client/{dist/.vite/blog-shell.html,public/sitemap.xml}" }
+  },
   "routes": [
-    { "src": "/admin/blog", "headers": { "Location": "/admin" }, "status": 308 },
+    { "src": "/sitemap.xml", "dest": "/api/index?__route=sitemap" },
+    { "src": "/admin/blog(?:/.*)?", "dest": "/admin.html" },
+    { "src": "/(?:estimation|estimer|simulateur(?:-devis)?)/?", "headers": { "Location": "/contact" }, "status": 301 },
     { "src": "/services-entreprises/.+", "headers": { "Location": "/services-entreprises" }, "status": 308 },
+    { "src": "/services/lavage-voiture-a-domicile/(casablanca|maroc)/", "headers": { "Location": "/services/lavage-voiture-a-domicile/$1" }, "status": 308 },
+    { "src": "/services/lavage-voiture-a-domicile/(casablanca|maroc)", "dest": "/services/lavage-voiture-a-domicile/$1.html" },
+    { "src": "/services/([^/]+)/(?:casablanca|maroc)/?", "headers": { "Location": "/services/$1" }, "status": 308 },
     { "src": "/(.+)/", "headers": { "Location": "/$1" }, "status": 308 },
     { "src": "/(.+)\\.html", "headers": { "Location": "/$1" }, "status": 308 },
     { "src": "/api/(.*)", "dest": "/api/index" },
@@ -22,6 +30,7 @@
     },
     { "handle": "filesystem" },
     { "src": "/([^.]+)", "dest": "/$1.html", "check": true },
+    { "src": "/blog/([^/]+)", "dest": "/api/index?__ssrBlog=$1" },
     { "src": "/.*", "dest": "/404.html", "status": 404 }
   ]
 }

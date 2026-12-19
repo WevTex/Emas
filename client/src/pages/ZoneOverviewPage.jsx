@@ -1,10 +1,12 @@
 import { Link, useParams } from 'react-router-dom';
 import Seo from '../components/Seo';
+import ChantiersSection from '../components/ChantiersSection';
 import { Breadcrumbs, InterventionSteps, LocalFaq, NearbyZones, QuoteActions } from '../components/LocalPageSections';
-import { localAreaPhrase, localAreas, localServicePath } from '../data/localServiceAreas';
+import { localAreaPhrase, localAreas } from '../data/localServiceAreas';
 import { detailedServices } from '../data/servicesData';
-import { localServiceProfiles } from '../data/localServiceProfiles';
+import { canonicalServicePath, isConsolidatedArea, isIndexableLocalCombo, localServiceProfiles } from '../data/localServiceProfiles';
 import { describeZone, zoneBreadcrumbs, zoneFaqs } from '../data/zoneEditorial';
+import { specializedServicePath, specializedServiceCatalog } from '../data/specializedServiceCatalog';
 import { buildBreadcrumbSchema, buildFaqSchema, buildOrganizationSchema, buildWebPageSchema } from '../seo/schemas';
 import { buildLocalDescription } from '../seo/localDescription';
 import NotFoundPage from './NotFoundPage';
@@ -17,11 +19,13 @@ export default function ZoneOverviewPage() {
   const path = `/zones/${area.slug}`;
   const phrase = localAreaPhrase(area);
   const title = `Société de nettoyage ${phrase} – Devis gratuit`;
+  const seoTitle = title.length <= 60 ? title : `Nettoyage ${phrase} – Devis gratuit`.slice(0, 60);
   const description = buildLocalDescription('Nettoyage de vitres, bureaux et logements, et remise en état après travaux', phrase);
   const details = describeZone(area);
   const breadcrumbs = zoneBreadcrumbs(area);
   const faqs = zoneFaqs(area, details);
   const services = detailedServices.filter(({ slug }) => Object.hasOwn(localServiceProfiles, slug));
+  const specialties = specializedServiceCatalog.filter(({ zoneSlugs }) => zoneSlugs.includes(area.slug));
   const steps = [
     { title: 'Décrire la demande', desc: `Indiquez le bâtiment, la surface et la date à laquelle les lieux doivent être prêts. ${details.planning}` },
     { title: 'Préparer les accès et nettoyer', desc: `${area.access} L’équipe valide ensuite les protections, l’ordre de passage et le matériel à utiliser.` },
@@ -30,7 +34,7 @@ export default function ZoneOverviewPage() {
 
   return (
     <main>
-      <Seo title={title} path={path} description={description} structuredData={[
+      <Seo title={seoTitle} path={path} description={description} image="/hero.webp" structuredData={[
         buildOrganizationSchema(),
         buildWebPageSchema({ name: title, path, description }),
         buildBreadcrumbSchema(breadcrumbs),
@@ -50,10 +54,23 @@ export default function ZoneOverviewPage() {
         <p>{details.priorities}</p>
         <p>{details.services}</p>
         <ul className="silo-link-grid">
-          {services.map(({ slug, title: serviceTitle }) => (
-            <li key={slug}><Link to={localServicePath(slug, area.slug)}>{serviceTitle}</Link></li>
-          ))}
+          {services.map(({ slug, title: serviceTitle }) => {
+            const target = isConsolidatedArea(area.slug) || isIndexableLocalCombo(slug, area)
+              ? canonicalServicePath(slug, area.slug)
+              : `/services/${slug}`;
+            return <li key={slug}><Link to={target}>{serviceTitle}</Link></li>;
+          })}
         </ul>
+        {specialties.length > 0 && (
+          <>
+            <h3 className="h5 mt-4">Prestations spécialisées {phrase}</h3>
+            <ul className="silo-link-grid">
+              {specialties.map(({ slug, title }) => (
+                <li key={slug}><Link to={specializedServicePath(slug)}>{title}</Link></li>
+              ))}
+            </ul>
+          </>
+        )}
       </section>
       <section className="section py-5 bg-light" data-editorial="standards">
         <div className="container">
@@ -69,6 +86,7 @@ export default function ZoneOverviewPage() {
         </section>
       )}
       <InterventionSteps title={`Une intervention en trois étapes ${phrase}`} steps={steps} />
+      <ChantiersSection area={area} nearbyAreas={details.nearby} />
       <LocalFaq title={`Vos questions sur le nettoyage ${phrase}`} items={faqs} />
       <NearbyZones title={area.group === 'pays' ? 'Casablanca et les secteurs desservis' : undefined} areas={details.nearby} />
     </main>

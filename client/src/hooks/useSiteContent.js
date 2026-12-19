@@ -37,6 +37,11 @@ export const useSiteContent = () => {
   };
 
   useEffect(() => {
+    const shouldFetchCms = import.meta.env.VITE_ENABLE_CMS_FETCH === 'true'
+      || window.location.pathname.startsWith('/admin')
+      || Boolean(localStorage.getItem('cmpf_admin_token'));
+    if (!shouldFetchCms) return;
+
     const loadContent = async () => {
       try {
         const response = await axios.get(`${apiBaseUrl}/api/site-content`);

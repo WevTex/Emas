@@ -2,7 +2,7 @@ export const fallbackData = {
   company: 'EMAS Nettoyage',
   phone: '+212 725 57 25 50',
   phones: ['+212 725 57 25 50'],
-  email: 'noureddinema03@gmail.com',
+  email: 'contact@emas.ma',
   hero: {
     title: 'Société de nettoyage à Casablanca',
     subtitle:
@@ -23,7 +23,7 @@ export const fallbackData = {
     {
       slug: 'nettoyage-de-vitres',
       title: 'Nettoyage de Vitres',
-      description: 'Lavage professionnel de vitres, vitrines de magasins, baies vitrees et facades avec equipement adapte et finition sans traces.',
+      description: 'Lavage professionnel de vitres, vitrines de magasins, baies vitrées et façades avec équipement adapté et finition sans traces.',
       icon: 'bi-window',
       image: '/services/vitres-1.jpg',
       images: [
@@ -34,8 +34,8 @@ export const fallbackData = {
     },
     {
       slug: 'canapes-tapis-moquettes',
-      title: 'Canapes, Tapis et Moquettes',
-      description: 'Nettoyage en profondeur par injection-extraction, elimination des taches tenaces, acariens et odeurs sur tous textiles d interieur.',
+      title: 'Canapés, Tapis et Moquettes',
+      description: 'Nettoyage en profondeur par injection-extraction, élimination des taches tenaces, acariens et odeurs sur tous textiles d’intérieur.',
       icon: 'bi-brush',
       image: '/services/canapes-1.jpg',
       images: [
@@ -46,8 +46,8 @@ export const fallbackData = {
     },
     {
       slug: 'grand-menage',
-      title: 'Grand Menage',
-      description: 'Remise en propre integrale et approfondie pour appartements et villas, avant ou apres demenagement, fetes ou longue fermeture.',
+      title: 'Grand Ménage',
+      description: 'Remise en propre intégrale et approfondie pour appartements et villas, avant ou après déménagement, fêtes ou longue fermeture.',
       icon: 'bi-stars',
       image: '/services/grand-menage-1.png',
       images: [
@@ -59,7 +59,7 @@ export const fallbackData = {
     {
       slug: 'nettoyage-fin-de-chantier',
       title: 'Nettoyage Fin de Chantier',
-      description: 'Evacuation de poussiere fine, decapage des sols, elimination des traces de peinture, ciment et platre pour un espace pret a habiter.',
+      description: 'Évacuation de poussière fine, décapage des sols, élimination des traces de peinture, ciment et plâtre pour un espace prêt à habiter.',
       icon: 'bi-cone-striped',
       image: '/services/chantier-1.jpg',
       images: [
@@ -71,7 +71,7 @@ export const fallbackData = {
     {
       slug: 'traitement-cristallisation-des-sols',
       title: 'Traitement et Cristallisation des Sols',
-      description: 'Decapage approfondi, poncage, lustrage et cristallisation pour redonner eclat et brillance au marbre, carrelage et parquets.',
+      description: 'Décapage approfondi, ponçage, lustrage et cristallisation pour redonner éclat et brillance au marbre, carrelage et parquets.',
       icon: 'bi-grid-3x3-gap-fill',
       image: '/services/sols-1.jpg',
       images: [
@@ -83,7 +83,7 @@ export const fallbackData = {
     {
       slug: 'nettoyage-de-bureaux',
       title: 'Nettoyage de Bureaux et Locaux',
-      description: 'Entretien quotidien ou periodique des espaces de travail, open spaces, salles de reunion, commerces et sanitaires professionnels.',
+      description: 'Entretien quotidien ou périodique des espaces de travail, open spaces, salles de réunion, commerces et sanitaires professionnels.',
       icon: 'bi-building-check',
       image: '/services/bureaux-1.png',
       images: [
@@ -106,33 +106,33 @@ export const fallbackData = {
     }
   ],
   story: {
-    heading: 'Une Equipe de Nettoyage Complete et Reactive',
+    heading: 'Une Équipe de Nettoyage Complète et Réactive',
     content:
-      'EMAS Nettoyage organise des interventions adaptees aux particuliers, entreprises, syndics, commerces et sites industriels. Nous preparons le planning, les produits, le materiel et le controle qualite afin de garantir un service propre, ponctuel et discret.',
+      'EMAS Nettoyage organise des interventions adaptées aux particuliers, entreprises, syndics, commerces et sites industriels. Nous préparons le planning, les produits, le matériel et le contrôle qualité afin de garantir un service propre, ponctuel et discret.',
     image: '1.jpeg'
   },
   fleet: [
     {
-      name: 'Equipe Domicile',
+      name: 'Équipe Domicile',
       image: '2.jpeg',
-      details: ['Entretien regulier', 'Produits adaptes', 'Intervention ponctuelle', 'Equipe de confiance']
+      details: ['Entretien régulier', 'Produits adaptés', 'Intervention ponctuelle', 'Équipe de confiance']
     },
     {
-      name: 'Equipe Professionnelle',
+      name: 'Équipe Professionnelle',
       image: '3.jpeg',
-      details: ['Bureaux et commerces', 'Planning flexible', 'Materiel professionnel', 'Controle qualite']
+      details: ['Bureaux et commerces', 'Planning flexible', 'Matériel professionnel', 'Contrôle qualité']
     },
     {
-      name: 'Equipe Chantier et Grand Nettoyage',
+      name: 'Équipe Chantier et Grand Nettoyage',
       image: '4.jpeg',
-      details: ['Fin de travaux', 'Vitres et sols', 'Tapis et canapes', 'Desinfection']
+      details: ['Fin de travaux', 'Vitres et sols', 'Tapis et canapés', 'Désinfection']
     }
   ],
   gallery: ['5.jpeg', '6.jpeg', '7.jpeg', '8.jpeg', '9.jpeg', '10.jpeg'],
   stats: [
-    { label: 'Espaces Nettoyes', value: '1200+' },
+    { label: 'Espaces Nettoyés', value: '1200+' },
     { label: 'Interventions Mensuelles', value: '350+' },
-    { label: 'Agents Formes', value: '80+' },
+    { label: 'Agents Formés', value: '80+' },
     { label: 'Clients Satisfaits', value: '98%' }
   ],
   partners: [
@@ -147,17 +147,17 @@ export const fallbackData = {
     {
       name: 'Client Particulier',
       role: 'Grand Nettoyage Domicile',
-      text: 'Equipe ponctuelle, travail soigne et maison rendue impeccable apres l intervention.'
+      text: 'Équipe ponctuelle, travail soigné et maison rendue impeccable après l’intervention.'
     },
     {
       name: 'Responsable Bureau',
       role: 'Entretien Professionnel',
-      text: 'EMAS Nettoyage garde nos locaux propres avec regularite, discretion et un vrai sens du detail.'
+      text: 'EMAS Nettoyage garde nos locaux propres avec régularité, discrétion et un vrai sens du détail.'
     },
     {
       name: 'Partenaire Syndic',
       role: 'Espaces Communs',
-      text: 'Service fiable pour les halls, escaliers, vitres et parkings. Les residents voient la difference.'
+      text: 'Service fiable pour les halls, escaliers, vitres et parkings. Les résidents voient la différence.'
     }
   ]
 };

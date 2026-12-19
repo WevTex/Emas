@@ -1,18 +1,28 @@
 import { useContext, useEffect } from 'react';
 import { SITE_NAME, toAbsoluteUrl } from '../seo/site';
 import { serializeStructuredData, StructuredDataContext } from '../seo/structuredData';
+import { findLocalePair } from '../data/pageLocales';
+import { optimizedPhoto } from '../utils/resolveMediaPath';
 
-function SeoHead({ title, description, path = '/', image, type = 'website', keywords, noindex = false, structuredData = [], language = 'fr', alternates }) {
-  const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
-  const canonicalUrl = toAbsoluteUrl(path);
-  const socialImage = toAbsoluteUrl(image || '/logo.png');
+function formatSeoTitle(title) {
+  if (!title) return SITE_NAME;
+  const trimmed = title.trim();
+  if (/emas|إيماس/i.test(trimmed)) return trimmed;
+  const full = `${trimmed} | ${SITE_NAME}`;
+  if (full.length <= 60) return full;
+  const compact = `${trimmed} | EMAS`;
+  if (compact.length <= 60) return compact;
+  return trimmed;
+}
+
+function SeoHead({ title, description, path = '/', canonicalPath, image, type = 'website', publishedAt, modifiedAt, keywords, noindex = false, structuredData = [], language = 'fr', alternates }) {
+  const pageTitle = formatSeoTitle(title);
+  const localizedPaths = alternates ?? findLocalePair(path);
+  const canonicalUrl = toAbsoluteUrl(canonicalPath || path);
+  const socialImage = toAbsoluteUrl(optimizedPhoto(image || '/hero.webp'));
   const buildSchemas = useContext(StructuredDataContext);
-  const schemaMarkup = noindex ? '[]' : serializeStructuredData(structuredData);
-  if (buildSchemas && !noindex) buildSchemas.push(...structuredData);
-
-  useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
+  const schemaMarkup = serializeStructuredData(structuredData);
+  if (buildSchemas) buildSchemas.push(...structuredData);
 
   useEffect(() => {
     document.head.querySelectorAll('script[data-seo-schema]').forEach((element) => element.remove());
@@ -33,13 +43,15 @@ function SeoHead({ title, description, path = '/', image, type = 'website', keyw
       {description && <meta name="description" content={description} />}
       {keywords && <meta name="keywords" content={keywords} />}
       <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+      {(!noindex || canonicalPath) && <link rel="canonical" href={canonicalUrl} />}
       {!noindex && (
         <>
-          <link rel="canonical" href={canonicalUrl} />
-          {alternates && Object.entries(alternates).map(([locale, alternatePath]) => (
+          {localizedPaths && Object.entries(localizedPaths).map(([locale, alternatePath]) => (
             <link key={locale} rel="alternate" hrefLang={locale} href={toAbsoluteUrl(alternatePath)} />
           ))}
           <meta property="og:type" content={type} />
+          {publishedAt && <meta property="article:published_time" content={publishedAt} />}
+          {modifiedAt && <meta property="article:modified_time" content={modifiedAt} />}
           <meta property="og:title" content={pageTitle} />
           <meta property="og:description" content={description} />
           <meta property="og:url" content={canonicalUrl} />
