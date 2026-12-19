@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import ServiceCardImage from '../components/ServiceCardImage';
+import CarWashServiceCard from '../components/CarWashServiceCard';
+import { CAR_WASH_AR_PATH, CAR_WASH_AR_TITLE } from '../data/carWashService';
 import IndicativePricingTable from '../components/IndicativePricingTable';
 import ChantiersSection from '../components/ChantiersSection';
 import { useSiteData } from '../context/SiteDataContext';
@@ -205,6 +207,7 @@ export default function ArabicHomePage() {
                   <i className="bi bi-file-earmark-text-fill me-1" /> اطلب عرض سعر مجاني
                 </button>
                 <a href="#arabic-home-services" className="btn btn-light">تصفح جميع الخدمات</a>
+                <Link to={CAR_WASH_AR_PATH} className="btn btn-light">{CAR_WASH_AR_TITLE}</Link>
               </div>
             </div>
           </div>
@@ -245,6 +248,7 @@ export default function ArabicHomePage() {
               </div>
 
               <div className="row g-4 mt-2">
+                <CarWashServiceCard arabic />
                 {arabicServices.map(([slug, label, summary], idx) => {
                   const arabicPath = serviceLocales[slug]?.[language];
                   const matchedService = getServiceBySlug(slug);

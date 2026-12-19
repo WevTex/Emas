@@ -7,6 +7,8 @@ import ChantiersSection from '../components/ChantiersSection';
 import { optimizedPhoto, resolveMediaPath, responsiveImage } from '../utils/resolveMediaPath';
 import { trackConversion } from '../utils/contactLinks';
 import ServiceCardImage from '../components/ServiceCardImage';
+import CarWashServiceCard from '../components/CarWashServiceCard';
+import { CAR_WASH_PATH, CAR_WASH_SLUG, CAR_WASH_TITLE } from '../data/carWashService';
 import { getServiceBySlug, getServiceSlug } from '../data/servicesData';
 import { guideCatalog, guidePath } from '../data/guideCatalog';
 import { specializedServiceCatalog } from '../data/specializedServiceCatalog';
@@ -175,6 +177,7 @@ function HomePage() {
                 <i className="bi bi-file-earmark-text-fill me-1" /> Demander un Devis Gratuit
               </button>
               <Link to="/services" className="btn btn-light">{content.hero.ctaSecondary}</Link>
+              <Link to={CAR_WASH_PATH} className="btn btn-light">{CAR_WASH_TITLE}</Link>
             </div>
           </div>
         </div>
@@ -216,7 +219,8 @@ function HomePage() {
           </div>
 
           <div className="row g-4 mt-2">
-            {content.services.map((service, idx) => (
+            <CarWashServiceCard />
+            {content.services.filter((service) => getServiceSlug(service) !== CAR_WASH_SLUG).map((service, idx) => (
               <div
                 key={service.title}
                 className="col-12 col-md-6 col-lg-4"

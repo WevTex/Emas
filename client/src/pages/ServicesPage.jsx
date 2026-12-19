@@ -1,12 +1,13 @@
-import { CAR_WASH_IMAGE, CAR_WASH_PATH, CAR_WASH_TITLE } from '../data/carWashService';
+import { CAR_WASH_SLUG } from '../data/carWashService';
 import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
 import { Breadcrumbs, QuoteActions } from '../components/LocalPageSections';
 import ServiceCardImage from '../components/ServiceCardImage';
+import CarWashServiceCard from '../components/CarWashServiceCard';
 import { buildBreadcrumbSchema, buildFaqSchema, buildOrganizationSchema, buildWebPageSchema } from '../seo/schemas';
 import { getServiceSlug } from '../data/servicesData';
-import { resolveMediaPath, responsiveImage } from '../utils/resolveMediaPath';
+import { responsiveImage } from '../utils/resolveMediaPath';
 import { specializedServicePath, specializedServiceCatalog } from '../data/specializedServiceCatalog';
 
 const faqs = [
@@ -64,7 +65,8 @@ function ServicesPage() {
           </div>
 
           <div className="row g-4 mt-2">
-            {content.services.map((service, idx) => (
+            <CarWashServiceCard />
+            {content.services.filter((service) => getServiceSlug(service) !== CAR_WASH_SLUG).map((service, idx) => (
               <div
                 key={service.title}
                 className="col-12 col-md-6 col-lg-4"
@@ -86,22 +88,6 @@ function ServicesPage() {
                 </div>
               </div>
             ))}
-            <div className="col-12 col-md-6 col-lg-4">
-              <div className="home-service-card h-100">
-                <div className="home-service-image-wrap">
-                  <img className="home-service-img" src={resolveMediaPath(CAR_WASH_IMAGE)}
-                    alt="Nettoyage d’un siège de voiture en tissu" width="1200" height="800" loading="lazy" decoding="async" />
-                </div>
-                <div className="home-service-body">
-                  <h3 className="m-0">
-                    <Link to={CAR_WASH_PATH} className="home-service-title">
-                      <span>{CAR_WASH_TITLE}</span><i className="bi bi-arrow-right" aria-hidden="true" />
-                    </Link>
-                  </h3>
-                  <p>Lavage intérieur et extérieur sur une place privée autorisée, avec nettoyage des sièges selon le textile.</p>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
