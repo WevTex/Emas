@@ -1,0 +1,103 @@
+/*!
+ * Subset of Bootstrap Icons v1.13.1, copyright 2019-2024 The Bootstrap Authors.
+ * Licensed under MIT (https://github.com/twbs/icons/blob/main/LICENSE).
+ */
+@font-face {
+  font-family: "bootstrap-icons";
+  font-display: block;
+  src: url("./assets/bootstrap-icons-emas.woff2") format("woff2");
+  unicode-range:
+    U+F138, U+F153, U+F199, U+F1D7, U+F1D8, U+F1DD, U+F1E2, U+F1F8,
+    U+F208, U+F249, U+F266, U+F26A, U+F270, U+F272, U+F284, U+F285,
+    U+F28B, U+F291, U+F292, U+F2D2, U+F307, U+F32C, U+F32F, U+F33A,
+    U+F344, U+F372, U+F38A, U+F38B, U+F3E2, U+F3E3, U+F3E7, U+F3F8,
+    U+F3FB, U+F406, U+F414, U+F422, U+F472, U+F47A, U+F4CF, U+F4D5,
+    U+F4DA, U+F505, U+F50F, U+F52F, U+F537, U+F543, U+F586, U+F589,
+    U+F596, U+F5A1, U+F5B4, U+F5C1, U+F5DB, U+F618, U+F620, U+F63B,
+    U+F64B, U+F64D, U+F659, U+F66B, U+F673, U+F6B0, U+F6B9, U+F724,
+    U+F775, U+F7D3, U+F84B, U+F868, U+F888;
+}
+
+.bi::before,
+[class^="bi-"]::before,
+[class*=" bi-"]::before {
+  display: inline-block;
+  font-family: bootstrap-icons !important;
+  font-style: normal;
+  font-weight: normal !important;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  vertical-align: -.125em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bi-activity::before { content: "\f66b"; }
+.bi-arrow-right::before { content: "\f138"; }
+.bi-award-fill::before { content: "\f153"; }
+.bi-bookmark-fill::before { content: "\f199"; }
+.bi-box-seam-fill::before { content: "\f7d3"; }
+.bi-brush::before { content: "\f1d8"; }
+.bi-brush-fill::before { content: "\f1d7"; }
+.bi-building::before { content: "\f1dd"; }
+.bi-building-check::before { content: "\f868"; }
+.bi-calendar-check::before { content: "\f1e2"; }
+.bi-calendar2-check::before { content: "\f1f8"; }
+.bi-calendar2-week-fill::before { content: "\f208"; }
+.bi-chat-dots-fill::before { content: "\f249"; }
+.bi-chat-text-fill::before { content: "\f266"; }
+.bi-check-circle-fill::before { content: "\f26a"; }
+.bi-check2::before { content: "\f272"; }
+.bi-check2-circle::before { content: "\f270"; }
+.bi-chevron-left::before { content: "\f284"; }
+.bi-chevron-right::before { content: "\f285"; }
+.bi-clipboard-check::before { content: "\f28b"; }
+.bi-clipboard2-check-fill::before { content: "\f724"; }
+.bi-clock-fill::before { content: "\f291"; }
+.bi-clock-history::before { content: "\f292"; }
+.bi-cone-striped::before { content: "\f2d2"; }
+.bi-dash-lg::before { content: "\f63b"; }
+.bi-door-open-fill::before { content: "\f307"; }
+.bi-envelope::before { content: "\f32f"; }
+.bi-envelope-at-fill::before { content: "\f84b"; }
+.bi-envelope-fill::before { content: "\f32c"; }
+.bi-exclamation-triangle-fill::before { content: "\f33a"; }
+.bi-facebook::before { content: "\f344"; }
+.bi-file-earmark-text::before { content: "\f38b"; }
+.bi-file-earmark-text-fill::before { content: "\f38a"; }
+.bi-gear-fill::before { content: "\f3e2"; }
+.bi-gear-wide-connected::before { content: "\f3e3"; }
+.bi-geo-alt-fill::before { content: "\f3e7"; }
+.bi-graph-up-arrow::before { content: "\f673"; }
+.bi-grid-3x3-gap-fill::before { content: "\f3f8"; }
+.bi-grid-fill::before { content: "\f3fb"; }
+.bi-hand-thumbs-up-fill::before { content: "\f406"; }
+.bi-headset::before { content: "\f414"; }
+.bi-house-check-fill::before { content: "\f888"; }
+.bi-house-door-fill::before { content: "\f422"; }
+.bi-house-heart-fill::before { content: "\f775"; }
+.bi-linkedin::before { content: "\f472"; }
+.bi-lock-fill::before { content: "\f47a"; }
+.bi-people-fill::before { content: "\f4cf"; }
+.bi-person-check-fill::before { content: "\f4d5"; }
+.bi-person-fill::before { content: "\f4da"; }
+.bi-pin-map-fill::before { content: "\f64b"; }
+.bi-plus-lg::before { content: "\f64d"; }
+.bi-question-circle::before { content: "\f505"; }
+.bi-quote::before { content: "\f6b0"; }
+.bi-receipt::before { content: "\f50f"; }
+.bi-send-fill::before { content: "\f6b9"; }
+.bi-shield-check::before { content: "\f52f"; }
+.bi-shield-lock-fill::before { content: "\f537"; }
+.bi-shop::before { content: "\f543"; }
+.bi-star-fill::before { content: "\f586"; }
+.bi-stars::before { content: "\f589"; }
+.bi-stopwatch-fill::before { content: "\f596"; }
+.bi-sun-fill::before { content: "\f5a1"; }
+.bi-telephone::before { content: "\f5c1"; }
+.bi-telephone-fill::before { content: "\f5b4"; }
+.bi-tools::before { content: "\f5db"; }
+.bi-whatsapp::before { content: "\f618"; }
+.bi-window::before { content: "\f620"; }
+.bi-x-lg::before { content: "\f659"; }

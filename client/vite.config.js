@@ -45,16 +45,23 @@ const criticalCssPlugin = (isSsrBuild) => ({
 // Use relative assets so the app works on GitHub Pages project URLs.
 export default defineConfig(({ isSsrBuild }) => ({
   base: process.env.GITHUB_ACTIONS && !process.env.VERCEL ? './' : '/',
+  server: {
+    proxy: {
+      '/api': 'http://localhost:5000',
+      '/uploads': 'http://localhost:5000',
+      '/sitemap.xml': 'http://localhost:5000'
+    }
+  },
   plugins: [react(), criticalCssPlugin(isSsrBuild)],
   build: {
     copyPublicDir: !isSsrBuild,
+    manifest: !isSsrBuild,
     rollupOptions: isSsrBuild
-      ? undefined
+      ? { output: { inlineDynamicImports: true } }
       : {
           output: {
             manualChunks: {
               'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-              'vendor-motion': ['framer-motion'],
               'vendor-http': ['axios']
             }
           }

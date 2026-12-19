@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { useSiteData } from '../context/SiteDataContext';
 import { localAreas, serviceAreaGroups } from '../data/localServiceAreas';
 import { detailedServices } from '../data/servicesData';
-import { contactLinks } from '../utils/contactLinks';
+import { contactLinks, trackConversion } from '../utils/contactLinks';
 
 export default function QuickQuoteForm({ initialArea = '', initialService = '' }) {
   const { content, apiBaseUrl } = useSiteData();
@@ -49,6 +49,7 @@ export default function QuickQuoteForm({ initialArea = '', initialService = '' }
       });
       if (!response.ok || !(await response.json()).success) throw new Error('Devis non reçu');
       setStatus('sent');
+      trackConversion('form_quick_quote');
     } catch {
       setStatus('error');
     } finally {
@@ -94,7 +95,7 @@ export default function QuickQuoteForm({ initialArea = '', initialService = '' }
                 value={phone} onChange={(event) => setPhone(event.target.value)}
               />
               {status === 'error' && (
-                <p role="alert" className="small mt-2 mb-0">L’envoi a échoué. Réessayez ou <a href={whatsapp(`Bonjour EMAS, je souhaite un devis.\n${quoteMessage}`)}>continuez sur WhatsApp</a>.</p>
+                <p role="alert" className="small mt-2 mb-0">L’envoi a échoué. Réessayez ou <a href={whatsapp(`Bonjour EMAS, je souhaite un devis.\n${quoteMessage}`)} onClick={() => trackConversion('whatsapp_quick_quote_fallback')}>continuez sur WhatsApp</a>.</p>
               )}
               <div className="d-flex gap-2 mt-3">
                 <button type="button" className="btn btn-outline-secondary" disabled={status === 'sending'} onClick={() => { setStep(1); setStatus('idle'); }}>Retour</button>

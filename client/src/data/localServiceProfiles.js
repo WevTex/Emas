@@ -16,6 +16,7 @@ export const localServiceProfiles = {
   },
   'canapes-tapis-moquettes': {
     label: 'Nettoyage de canapés, tapis et moquettes',
+    shortLabel: 'Canapés & tapis',
     searchSummary: 'Détachage de canapés, tapis, matelas et moquettes',
     intro: 'Le choix du nettoyage dépend de la fibre, du support et des taches. Indiquez la matière si elle est connue, et joignez une photo d’ensemble et une photo de l’étiquette d’entretien.',
     quote: ['Dimensions des tapis et moquettes, nombre de places ou de coussins', 'Nature des taches et produits déjà appliqués', 'Date de remise en service et possibilité d’aérer pendant le séchage'],
@@ -61,6 +62,7 @@ export const localServiceProfiles = {
   },
   'traitement-cristallisation-des-sols': {
     label: 'Traitement des sols et cristallisation du marbre',
+    shortLabel: 'Cristallisation marbre',
     searchSummary: 'Ponçage, polissage, décapage et entretien selon le revêtement',
     intro: 'Identifiez le revêtement et le résultat attendu avant de choisir un traitement. Un marbre terni, un granito rayé, un zellige encrassé et un sol PVC usé demandent chacun une méthode différente.',
     quote: ['Type de revêtement, surface et état des marches ou des bordures', 'Photos des rayures et des taches, traitements antérieurs si connus', 'Résultat souhaité et créneaux pendant lesquels le sol peut rester libre'],
@@ -186,6 +188,121 @@ export const localAdviceOverrides = {
     casablanca: 'Pour une vitrine côté rue, indiquez le créneau où l’entrée peut être dégagée. Pour les vitres d’un immeuble, joignez des photos des faces extérieures et signalez les fenêtres fixes ou les façades en hauteur.',
     maarif: 'Pour une boutique au Maârif, indiquez la largeur de la vitrine, le nombre de panneaux et les traces de stickers éventuelles. Coordonnez le passage avec la réception des livraisons si elles passent par cette même entrée.',
     'dar-bouazza': 'Pour une villa proche de la côte, indiquez quelles baies et quels garde-corps sont exposés aux embruns. Si vous souhaitez aussi le nettoyage des rails, montrez les accumulations de sable sur une photo.',
-    bouskoura: 'Pour une villa à Bouskoura, distinguez les grandes baies donnant sur le jardin, les vitrages d’escalier et les fenêtres à l’étage. Vérifiez si la face extérieure des baies peut être atteinte depuis le jardin.'
+    bouskoura: 'Pour une villa à Bouskoura, distinguez les grandes baies donnant sur le jardin, les vitrages d’escalier et les fenêtres à l’étage. Vérifiez si la face extérieure des baies peut être atteinte depuis le jardin.',
+    anfa: 'Pour les baies panoramiques et façades de villas à Anfa, signalez les verrières en hauteur ou garde-corps vitrés nécessitant des perches télescopiques à eau pure.',
+    californie: 'À Californie, précisez la hauteur des baies donnant sur piscine ou patio afin de prévoir perches télescopiques, raclette et nettoyage complet des rails aluminium.'
+  },
+  'femme-de-menage': {
+    maarif: 'Dans les immeubles animés du Maârif et de Gautier, précisez l’horaire souhaité pour récupérer les clés ou accéder via le concierge, et listez vos revêtements délicats (parquet, marbre, électroménager inox).',
+    gauthier: 'Pour un appartement ou duplex à Gauthier, indiquez si vous préférez un créneau matinal en semaine, les pièces prioritaires et les produits fournis sur place.',
+    oasis: 'Pour une maison ou villa à l’Oasis, précisez si le passage inclut la véranda, la buanderie et le nettoyage des vitrages donnant sur le jardin.',
+    mohammedia: 'À Mohammedia (centre ou secteur côtier), signalez l’humidité ou les dépôts salins sur les fenêtres afin d’adapter l’entretien régulier du logement.'
+  },
+  'grand-menage': {
+    maarif: 'Pour un grand ménage d’appartement au Maârif avant ou après déménagement, précisez l’étage, la disponibilité de l’ascenseur et l’état des placards de cuisine et volets roulants.',
+    gauthier: 'Dans les appartements anciens ou rénovés de Gauthier, signalez les moulures, parquets anciens ou menuiseries bois nécessitant des produits neutres sans abrasion.',
+    oasis: 'Pour un grand ménage complet de villa dans le quartier de l’Oasis, précisez le nombre de salles d’eau, les terrasses extérieures et les baies à dégraisser.',
+    mohammedia: 'Pour les résidences secondaires à Mohammedia avant la saison estivale, indiquez les pièces fermées depuis plusieurs mois, la terrasse et les appareils sanitaires à détartrer.'
+  },
+  'canapes-tapis-moquettes': {
+    maarif: 'Pour un nettoyage par injection-extraction au Maârif, précisez l’étage, la proximité d’un point d’eau et la matière exacte (velours, lin, microfibre ou tapis berbère en laine).',
+    cfc: 'À Casa Finance City, nous planifions l’intervention sur moquettes et fauteuils d’accueil hors heures de bureau afin que le séchage soit complet avant le lendemain matin.',
+    'sidi-maarouf': 'Pour les plateaux de bureaux à Sidi Maârouf équipés de dalles de moquette, envoyez la surface totale et précisez les zones café ou couloirs à fort passage.'
+  },
+  'traitement-cristallisation-des-sols': {
+    maarif: 'Sur les sols en marbre ou granito des appartements du Maârif, signalez les rayures profondes et les zones ternies au passage de l’entrée ou du salon pour calibrer les disques diamantés.',
+    gauthier: 'À Gauthier, de nombreux halls et salons combinent marbre crème Marfil et carrelage : un essai préalable permet de régler le cristallisant sans blanchiment des joints.',
+    oasis: 'Pour les grandes surfaces en marbre ou pierre naturelle des villas de l’Oasis, prévoyez un créneau où le rez-de-chaussée reste libre le temps du lustrage final.'
+  },
+  'nettoyage-fin-de-chantier': {
+    maarif: 'Après rénovation au Maârif, précisez si le menuisier et le peintre ont entièrement terminé leurs retouches et si l’eau et l’électricité du chantier sont bien raccordées.',
+    zenata: 'Pour les livraisons de résidences ou locaux neufs à Zenata, transmettez la surface au sol, le nombre de vitres avec étiquettes de chantier et le délai avant remise des clés.',
+    mohammedia: 'À Mohammedia, l’air marin fixe plus vite le plâtre et le ciment sur les menuiseries aluminium : signalez l’état des rails et coffres de volets dès le devis.'
+  },
+  'nettoyage-de-bureaux': {
+    belvedere: 'Pour les sièges sociaux et plateaux de Belvédère, indiquez les horaires d’ouverture des équipes et si les badges d’accès sont exigés pour le passage en début de matinée ou en soirée.',
+    oasis: 'Pour les villas transformées en bureaux à l’Oasis, détaillez le nombre de postes, salles de réunion, cuisines d’équipe et sanitaires afin d’adapter la fréquence hebdomadaire.',
+    mohammedia: 'À Mohammedia, précisez si vos locaux combinent accueil commercial, bureaux administratifs et salle de pause nécessitant un réassort hebdomadaire.'
+  },
+  'nettoyage-de-commerces': {
+    racine: 'Pour les boutiques, showrooms et instituts de Racine, nous intervenons avant l’ouverture ou après 20h afin de garder les vitrines, miroirs et sols impeccables sans gêner la clientèle.',
+    'ain-diab': 'Sur la corniche d’Aïn Diab, la priorité porte sur les terrasses, vitrines exposées au vent marin et sanitaires très sollicités en fin de journée.',
+    'marina-casablanca': 'À la Marina de Casablanca, indiquez les accès de service du centre ou de la galerie commerciale ainsi que les horaires autorisés pour l’entrée du matériel.'
+  },
+  'nettoyage-parties-communes': {
+    maarif: 'Pour les syndics d’immeubles au Maârif, précisez le nombre d’étages, la présence d’un ascenseur, l’accès au local poubelles et le créneau souhaité pour la sortie des bacs.',
+    cfc: 'Dans les résidences récentes de Casa Finance City, l’entretien met l’accent sur les halls vitrés, inox d’ascenseurs, parkings sous-sol et esplanades intérieures.',
+    bourgogne: 'Pour les copropriétés de Bourgogne proches du littoral, adaptez la fréquence de lavage des entrées et cages d’escalier pour éviter le dépôt de poussière et d’humidité.'
+  },
+  'nettoyage-panneaux-solaires': {
+    bouskoura: 'Pour les toitures de villas à Bouskoura entourées de végétation, l’accumulation de pollen et poussière justifie un lavage à l’eau déminéralisée sans détergent chimique.',
+    'dar-bouazza': 'En zone côtière à Dar Bouazza, les dépôts salins créent un film opaque sur les cellules photovoltaïques : un rinçage régulier à l’eau pure préserve le rendement sans rayer le verre.',
+    benslimane: 'Pour les exploitations agricoles ou fermes solaires près de Benslimane, indiquez le nombre total de panneaux, la hauteur de pose et la disponibilité d’un point d’eau sur place.'
   }
 };
+
+export const CONSOLIDATED_AREA_SLUGS = new Set(['casablanca', 'maroc']);
+
+export const isConsolidatedArea = (areaSlug) => CONSOLIDATED_AREA_SLUGS.has(areaSlug);
+
+export const canonicalServicePath = (serviceSlug, areaSlug) => (
+  isConsolidatedArea(areaSlug) ? `/services/${serviceSlug}` : `/services/${serviceSlug}/${areaSlug}`
+);
+
+const indexableSettingsByService = {
+  'femme-de-menage': {
+    settings: ['residential', 'coastal'],
+    areas: ['ain-chock', 'belvedere', 'bourgogne', 'hay-hassani', 'oasis', 'mohammedia', 'maarif', 'gauthier', 'centre-ville']
+  },
+  'grand-menage': {
+    settings: ['residential', 'coastal'],
+    areas: ['ain-chock', 'bourgogne', 'hay-hassani', 'oasis', 'mohammedia', 'maarif', 'gauthier', 'centre-ville']
+  },
+  'canapes-tapis-moquettes': {
+    settings: ['residential', 'coastal'],
+    areas: ['maarif', 'gauthier', 'oasis', 'hay-hassani', 'mohammedia', 'cfc', 'sidi-maarouf']
+  },
+  'nettoyage-de-vitres': {
+    settings: ['retail', 'office', 'coastal', 'industrial'],
+    areas: ['anfa', 'californie', 'bouskoura', 'racine', 'oasis', 'mohammedia']
+  },
+  'traitement-cristallisation-des-sols': {
+    settings: ['residential', 'coastal', 'office'],
+    areas: ['oasis', 'maarif', 'gauthier', 'centre-ville', 'mohammedia']
+  },
+  'nettoyage-fin-de-chantier': {
+    settings: ['residential', 'office', 'coastal', 'industrial'],
+    areas: ['maarif', 'zenata', 'oasis', 'mohammedia', 'hay-hassani']
+  },
+  'nettoyage-de-bureaux': {
+    settings: ['office', 'retail', 'industrial'],
+    areas: ['belvedere', 'mohammedia', 'oasis']
+  },
+  'nettoyage-de-commerces': {
+    settings: ['retail', 'mixed'],
+    areas: ['marina-casablanca', 'ain-diab', 'racine']
+  },
+  'nettoyage-industriel': {
+    settings: ['industrial'],
+    areas: ['mohammedia']
+  },
+  'nettoyage-panneaux-solaires': {
+    settings: ['industrial'],
+    areas: ['bouskoura', 'dar-bouazza', 'benslimane', 'mohammedia', 'zenata', 'anfa', 'californie', 'oasis', 'ain-diab', 'mansouria']
+  },
+  'nettoyage-parties-communes': {
+    settings: [],
+    areas: ['maarif', 'racine', 'gauthier', 'palmier', 'val-fleuri', 'bourgogne', 'casa-anfa', 'cfc', 'marina-casablanca', 'hay-hassani', 'oulfa', 'oasis', 'ain-chock', 'belvedere', 'mohammedia', 'zenata', 'dar-bouazza']
+  },
+  'nettoyage-evenementiel': {
+    settings: ['office', 'coastal'],
+    areas: ['gauthier', 'centre-ville', 'anfa', 'bouskoura', 'oasis', 'mohammedia']
+  }
+};
+
+export function isIndexableLocalCombo(serviceSlug, area) {
+  if (!area || isConsolidatedArea(area.slug)) return false;
+  const rules = indexableSettingsByService[serviceSlug];
+  if (!rules) return false;
+  return rules.settings.includes(area.setting) || rules.areas.includes(area.slug);
+}

@@ -5,6 +5,7 @@ import { useSiteData } from '../context/SiteDataContext';
 import Seo from '../components/Seo';
 import { serviceOptions } from '../data/serviceOptions';
 import { buildBreadcrumbSchema, buildFaqSchema, buildWebPageSchema } from '../seo/schemas';
+import { trackConversion } from '../utils/contactLinks';
 
 const contactFaqs = [
   {
@@ -40,7 +41,6 @@ function ContactPage() {
   const [loading, setLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
-  const [openFaq, setOpenFaq] = useState(0);
 
   const phoneDigits = (content?.phone || '+212 725 57 25 50').replace(/[^\d+]/g, '');
   const whatsappDigits = (content?.phone || '+212 725 57 25 50').replace(/\D/g, '');
@@ -65,8 +65,8 @@ function ContactPage() {
     setIsSuccess(false);
 
     try {
-      // 1. Direct FormSubmit dispatch to noureddinema03@gmail.com
-      await axios.post('https://formsubmit.co/ajax/noureddinema03@gmail.com', {
+      // 1. Direct FormSubmit dispatch to contact@emas.ma
+      await axios.post('https://formsubmit.co/ajax/contact@emas.ma', {
         title: formState.title,
         service: formState.service,
         name: formState.name,
@@ -111,7 +111,7 @@ function ContactPage() {
   );
 
   return (
-    <div className="contact-page-wrapper">
+    <main className="contact-page-wrapper">
       <Seo
         title="Contact et devis gratuit nettoyage Maroc"
         description="Demandez un devis de nettoyage à EMAS au Maroc. Indiquez votre ville, la prestation et vos disponibilités. Contact par formulaire, téléphone ou WhatsApp."
@@ -137,7 +137,7 @@ function ContactPage() {
           <nav aria-label="breadcrumb" className="service-breadcrumb mb-3">
             <ol className="breadcrumb mb-0">
               <li className="breadcrumb-item">
-                <a href="/"><i className="bi bi-house-door-fill me-1" /> Page d'accueil</a>
+                <Link to="/"><i className="bi bi-house-door-fill me-1" /> Page d'accueil</Link>
               </li>
               <li className="breadcrumb-item active" aria-current="page">
                 Contact & Devis
@@ -178,7 +178,7 @@ function ContactPage() {
                   </div>
                   <div className="contact-info-text">
                     <div className="contact-info-label h6">Appel Téléphonique</div>
-                    <a href={`tel:${phoneDigits}`}>07 25 57 25 50</a>
+                    <a href={`tel:${phoneDigits}`} onClick={() => trackConversion('call_contact_page')}>07 25 57 25 50</a>
                   </div>
                 </div>
 
@@ -188,7 +188,7 @@ function ContactPage() {
                   </div>
                   <div className="contact-info-text">
                     <div className="contact-info-label h6">WhatsApp Direct</div>
-                    <a href={`https://wa.me/${whatsappDigits}`} target="_blank" rel="noreferrer">
+                    <a href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent('Bonjour EMAS Nettoyage, je souhaite obtenir un devis gratuit.')}`} target="_blank" rel="noreferrer" onClick={() => trackConversion('whatsapp_contact_page')}>
                       07 25 57 25 50 (Réponse rapide)
                     </a>
                   </div>
@@ -200,7 +200,7 @@ function ContactPage() {
                   </div>
                   <div className="contact-info-text">
                     <div className="contact-info-label h6">Adresse Email</div>
-                    <a href="mailto:noureddinema03@gmail.com">noureddinema03@gmail.com</a>
+                    <a href="mailto:contact@emas.ma">contact@emas.ma</a>
                   </div>
                 </div>
 
@@ -220,18 +220,19 @@ function ContactPage() {
                   </div>
                   <div className="contact-info-text">
                     <div className="contact-info-label h6">Zones d'Intervention</div>
-                    <p>Casablanca, Rabat, Mohammedia, Marrakech et Tanger. <Link to="/fleet" className="link-light">Voir nos zones d’intervention au Maroc</Link>.</p>
+                    <p>Casablanca, Mohammedia, Dar Bouazza, Bouskoura et régions. <Link to="/zones" className="link-light">Voir toutes nos zones</Link> · <Link to="/fleet" className="link-light">Équipes & matériel</Link>.</p>
                   </div>
                 </div>
 
                 <div className="pt-3 border-top border-white border-opacity-10 mt-auto">
                   <div className="contact-social-grid">
                     <a
-                      href={`https://wa.me/${whatsappDigits}`}
+                      href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent('Bonjour EMAS Nettoyage, je souhaite obtenir un devis gratuit.')}`}
                       target="_blank"
                       rel="noreferrer"
                       className="social-btn-brand whatsapp"
                       aria-label="WhatsApp EMAS Nettoyage"
+                      onClick={() => trackConversion('whatsapp_contact_social')}
                     >
                       <i className="bi bi-whatsapp" /> WhatsApp
                     </a>
@@ -273,6 +274,7 @@ function ContactPage() {
                         target="_blank"
                         rel="noreferrer"
                         className="btn btn-success fw-bold px-4 py-2 rounded-pill shadow-sm"
+                        onClick={() => trackConversion('whatsapp_contact_success')}
                       >
                         <i className="bi bi-whatsapp me-2" />
                         Accélérer via WhatsApp
@@ -306,22 +308,8 @@ function ContactPage() {
                     )}
 
                     <div className="row g-3">
-                      {/* 1. Titre de la demande */}
-                      <div className="col-12">
-                        <label className="form-label fw-bold small text-secondary mb-1">
-                          <i className="bi bi-bookmark-fill me-1 text-primary" />
-                          Titre de la Demande
-                        </label>
-                        <input
-                          type="text"
-                          name="title"
-                          value={formState.title}
-                          onChange={handleChange}
-                          required
-                          className="form-control"
-                          placeholder="Ex: Demande de Devis - Grand Ménage"
-                        />
-                      </div>
+                      {/* 1. Titre de la demande (prérempli automatiquement) */}
+                      <input type="hidden" name="title" value={formState.title} />
 
                       {/* 2. Service / Prestation souhaitée */}
                       <div className="col-md-12">
@@ -490,6 +478,45 @@ function ContactPage() {
         </div>
       </section>
 
+      {/* Zone & Map Section */}
+      <section className="section bg-light py-5" aria-labelledby="contact-map-heading">
+        <div className="container">
+          <div className="row g-4 align-items-center">
+            <div className="col-lg-5">
+              <span className="badge px-3 py-2 rounded-pill mb-2" style={{ background: '#e1f2ff', color: '#04508d', fontWeight: 700 }}>
+                COUVERTURE GÉOGRAPHIQUE
+              </span>
+              <h2 className="section-title mb-3" id="contact-map-heading">Intervention à Casablanca et en Périphérie</h2>
+              <p className="text-secondary mb-3">
+                Nos équipes interviennent 7j/7 sur l’ensemble des arrondissements de Casablanca (Maârif, Anfa, Racine, Gauthier, Californie, Bouskoura, Dar Bouazza, Aïn Sebaâ, Sidi Maârouf, CFC) ainsi qu’à Mohammedia, Zenata et Nouaceur.
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Casablanca,+Morocco"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-outline-primary rounded-pill"
+              >
+                <i className="bi bi-geo-alt-fill me-2" aria-hidden="true" />
+                Ouvrir Casablanca sur Google Maps
+              </a>
+            </div>
+            <div className="col-lg-7">
+              <div className="rounded-4 overflow-hidden shadow-sm border bg-white">
+                <iframe
+                  title="Carte des zones d'intervention EMAS Nettoyage à Casablanca"
+                  src="https://maps.google.com/maps?q=Casablanca,Morocco&z=12&output=embed"
+                  width="100%"
+                  height="320"
+                  style={{ border: 0, display: 'block' }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ Contact */}
       <section className="section py-5" style={{ background: '#f8fafc' }}>
         <div className="container" style={{ maxWidth: '850px' }}>
@@ -500,32 +527,25 @@ function ContactPage() {
             <h2 className="section-title">Questions Fréquentes sur Nos Devis</h2>
           </div>
 
-          <div className="accordion service-faq-accordion" id="contactFaqAccordion">
-            {contactFaqs.map((faq, idx) => (
-              <div className="accordion-item mb-3 border rounded-3 overflow-hidden shadow-sm" key={idx}>
-                <h3 className="accordion-header">
-                  <button
-                    className={`accordion-button fw-bold ${openFaq === idx ? '' : 'collapsed'}`}
-                    type="button"
-                    aria-expanded={openFaq === idx}
-                    onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
-                    style={{ background: openFaq === idx ? '#f0f9ff' : '#ffffff', color: '#04508d' }}
-                  >
-                    <i className="bi bi-question-circle me-2 text-primary" />
-                    {faq.q}
-                  </button>
-                </h3>
-                <div className={`accordion-collapse collapse ${openFaq === idx ? 'show' : ''}`}>
-                  <div className="accordion-body text-secondary" style={{ lineHeight: 1.7 }}>
-                    {faq.a}
-                  </div>
-                </div>
-              </div>
+          <div className="service-faq-accordion">
+            {contactFaqs.map((faq) => (
+              <details className="p-3 mb-3 border rounded-3 bg-white shadow-sm" key={faq.q}>
+                <summary className="fw-bold" style={{ color: '#04508d', cursor: 'pointer' }}>
+                  <i className="bi bi-question-circle me-2 text-primary" />
+                  {faq.q}
+                </summary>
+                <p className="text-secondary mt-2 mb-0" style={{ lineHeight: 1.7 }}>{faq.a}</p>
+              </details>
             ))}
+          </div>
+          <div className="d-flex flex-wrap justify-content-center gap-3 mt-4">
+            <Link to="/devis-gratuit" className="btn btn-primary rounded-pill">Demander un devis gratuit</Link>
+            <Link to="/services" className="btn btn-outline-primary rounded-pill">Nos prestations</Link>
+            <Link to="/services-entreprises" className="btn btn-outline-primary rounded-pill">Offre B2B</Link>
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
 

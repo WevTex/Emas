@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import { Breadcrumbs, InterventionSteps, LocalFaq, QuoteActions } from '../components/LocalPageSections';
-import { contactLinks, QUOTE_PHONE, quoteMessage } from '../utils/contactLinks';
+import { contactLinks, QUOTE_PHONE, quoteMessage, trackConversion } from '../utils/contactLinks';
 import { responsiveImage } from '../utils/resolveMediaPath';
 import {
   buildBreadcrumbSchema,
@@ -17,7 +17,7 @@ const b2bSectors = [
     title: 'Nettoyage de bureaux et open spaces',
     badge: 'Tertiaire & Corporate',
     icon: 'bi-building',
-    image: '/services/bureaux-1.png',
+    image: '/services/bureaux-1.webp',
     description: 'Entretien quotidien ou hebdomadaire des postes de travail, dépoussiérage informatique, désinfection des salles de réunion, sanitaires et coins café.',
     features: [
       'Dépoussiérage et désinfection des écrans, claviers et bureaux',
@@ -145,7 +145,7 @@ function EnterpriseServicesPage() {
         title="Nettoyage pour entreprises au Maroc"
         description="Confiez l’entretien de vos bureaux, commerces, entrepôts ou parties communes à EMAS. Découvrez nos prestations pour entreprises et demandez un devis."
         path="/services-entreprises"
-        image="/services/bureaux-1.png"
+        image="/services/bureaux-1.webp"
         keywords="nettoyage entreprise maroc, nettoyage bureaux casablanca, entretien locaux professionnels, societe nettoyage entreprise, contrat nettoyage b2b"
         structuredData={[
           buildOrganizationSchema(),
@@ -159,8 +159,9 @@ function EnterpriseServicesPage() {
             name: 'Services de Nettoyage aux Entreprises',
             description: 'Contrats réguliers et ponctuels de nettoyage de locaux professionnels au Maroc.',
             path: '/services-entreprises',
-            image: '/services/bureaux-1.png',
-            serviceType: 'Nettoyage Entreprise B2B'
+            image: '/services/bureaux-1.webp',
+            serviceType: 'Nettoyage Entreprise B2B',
+            serviceSlug: 'nettoyage-de-bureaux'
           }),
           buildFaqSchema(b2bFaqs)
         ]}
@@ -226,7 +227,7 @@ function EnterpriseServicesPage() {
                     loading="eager"
                     fetchPriority="high"
                     decoding="sync"
-                    alt="Nettoyage bureaux et sièges d'entreprises"
+                    alt="Nettoyage bureaux et sièges d'entreprises" width="1024" height="682"
                     className="service-detail-main-img"
                   />
                   <div className="service-detail-badge-count">
@@ -266,6 +267,8 @@ function EnterpriseServicesPage() {
                     <img
                       {...responsiveImage(sector.image, '', '(max-width: 767px) 92vw, 380px')}
                       alt={sector.title}
+                      width="400"
+                      height="267"
                       loading="lazy"
                       decoding="async"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -427,6 +430,7 @@ function EnterpriseServicesPage() {
               target="_blank"
               rel="noreferrer"
               className="btn btn-success btn-lg px-4 py-3 fw-bold rounded-pill shadow"
+              onClick={() => trackConversion('whatsapp_b2b')}
             >
               <i className="bi bi-whatsapp me-2" />
               WhatsApp Entreprise: 07 25 57 25 50

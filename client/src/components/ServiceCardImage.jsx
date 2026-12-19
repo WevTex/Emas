@@ -1,5 +1,16 @@
 import { useState } from 'react';
-import { responsiveImage } from '../utils/resolveMediaPath';
+import { optimizedPhoto, resolveMediaPath, responsiveImage } from '../utils/resolveMediaPath';
+
+const cardWidths = {
+  'equipe-menage.webp': 1000,
+  'services/vitres-1.webp': 819,
+  'services/canapes-1.webp': 1024,
+  'services/chantier-1.webp': 1024,
+  'services/grand-menage-1.webp': 1024,
+  'services/sols-1.webp': 819,
+  'services/solaire-1.webp': 1024,
+  'services/bureaux-1.webp': 1024
+};
 
 function ServiceCardImage({ service, defaultIdx = 0 }) {
   const serviceTitle = (service.title || '').toLowerCase();
@@ -33,13 +44,22 @@ function ServiceCardImage({ service, defaultIdx = 0 }) {
     setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
   };
 
-  const imgProps = responsiveImage(images[currentIndex], '', '(max-width: 767px) 92vw, (max-width: 991px) 46vw, 380px');
+  const image = images[currentIndex];
+  const imgProps = responsiveImage(image, '', '(max-width: 767px) 92vw, (max-width: 991px) 46vw, 380px');
+  const optimizedPath = optimizedPhoto(image)?.replace(/^\/+/, '');
+  const cardWidth = cardWidths[optimizedPath];
+  if (cardWidth) {
+    const cardSrc = resolveMediaPath(optimizedPath.replace(/\.webp$/, '-card.webp'));
+    imgProps.srcSet = `${imgProps.src} 420w, ${cardSrc} ${cardWidth}w`;
+  }
 
   return (
     <div className="home-service-image-wrap">
       <img
         {...imgProps}
         alt={`${service.title} - ${currentIndex + 1}`}
+        width="380"
+        height="250"
         className="home-service-img"
         loading="lazy"
         decoding="async"

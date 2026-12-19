@@ -1,4 +1,16 @@
 export const QUOTE_PHONE = '+212725572550';
+export const GOOGLE_ADS_CONVERSION_ID = 'AW-18363723978/A8GVCMXEtOQcEMrhwLRE';
+
+export function trackConversion(channel = 'lead') {
+  if (typeof window === 'undefined') return;
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'conversion', {
+      send_to: GOOGLE_ADS_CONVERSION_ID,
+      event_category: 'lead',
+      event_label: channel
+    });
+  }
+}
 
 export function quoteMessage(areaPhrase = 'à Casablanca', service) {
   const request = service ? `la prestation « ${service} »` : 'un nettoyage';

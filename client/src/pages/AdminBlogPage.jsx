@@ -1,42 +1,89 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import Seo from '../components/Seo';
+import AdminBlogList from '../components/admin/AdminBlogList';
+import AdminArticleStudio from '../components/admin/AdminArticleStudio';
 import { useSiteData } from '../context/SiteDataContext';
 import { resolveMediaPath } from '../utils/resolveMediaPath';
 
 const emptyForm = {
   title: '',
+  metaTitle: '',
+  metaDescription: '',
+  slug: '',
   excerpt: '',
   content: '',
   image: '',
-  category: 'Generale',
-  author: 'Equipe EMAS',
+  imageAlt: '',
+  inlineImages: [],
+  videoUrl: '',
+  videoPoster: '',
+  youtubeUrl: '',
+  category: 'Fin de chantier',
+  author: 'Équipe EMAS Nettoyage',
+  focusKeyword: '',
+  secondaryKeywords: [],
+  relatedServices: [],
+  relatedZones: [],
+  faqs: [],
   published: true
 };
 
 const adminTokenKey = 'cmpf_admin_token';
 
+function postToForm(post) {
+  return {
+    title: post.title || '',
+    metaTitle: post.metaTitle || post.title || '',
+    metaDescription: post.metaDescription || post.excerpt || '',
+    slug: post.slug || '',
+    excerpt: post.excerpt || '',
+    content: post.content || '',
+    image: post.image || '',
+    imageAlt: post.imageAlt || post.title || '',
+    inlineImages: Array.isArray(post.inlineImages) ? post.inlineImages : [],
+    videoUrl: post.videoUrl || '',
+    videoPoster: post.videoPoster || '',
+    youtubeUrl: post.youtubeUrl || '',
+    category: post.category || 'Conseils & Prix',
+    author: post.author || 'Équipe EMAS Nettoyage',
+    focusKeyword: post.focusKeyword || '',
+    secondaryKeywords: Array.isArray(post.secondaryKeywords) ? post.secondaryKeywords : [],
+    relatedServices: Array.isArray(post.relatedServices) ? post.relatedServices : [],
+    relatedZones: Array.isArray(post.relatedZones) ? post.relatedZones : [],
+    faqs: Array.isArray(post.faqs) ? post.faqs : [],
+    published: post.published !== false
+  };
+}
+
 function AdminBlogPage() {
   const { apiBaseUrl } = useSiteData();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const cleanPath = location.pathname.replace(/\/+$/, '') || '/admin';
+  const isNewRoute = cleanPath === '/admin/blog/new';
+  const editMatch = cleanPath.match(/^\/admin\/blog\/edit\/([^/]+)$/);
+  const routeEditId = editMatch ? editMatch[1] : '';
+  const isBlogManagerRoute = cleanPath === '/admin/blog' || isNewRoute || Boolean(routeEditId);
 
   const [authToken, setAuthToken] = useState(() => localStorage.getItem(adminTokenKey) || '');
-  const [authForm, setAuthForm] = useState({ email: '', password: '' });
+  const [authForm, setAuthForm] = useState({ email: 'contact@emas.ma', password: '' });
   const [authLoading, setAuthLoading] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useState(() => (cleanPath === '/admin/blog' || isNewRoute || routeEditId ? 'posts' : 'overview'));
   const [posts, setPosts] = useState([]);
   const [overview, setOverview] = useState(null);
   const [messages, setMessages] = useState([]);
   const [messageStats, setMessageStats] = useState(null);
   const [messageFilter, setMessageFilter] = useState('all');
 
-  const [form, setForm] = useState(emptyForm);
-  const [editingId, setEditingId] = useState('');
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [indexing, setIndexing] = useState(false);
   const [message, setMessage] = useState('');
-
   const [siteForm, setSiteForm] = useState({
     company: '',
     phone: '',
@@ -49,8 +96,6 @@ function AdminBlogPage() {
     heroBackgroundImage: 'hero.jpeg'
   });
 
-  const isEditing = useMemo(() => Boolean(editingId), [editingId]);
-
   const authHeaders = useMemo(
     () => (authToken ? { Authorization: `Bearer ${authToken}` } : {}),
     [authToken]
@@ -58,38 +103,38 @@ function AdminBlogPage() {
 
   const resolveImage = (value) => resolveMediaPath(value, apiBaseUrl);
 
-  const ensureAuthError = (error) => {
+  const ensureAuthError = useCallback((error) => {
     if (error?.response?.status === 401) {
       localStorage.removeItem(adminTokenKey);
       setAuthToken('');
       setIsAuthenticated(false);
-      setMessage('Session admin expiree. Reconnectez-vous.');
+      setMessage('Session admin expirée. Reconnectez-vous.');
       return true;
     }
     return false;
-  };
+  }, []);
 
-  const loadPosts = async () => {
+  const loadPosts = useCallback(async () => {
     const response = await axios.get(`${apiBaseUrl}/api/posts?includeDrafts=true`, { headers: authHeaders });
     setPosts(response.data || []);
-  };
+  }, [apiBaseUrl, authHeaders]);
 
-  const loadOverview = async () => {
+  const loadOverview = useCallback(async () => {
     const response = await axios.get(`${apiBaseUrl}/api/admin/overview`, { headers: authHeaders });
     setOverview(response.data || null);
-  };
+  }, [apiBaseUrl, authHeaders]);
 
-  const loadMessages = async (status = messageFilter) => {
+  const loadMessages = useCallback(async (status = messageFilter) => {
     const response = await axios.get(`${apiBaseUrl}/api/admin/messages?status=${status}`, { headers: authHeaders });
     setMessages(response.data || []);
-  };
+  }, [apiBaseUrl, authHeaders, messageFilter]);
 
-  const loadMessageStats = async () => {
+  const loadMessageStats = useCallback(async () => {
     const response = await axios.get(`${apiBaseUrl}/api/admin/messages/stats`, { headers: authHeaders });
     setMessageStats(response.data || null);
-  };
+  }, [apiBaseUrl, authHeaders]);
 
-  const loadSiteContent = async () => {
+  const loadSiteContent = useCallback(async () => {
     const response = await axios.get(`${apiBaseUrl}/api/site-content`, { headers: authHeaders });
     const payload = response.data || {};
     setSiteForm({
@@ -103,11 +148,11 @@ function AdminBlogPage() {
       heroCtaSecondary: payload.hero?.ctaSecondary || '',
       heroBackgroundImage: payload.hero?.backgroundImage || 'hero.jpeg'
     });
-  };
+  }, [apiBaseUrl, authHeaders]);
 
-  const loadAll = async () => {
+  const loadAll = useCallback(async () => {
     await Promise.all([loadPosts(), loadOverview(), loadSiteContent(), loadMessages(messageFilter), loadMessageStats()]);
-  };
+  }, [loadPosts, loadOverview, loadSiteContent, loadMessages, messageFilter, loadMessageStats]);
 
   useEffect(() => {
     if (!authToken) {
@@ -125,16 +170,16 @@ function AdminBlogPage() {
     };
 
     validateSession();
-  }, [apiBaseUrl, authHeaders, authToken]);
+  }, [apiBaseUrl, authHeaders, authToken, ensureAuthError]);
 
   useEffect(() => {
     if (!isAuthenticated) return;
     loadAll().catch((error) => {
       if (!ensureAuthError(error)) {
-        setMessage('Impossible de charger les donnees admin.');
+        setMessage('Impossible de charger les données admin.');
       }
     });
-  }, [isAuthenticated, messageFilter]);
+  }, [isAuthenticated, loadAll, ensureAuthError]);
 
   const onAuthInput = (event) => {
     const { name, value } = event.target;
@@ -152,8 +197,8 @@ function AdminBlogPage() {
       localStorage.setItem(adminTokenKey, token);
       setAuthToken(token);
       setIsAuthenticated(true);
-      setAuthForm({ email: '', password: '' });
-      setMessage('Connexion admin reussie.');
+      setAuthForm((prev) => ({ ...prev, password: '' }));
+      setMessage('Connexion admin réussie.');
     } catch (error) {
       setMessage(error?.response?.data?.message || 'Erreur de connexion admin.');
       setIsAuthenticated(false);
@@ -177,13 +222,8 @@ function AdminBlogPage() {
       setOverview(null);
       setMessages([]);
       setMessageStats(null);
-      setMessage('Session fermee.');
+      setMessage('Session fermée.');
     }
-  };
-
-  const onInput = (event) => {
-    const { name, value, type, checked } = event.target;
-    setForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
   };
 
   const onSiteInput = (event) => {
@@ -191,75 +231,105 @@ function AdminBlogPage() {
     setSiteForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const uploadImage = async (file) => {
-    if (!file) return '';
-    const payload = new FormData();
-    payload.append('image', file);
-    const response = await axios.post(`${apiBaseUrl}/api/uploads/image`, payload, {
-      headers: { ...authHeaders, 'Content-Type': 'multipart/form-data' }
-    });
-    return response.data?.url || '';
-  };
-
-  const onUploadPostImage = async (event) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-
+  const uploadImage = async (file, slugHint = '') => {
+    if (!file) return null;
     setUploading(true);
-    setMessage('Upload image en cours...');
+    setMessage('Optimisation WebP et upload en cours...');
     try {
-      const url = await uploadImage(file);
-      if (url) {
-        setForm((prev) => ({ ...prev, image: url }));
-        setMessage('Image du post chargee avec succes.');
-      }
+      const payload = new FormData();
+      if (slugHint) payload.append('slug', slugHint);
+      payload.append('image', file);
+      const response = await axios.post(`${apiBaseUrl}/api/uploads/image`, payload, {
+        headers: { ...authHeaders, 'Content-Type': 'multipart/form-data' }
+      });
+      setMessage(`Image convertie (${response.data?.format || 'webp'}) et enregistrée.`);
+      return response.data;
     } catch (error) {
-      if (!ensureAuthError(error)) setMessage('Erreur upload image post.');
+      if (!ensureAuthError(error)) setMessage(error?.response?.data?.message || 'Erreur upload image.');
+      return null;
     } finally {
       setUploading(false);
-      event.target.value = '';
+    }
+  };
+
+  const uploadVideo = async (file, slugHint = '') => {
+    if (!file) return null;
+    setUploading(true);
+    setMessage('Upload vidéo en cours...');
+    try {
+      const payload = new FormData();
+      if (slugHint) payload.append('slug', slugHint);
+      payload.append('video', file);
+      const response = await axios.post(`${apiBaseUrl}/api/uploads/video`, payload, {
+        headers: { ...authHeaders, 'Content-Type': 'multipart/form-data' }
+      });
+      setMessage('Vidéo uploadée avec succès.');
+      return response.data;
+    } catch (error) {
+      if (!ensureAuthError(error)) setMessage(error?.response?.data?.message || 'Erreur upload vidéo (MP4/WebM max 50 Mo).');
+      return null;
+    } finally {
+      setUploading(false);
     }
   };
 
   const onUploadHeroImage = async (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
-
-    setUploading(true);
-    setMessage('Upload image hero en cours...');
-    try {
-      const url = await uploadImage(file);
-      if (url) {
-        setSiteForm((prev) => ({ ...prev, heroBackgroundImage: url }));
-        setMessage('Image hero chargee avec succes.');
-      }
-    } catch (error) {
-      if (!ensureAuthError(error)) setMessage('Erreur upload image hero.');
-    } finally {
-      setUploading(false);
-      event.target.value = '';
+    const result = await uploadImage(file, 'emas-hero');
+    if (result?.url) {
+      setSiteForm((prev) => ({ ...prev, heroBackgroundImage: result.url }));
     }
+    event.target.value = '';
   };
 
-  const onSubmitPost = async (event) => {
-    event.preventDefault();
+  const onSaveArticle = async (articlePayload) => {
     setLoading(true);
     setMessage('');
     try {
-      if (isEditing) {
-        await axios.put(`${apiBaseUrl}/api/posts/${editingId}`, form, { headers: authHeaders });
-        setMessage('Post modifie avec succes.');
+      if (routeEditId) {
+        await axios.put(`${apiBaseUrl}/api/posts/${routeEditId}`, articlePayload, { headers: authHeaders });
+        setMessage('Article mis à jour et sitemap actualisé.');
       } else {
-        await axios.post(`${apiBaseUrl}/api/posts`, form, { headers: authHeaders });
-        setMessage('Post cree avec succes.');
+        await axios.post(`${apiBaseUrl}/api/posts`, articlePayload, { headers: authHeaders });
+        setMessage('Nouvel article publié et ajouté au sitemap.');
       }
-      setForm(emptyForm);
-      setEditingId('');
       await Promise.all([loadPosts(), loadOverview()]);
+      navigate('/admin/blog');
     } catch (error) {
-      if (!ensureAuthError(error)) setMessage('Erreur lors de la sauvegarde du post.');
+      if (!ensureAuthError(error)) {
+        setMessage(error?.response?.data?.message || 'Erreur lors de la sauvegarde de l’article.');
+      }
     } finally {
       setLoading(false);
+    }
+  };
+
+  const onDelete = async (id) => {
+    if (!window.confirm('Supprimer cet article définitivement ?')) return;
+    try {
+      await axios.delete(`${apiBaseUrl}/api/posts/${id}`, { headers: authHeaders });
+      setMessage('Article supprimé et sitemap mis à jour.');
+      await Promise.all([loadPosts(), loadOverview()]);
+    } catch (error) {
+      if (!ensureAuthError(error)) setMessage('Erreur lors de la suppression.');
+    }
+  };
+
+  const onIndexNowSubmit = async () => {
+    setIndexing(true);
+    setMessage('Soumission en masse vers IndexNow en cours...');
+    try {
+      const response = await axios.post(`${apiBaseUrl}/api/indexnow`, {}, { headers: authHeaders });
+      const count = response.data?.submittedCount ?? 0;
+      const status = response.data?.status ?? 200;
+      setMessage(`${count} URL(s) canoniques soumises à IndexNow avec succès (HTTP ${status}).`);
+    } catch (error) {
+      if (!ensureAuthError(error)) {
+        setMessage(error?.response?.data?.message || 'Erreur lors de la soumission IndexNow.');
+      }
+    } finally {
+      setIndexing(false);
     }
   };
 
@@ -268,11 +338,7 @@ function AdminBlogPage() {
     setLoading(true);
     setMessage('');
     try {
-      const phones = siteForm.phonesText
-        .split('\n')
-        .map((line) => line.trim())
-        .filter(Boolean);
-
+      const phones = siteForm.phonesText.split('\n').map((line) => line.trim()).filter(Boolean);
       const payload = {
         company: siteForm.company,
         phone: siteForm.phone,
@@ -288,47 +354,18 @@ function AdminBlogPage() {
       };
 
       await axios.put(`${apiBaseUrl}/api/site-content`, payload, { headers: authHeaders });
-      setMessage('Parametres site mis a jour avec succes.');
+      setMessage('Paramètres site mis à jour avec succès.');
       await Promise.all([loadSiteContent(), loadOverview()]);
     } catch (error) {
-      if (!ensureAuthError(error)) setMessage('Erreur mise a jour parametres site.');
+      if (!ensureAuthError(error)) setMessage('Erreur mise à jour paramètres site.');
     } finally {
       setLoading(false);
     }
   };
 
-  const onEdit = (post) => {
-    setActiveTab('posts');
-    setEditingId(post.id);
-    setForm({
-      title: post.title || '',
-      excerpt: post.excerpt || '',
-      content: post.content || '',
-      image: post.image || '',
-      category: post.category || 'Generale',
-      author: post.author || 'Equipe EMAS',
-      published: post.published !== false
-    });
-  };
-
-  const onDelete = async (id) => {
-    if (!window.confirm('Supprimer ce post ?')) return;
-    try {
-      await axios.delete(`${apiBaseUrl}/api/posts/${id}`, { headers: authHeaders });
-      setMessage('Post supprime.');
-      await Promise.all([loadPosts(), loadOverview()]);
-    } catch (error) {
-      if (!ensureAuthError(error)) setMessage('Erreur lors de la suppression.');
-    }
-  };
-
   const onUpdateMessageStatus = async (id, status) => {
     try {
-      await axios.put(
-        `${apiBaseUrl}/api/admin/messages/${id}/status`,
-        { status },
-        { headers: authHeaders }
-      );
+      await axios.put(`${apiBaseUrl}/api/admin/messages/${id}/status`, { status }, { headers: authHeaders });
       await Promise.all([loadMessages(messageFilter), loadMessageStats(), loadOverview()]);
     } catch (error) {
       if (!ensureAuthError(error)) setMessage('Impossible de changer le statut du message.');
@@ -347,12 +384,12 @@ function AdminBlogPage() {
 
   if (!isAuthenticated) {
     return (
-      <>
-        <Seo title="Connexion Admin" description="Connexion admin EMAS." path="/admin" noindex />
+      <main>
+        <Seo title="Connexion Admin Blog" description="Espace administration SEO EMAS Nettoyage." path="/admin/blog" noindex />
         <section className="inner-hero inner-hero-contact">
           <div className="container">
-            <h1>Connexion Admin</h1>
-            <p>Connectez-vous avec email et mot de passe pour gerer le site.</p>
+            <h1>Administration Blog &amp; CMS</h1>
+            <p>Connectez-vous pour gérer vos articles SEO, médias WebP/vidéos, paramètres du site et demandes clients.</p>
           </div>
         </section>
 
@@ -361,13 +398,13 @@ function AdminBlogPage() {
             {message && <div className="admin-alert mb-4">{message}</div>}
             <div className="admin-login-wrap">
               <form className="contact-form" onSubmit={onAdminLogin}>
-                <h5 className="mb-2">Connexion Admin</h5>
+                <h2 className="h5 mb-2">Connexion Administrateur</h2>
                 <input
                   type="email"
                   name="email"
                   value={authForm.email}
                   onChange={onAuthInput}
-                  placeholder="Email admin"
+                  placeholder="Email admin (contact@emas.ma)"
                   required
                 />
                 <input
@@ -375,7 +412,7 @@ function AdminBlogPage() {
                   name="password"
                   value={authForm.password}
                   onChange={onAuthInput}
-                  placeholder="Mot de passe"
+                  placeholder="Mot de passe (ADMIN_PASSWORD)"
                   required
                 />
                 <button type="submit" className="btn btn-emergency w-100" disabled={authLoading}>
@@ -385,202 +422,228 @@ function AdminBlogPage() {
             </div>
           </div>
         </section>
-      </>
+      </main>
     );
   }
 
+  const editingPost = routeEditId ? posts.find((item) => item.id === routeEditId || item.slug === routeEditId) : null;
+  const currentTab = isBlogManagerRoute ? 'posts' : activeTab;
+
   return (
-    <>
-      <Seo title="Tableau de Bord Admin" description="Gestion du contenu EMAS." path="/admin" noindex />
+    <main>
+      <Seo title="Admin Blog SEO & CMS" description="Studio CMS EMAS Nettoyage." path={cleanPath} noindex />
 
       <section className="inner-hero inner-hero-contact">
         <div className="container d-flex justify-content-between align-items-center flex-wrap gap-3">
           <div>
-            <h1>EMAS Admin Dashboard</h1>
-            <p>Gestion centralisee: posts, contenu du site et messages contact.</p>
+            <h1>EMAS CMS &amp; Studio Blog SEO</h1>
+            <p>Gestion centralisée : éditeur d’articles SEO, médias WebP/vidéo, maillage interne et CRM.</p>
           </div>
-          <button type="button" className="btn btn-outline-light" onClick={onAdminLogout}>Deconnexion</button>
+          <button type="button" className="btn btn-outline-light" onClick={onAdminLogout}>Déconnexion</button>
         </div>
       </section>
 
       <section className="section admin-dashboard-section">
         <div className="container">
           <div className="admin-toolbar mb-4">
-            <button type="button" className={`admin-tab-btn ${activeTab === 'overview' ? 'active' : ''}`} onClick={() => setActiveTab('overview')}>Vue d ensemble</button>
-            <button type="button" className={`admin-tab-btn ${activeTab === 'posts' ? 'active' : ''}`} onClick={() => setActiveTab('posts')}>Gestion Blog</button>
-            <button type="button" className={`admin-tab-btn ${activeTab === 'site' ? 'active' : ''}`} onClick={() => setActiveTab('site')}>Parametres Site</button>
-            <button type="button" className={`admin-tab-btn ${activeTab === 'messages' ? 'active' : ''}`} onClick={() => setActiveTab('messages')}>Messages CRM</button>
+            <button
+              type="button"
+              className={`admin-tab-btn ${currentTab === 'overview' ? 'active' : ''}`}
+              onClick={() => {
+                setActiveTab('overview');
+                navigate('/admin');
+              }}
+            >
+              Vue d’ensemble
+            </button>
+            <button
+              type="button"
+              className={`admin-tab-btn ${currentTab === 'posts' ? 'active' : ''}`}
+              onClick={() => {
+                setActiveTab('posts');
+                navigate('/admin/blog');
+              }}
+            >
+              Gestion Blog ({posts.length})
+            </button>
+            <button
+              type="button"
+              className={`admin-tab-btn ${currentTab === 'site' ? 'active' : ''}`}
+              onClick={() => {
+                setActiveTab('site');
+                navigate('/admin');
+              }}
+            >
+              Paramètres Site
+            </button>
+            <button
+              type="button"
+              className={`admin-tab-btn ${currentTab === 'messages' ? 'active' : ''}`}
+              onClick={() => {
+                setActiveTab('messages');
+                navigate('/admin');
+              }}
+            >
+              Messages CRM ({overview?.contacts?.stats?.unread ?? 0})
+            </button>
           </div>
 
           {message && <div className="admin-alert mb-4">{message}</div>}
 
-          {activeTab === 'overview' && (
+          {currentTab === 'overview' && (
             <div className="row g-4">
-              <div className="col-md-6 col-xl-3"><div className="admin-kpi-card"><h6>Total Posts</h6><strong>{overview?.posts?.total ?? 0}</strong></div></div>
-              <div className="col-md-6 col-xl-3"><div className="admin-kpi-card"><h6>Posts Publies</h6><strong>{overview?.posts?.published ?? 0}</strong></div></div>
+              <div className="col-md-6 col-xl-3"><div className="admin-kpi-card"><h6>Total Articles</h6><strong>{overview?.posts?.total ?? 0}</strong></div></div>
+              <div className="col-md-6 col-xl-3"><div className="admin-kpi-card"><h6>Articles Publiés</h6><strong>{overview?.posts?.published ?? 0}</strong></div></div>
               <div className="col-md-6 col-xl-3"><div className="admin-kpi-card"><h6>Messages Total</h6><strong>{overview?.contacts?.stats?.total ?? 0}</strong></div></div>
               <div className="col-md-6 col-xl-3"><div className="admin-kpi-card"><h6>Messages Non Lus</h6><strong>{overview?.contacts?.stats?.unread ?? 0}</strong></div></div>
 
               <div className="col-lg-6">
                 <div className="admin-panel h-100">
-                  <h5>Derniers Posts</h5>
+                  <div className="d-flex justify-content-between align-items-center mb-3">
+                    <h2 className="h5 mb-0">Derniers Articles</h2>
+                    <button type="button" className="btn btn-sm btn-primary" onClick={() => navigate('/admin/blog/new')}>
+                      + Nouvel Article
+                    </button>
+                  </div>
                   <div className="admin-post-list">
                     {posts.slice(0, 6).map((post) => (
                       <div className="admin-post-item" key={post.id}>
-                        <img src={resolveImage(post.image)} alt={post.title} />
+                        <img src={resolveImage(post.image || '/3.webp')} alt={post.imageAlt || post.title} />
                         <div>
                           <strong>{post.title}</strong>
-                          <small>{post.published ? 'Publie' : 'Brouillon'}</small>
+                          <small>{post.published ? 'Publié' : 'Brouillon'} · Score {post.seoScore ?? '-'}/100</small>
                         </div>
-                        <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => onEdit(post)}>Modifier</button>
+                        <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => navigate(`/admin/blog/edit/${post.id}`)}>
+                          Modifier
+                        </button>
                       </div>
                     ))}
-                    {posts.length === 0 && <p className="mb-0">Aucun post disponible.</p>}
+                    {posts.length === 0 && <p className="mb-0">Aucun article disponible.</p>}
                   </div>
                 </div>
               </div>
 
               <div className="col-lg-6">
                 <div className="admin-panel h-100">
-                  <h5>Statistiques Messages</h5>
+                  <h2 className="h5 mb-3">Statistiques Messages</h2>
                   <ul className="check-list mb-0">
-                    <li>Aujourd hui: <strong>{messageStats?.today ?? 0}</strong></li>
-                    <li>Cette semaine: <strong>{messageStats?.week ?? 0}</strong></li>
-                    <li>Non lus: <strong>{messageStats?.unread ?? 0}</strong></li>
-                    <li>Lus: <strong>{messageStats?.read ?? 0}</strong></li>
-                    <li>Archives: <strong>{messageStats?.archived ?? 0}</strong></li>
+                    <li>Aujourd’hui : <strong>{messageStats?.today ?? 0}</strong></li>
+                    <li>Cette semaine : <strong>{messageStats?.week ?? 0}</strong></li>
+                    <li>Non lus : <strong>{messageStats?.unread ?? 0}</strong></li>
+                    <li>Lus : <strong>{messageStats?.read ?? 0}</strong></li>
+                    <li>Archivés : <strong>{messageStats?.archived ?? 0}</strong></li>
                   </ul>
                 </div>
               </div>
             </div>
           )}
 
-          {activeTab === 'posts' && (
-            <div className="row g-4">
-              <div className="col-lg-5">
-                <form className="contact-form" onSubmit={onSubmitPost}>
-                  <h5>{isEditing ? 'Modifier Post' : 'Nouveau Post'}</h5>
-                  <input name="title" value={form.title} onChange={onInput} placeholder="Titre" required />
-                  <input name="excerpt" value={form.excerpt} onChange={onInput} placeholder="Extrait" required />
-                  <textarea name="content" value={form.content} onChange={onInput} rows="6" placeholder="Contenu complet" required />
-                  <input name="image" value={form.image} onChange={onInput} placeholder="Image URL" />
-                  <div className="admin-file-upload">
-                    <label className="form-label mb-1">Ou choisir une image locale</label>
-                    <input type="file" accept="image/*" onChange={onUploadPostImage} disabled={uploading} />
-                  </div>
-                  <div className="admin-image-preview">
-                    <img src={resolveImage(form.image)} alt="Apercu du post" />
-                  </div>
-                  <input name="category" value={form.category} onChange={onInput} placeholder="Categorie" />
-                  <input name="author" value={form.author} onChange={onInput} placeholder="Auteur" />
-                  <label className="d-flex align-items-center gap-2">
-                    <input type="checkbox" name="published" checked={form.published} onChange={onInput} />
-                    Publie
-                  </label>
-                  <button type="submit" className="btn btn-emergency w-100" disabled={loading || uploading}>
-                    {loading ? 'Sauvegarde...' : isEditing ? 'Mettre a jour' : 'Publier Post'}
-                  </button>
-                  {isEditing && (
-                    <button
-                      type="button"
-                      className="btn btn-outline-secondary w-100 mt-2"
-                      onClick={() => {
-                        setEditingId('');
-                        setForm(emptyForm);
-                      }}
-                    >
-                      Annuler modification
-                    </button>
-                  )}
-                </form>
-              </div>
+          {currentTab === 'posts' && (
+            <>
+              {isNewRoute && (
+                <AdminArticleStudio
+                  key="new"
+                  initialForm={emptyForm}
+                  isEditing={false}
+                  loading={loading}
+                  uploading={uploading}
+                  resolveImage={resolveImage}
+                  onUploadImage={uploadImage}
+                  onUploadVideo={uploadVideo}
+                  onSave={onSaveArticle}
+                  onCancel={() => navigate('/admin/blog')}
+                />
+              )}
 
-              <div className="col-lg-7">
-                <div className="table-responsive">
-                  <table className="table cmpf-table">
-                    <thead>
-                      <tr>
-                        <th>Titre</th>
-                        <th>Categorie</th>
-                        <th>Statut</th>
-                        <th>Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {posts.map((post) => (
-                        <tr key={post.id}>
-                          <td>{post.title}</td>
-                          <td>{post.category || '-'}</td>
-                          <td>{post.published ? 'Publie' : 'Brouillon'}</td>
-                          <td className="d-flex gap-2">
-                            <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => onEdit(post)}>Modifier</button>
-                            <button type="button" className="btn btn-sm btn-outline-danger" onClick={() => onDelete(post.id)}>Supprimer</button>
-                          </td>
-                        </tr>
-                      ))}
-                      {posts.length === 0 && (
-                        <tr>
-                          <td colSpan="4">Aucun post disponible.</td>
-                        </tr>
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
+              {routeEditId && (
+                editingPost ? (
+                  <AdminArticleStudio
+                    key={editingPost.id}
+                    initialForm={postToForm(editingPost)}
+                    isEditing
+                    loading={loading}
+                    uploading={uploading}
+                    resolveImage={resolveImage}
+                    onUploadImage={uploadImage}
+                    onUploadVideo={uploadVideo}
+                    onSave={onSaveArticle}
+                    onCancel={() => navigate('/admin/blog')}
+                  />
+                ) : (
+                  <div className="admin-panel text-center py-4">
+                    <p className="mb-2">Chargement de l’article...</p>
+                    <button type="button" className="btn btn-sm btn-outline-secondary" onClick={() => navigate('/admin/blog')}>
+                      Retour au gestionnaire
+                    </button>
+                  </div>
+                )
+              )}
+
+              {!isNewRoute && !routeEditId && (
+                <AdminBlogList
+                  posts={posts}
+                  resolveImage={resolveImage}
+                  onEdit={(post) => navigate(`/admin/blog/edit/${post.id}`)}
+                  onDelete={onDelete}
+                  onNewArticle={() => navigate('/admin/blog/new')}
+                  onIndexNow={onIndexNowSubmit}
+                  indexing={indexing}
+                />
+              )}
+            </>
           )}
 
-          {activeTab === 'site' && (
+          {currentTab === 'site' && (
             <div className="row g-4">
               <div className="col-lg-7">
                 <form className="contact-form" onSubmit={onSaveSiteSettings}>
-                  <h5>Parametres Globaux du Site</h5>
-                  <input name="company" value={siteForm.company} onChange={onSiteInput} placeholder="Nom de societe" required />
-                  <input name="phone" value={siteForm.phone} onChange={onSiteInput} placeholder="Telephone principal" required />
-                  <textarea name="phonesText" rows="4" value={siteForm.phonesText} onChange={onSiteInput} placeholder="Un numero par ligne" />
-                  <input name="email" value={siteForm.email} onChange={onSiteInput} placeholder="Email" required />
+                  <h2 className="h5">Paramètres Globaux du Site</h2>
+                  <input name="company" value={siteForm.company} onChange={onSiteInput} placeholder="Nom de société" required />
+                  <input name="phone" value={siteForm.phone} onChange={onSiteInput} placeholder="Téléphone principal" required />
+                  <textarea name="phonesText" rows="3" value={siteForm.phonesText} onChange={onSiteInput} placeholder="Un numéro par ligne" />
+                  <input name="email" value={siteForm.email} onChange={onSiteInput} placeholder="Email (contact@emas.ma)" required />
 
-                  <h6 className="mt-2">Hero</h6>
+                  <h3 className="h6 mt-2">Hero</h3>
                   <input name="heroTitle" value={siteForm.heroTitle} onChange={onSiteInput} placeholder="Titre hero" />
-                  <textarea name="heroSubtitle" rows="4" value={siteForm.heroSubtitle} onChange={onSiteInput} placeholder="Sous-titre hero" />
+                  <textarea name="heroSubtitle" rows="3" value={siteForm.heroSubtitle} onChange={onSiteInput} placeholder="Sous-titre hero" />
                   <input name="heroCtaPrimary" value={siteForm.heroCtaPrimary} onChange={onSiteInput} placeholder="CTA 1" />
                   <input name="heroCtaSecondary" value={siteForm.heroCtaSecondary} onChange={onSiteInput} placeholder="CTA 2" />
                   <input name="heroBackgroundImage" value={siteForm.heroBackgroundImage} onChange={onSiteInput} placeholder="Image hero URL" />
 
                   <div className="admin-file-upload">
-                    <label className="form-label mb-1">Uploader image hero locale</label>
+                    <label className="form-label mb-1">Uploader image hero (convertie WebP)</label>
                     <input type="file" accept="image/*" onChange={onUploadHeroImage} disabled={uploading} />
                   </div>
 
                   <button type="submit" className="btn btn-emergency w-100" disabled={loading || uploading}>
-                    {loading ? 'Sauvegarde...' : 'Enregistrer Parametres'}
+                    {loading ? 'Sauvegarde...' : 'Enregistrer Paramètres'}
                   </button>
                 </form>
               </div>
 
               <div className="col-lg-5">
                 <div className="admin-panel h-100">
-                  <h5>Apercu Image Hero</h5>
+                  <h2 className="h5">Aperçu Image Hero</h2>
                   <div className="admin-image-preview admin-image-preview-lg">
-                    <img src={resolveImage(siteForm.heroBackgroundImage)} alt="Apercu hero" />
+                    <img src={resolveImage(siteForm.heroBackgroundImage)} alt="Aperçu hero" />
                   </div>
-                  <p className="section-copy mb-0">Les parametres sauvegardes ici sont reutilises dans tout le site (telephone, email, hero).</p>
+                  <p className="section-copy mb-0">Les paramètres sauvegardés ici sont réutilisés dans tout le site (téléphone, email, hero).</p>
                 </div>
               </div>
             </div>
           )}
 
-          {activeTab === 'messages' && (
+          {currentTab === 'messages' && (
             <div className="row g-4">
               <div className="col-12">
                 <div className="admin-panel mb-3">
                   <div className="d-flex flex-wrap gap-2 align-items-center justify-content-between">
-                    <h5 className="mb-0">Messages Contact</h5>
+                    <h2 className="h5 mb-0">Messages Contact</h2>
                     <div className="d-flex flex-wrap gap-2">
                       <button type="button" className={`btn btn-sm ${messageFilter === 'all' ? 'btn-primary' : 'btn-outline-primary'}`} onClick={() => setMessageFilter('all')}>Tous</button>
                       <button type="button" className={`btn btn-sm ${messageFilter === 'new' ? 'btn-primary' : 'btn-outline-primary'}`} onClick={() => setMessageFilter('new')}>Nouveaux</button>
                       <button type="button" className={`btn btn-sm ${messageFilter === 'read' ? 'btn-primary' : 'btn-outline-primary'}`} onClick={() => setMessageFilter('read')}>Lus</button>
-                      <button type="button" className={`btn btn-sm ${messageFilter === 'archived' ? 'btn-primary' : 'btn-outline-primary'}`} onClick={() => setMessageFilter('archived')}>Archives</button>
+                      <button type="button" className={`btn btn-sm ${messageFilter === 'archived' ? 'btn-primary' : 'btn-outline-primary'}`} onClick={() => setMessageFilter('archived')}>Archivés</button>
                     </div>
                   </div>
                 </div>
@@ -591,7 +654,7 @@ function AdminBlogPage() {
                       <tr>
                         <th>Date</th>
                         <th>Nom</th>
-                        <th>Telephone</th>
+                        <th>Téléphone</th>
                         <th>Message</th>
                         <th>Statut</th>
                         <th>Actions</th>
@@ -625,10 +688,8 @@ function AdminBlogPage() {
           )}
         </div>
       </section>
-    </>
+    </main>
   );
 }
 
 export default AdminBlogPage;
-
-
