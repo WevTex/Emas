@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { detailedServices } from '../../data/servicesData';
 import { specializedServiceCatalog } from '../../data/specializedServiceCatalog';
 import { localAreas } from '../../data/localServiceAreas';
+import { formatStartingPrice, quoteRates } from '../../data/quoteEstimates';
 import { calculateBlogSeoScore, normalizeYoutubeUrl, sanitizeRichHtml, slugifyTitle } from '../../utils/blogSeo';
 
 const DEFAULT_CATEGORIES = [
@@ -28,14 +29,14 @@ const PRICING_TABLE_TEMPLATE = `\n<h2>Grille tarifaire indicative à Casablanca 
     </thead>
     <tbody>
       <tr>
-        <td>Grand ménage / Fin de chantier</td>
+        <td>Grand ménage</td>
         <td>Studio / Appartement &lt; 60 m²</td>
         <td><strong>À partir de 350 DH</strong></td>
       </tr>
       <tr>
-        <td>Intervention complète / Villa</td>
+        <td>Nettoyage fin de chantier</td>
         <td>Selon état &amp; surface (au m²)</td>
-        <td><strong>À partir de 15 DH / m²</strong></td>
+        <td><strong>${formatStartingPrice(quoteRates['nettoyage-fin-de-chantier'].rate, true)}</strong></td>
       </tr>
     </tbody>
   </table>

@@ -9,7 +9,7 @@ export const quoteRates = {
   matelas: { minimum: 250, rate: 250, unit: 'matelas', label: 'Nettoyage de matelas' },
   'tapis-moquettes': { minimum: 150, rate: 30, unit: 'surface', label: 'Nettoyage de tapis ou de moquette' },
   'grand-menage': { minimum: 350, rate: 15, unit: 'surface' },
-  'nettoyage-fin-de-chantier': { minimum: 600, rate: 15, unit: 'surface' },
+  'nettoyage-fin-de-chantier': { minimum: 600, rate: 40, unit: 'surface' },
   'traitement-cristallisation-des-sols': { minimum: 500, rate: 45, unit: 'surface' },
   'nettoyage-de-bureaux': { minimum: 300, rate: 6, unit: 'surface' },
   'nettoyage-panneaux-solaires': { minimum: 250, rate: 25, unit: 'panneaux' },
